@@ -1,0 +1,314 @@
+/**
+ * BASE CSS - Core styles loaded on all pages
+ * Variables, reset, typography, utilities
+ */
+
+/* ========================================
+   CSS VARIABLES
+   ======================================== */
+:root {
+    /* Primary Colors */
+    --primary: #0f477c;
+    --primary-light: #0f477c15;
+    --primary-dark: #0f477cdd;
+    
+    /* Gray Scale */
+    --gray-50: #f9fafb;
+    --gray-100: #f3f4f6;
+    --gray-200: #e5e7eb;
+    --gray-300: #d1d5db;
+    --gray-400: #9ca3af;
+    --gray-500: #6b7280;
+    --gray-600: #4b5563;
+    
+    /* Text Colors */
+    --text-dark: #1e293b;
+    --text-muted: #64748b;
+    --text-light: #94a3b8;
+    
+    /* Background Colors */
+    --bg: #f8fafc;
+    --bg-secondary: #f1f5f9;
+    --white: #ffffff;
+    --border: #e2e8f0;
+    
+    /* Spacing - Compact */
+    --spacing-xs: 4px;
+    --spacing-sm: 8px;
+    --spacing-md: 12px;
+    --spacing-lg: 16px;
+    --spacing-xl: 24px;
+    
+    /* Border Radius */
+    --radius-sm: 6px;
+    --radius-md: 10px;
+    --radius-lg: 14px;
+    --radius-xl: 18px;
+    --radius-full: 9999px;
+    
+    /* Shadows */
+    --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.04);
+    --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.08);
+    --shadow-lg: 0 4px 16px rgba(0, 0, 0, 0.12);
+    
+    /* Typography - Compact for mobile */
+    --font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    --font-size-2xs: 9px;
+    --font-size-xs: 10px;
+    --font-size-sm: 11px;
+    --font-size-base: 13px;
+    --font-size-md: 14px;
+    --font-size-lg: 15px;
+    --font-size-xl: 17px;
+    --font-size-2xl: 19px;
+    --font-size-3xl: 22px;
+    
+    /* Icon Sizes - Consistent across all pages */
+    --icon-xs: 12px;
+    --icon-sm: 14px;
+    --icon-md: 16px;
+    --icon-base: 18px;
+    --icon-lg: 20px;
+    --icon-xl: 24px;
+    --icon-2xl: 28px;
+    --icon-3xl: 32px;
+    --icon-nav: 20px;
+    --icon-center: 22px;
+    
+    /* Z-Index Scale */
+    --z-dropdown: 50;
+    --z-sticky: 75;
+    --z-fixed: 100;
+    --z-nav: 9000;
+    --z-modal-backdrop: 10000;
+    --z-modal: 10500;
+    --z-toast: 11000;
+    
+    /* Header */
+    --header-height: 64px;
+    --header-safe-area: calc(var(--header-height) + env(safe-area-inset-top));
+    
+    /* Filter tabs */
+    --filter-tabs-height: 48px;
+    
+    /* Bottom nav */
+    --bottom-nav-height: 56px;
+    --bottom-safe-area: calc(var(--bottom-nav-height) + env(safe-area-inset-bottom));
+}
+
+/* ========================================
+   BASE RESET
+   ======================================== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+}
+
+html {
+    height: 100%;
+    height: -webkit-fill-available;
+}
+
+body {
+    font-family: var(--font-family);
+    font-size: var(--font-size-base);
+    background: var(--bg);
+    color: var(--text-dark);
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    min-height: 100%;
+    min-height: 100dvh;
+    /* NO padding here - content containers handle safe areas */
+    padding: 0;
+    margin: 0;
+}
+
+/* Prevent iOS zoom on inputs */
+input, select, textarea {
+    font-family: inherit;
+    font-size: 16px;
+}
+
+input:focus, select:focus, textarea:focus {
+    outline: none;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+img {
+    max-width: 100%;
+    height: auto;
+}
+
+/* ========================================
+   TYPOGRAPHY
+   ======================================== */
+h1, h2, h3, h4, h5, h6 {
+    font-weight: 700;
+    line-height: 1.3;
+}
+
+h1 { font-size: var(--font-size-3xl); }
+h2 { font-size: var(--font-size-2xl); }
+h3 { font-size: var(--font-size-xl); }
+h4 { font-size: var(--font-size-lg); }
+h5 { font-size: var(--font-size-md); }
+h6 { font-size: var(--font-size-base); }
+
+/* ========================================
+   TYPOGRAPHY UTILITY CLASSES
+   Consistent font sizes across all pages
+   ======================================== */
+.text-xs { font-size: var(--font-size-xs) !important; }    /* 10px */
+.text-sm { font-size: var(--font-size-sm) !important; }    /* 11px */
+.text-base { font-size: var(--font-size-base) !important; } /* 13px */
+.text-md { font-size: var(--font-size-md) !important; }    /* 14px */
+.text-lg { font-size: var(--font-size-lg) !important; }    /* 15px */
+.text-xl { font-size: var(--font-size-xl) !important; }    /* 17px */
+.text-2xl { font-size: var(--font-size-2xl) !important; }  /* 19px */
+.text-3xl { font-size: var(--font-size-3xl) !important; }  /* 22px */
+
+/* ========================================
+   ICON SIZE UTILITY CLASSES
+   Consistent icon sizes across all pages
+   ======================================== */
+.icon-xs { font-size: 12px !important; }
+.icon-sm { font-size: 14px !important; }
+.icon-md { font-size: 16px !important; }
+.icon-base { font-size: 18px !important; }
+.icon-lg { font-size: 20px !important; }
+.icon-xl { font-size: 24px !important; }
+.icon-2xl { font-size: 28px !important; }
+.icon-3xl { font-size: 32px !important; }
+.icon-4xl { font-size: 40px !important; }
+.icon-5xl { font-size: 48px !important; }
+
+/* ========================================
+   STANDARD COMPONENT SIZES
+   Use these classes for consistency
+   ======================================== */
+/* Section titles - consistent across all pages */
+.section-title {
+    font-size: var(--font-size-md);
+    font-weight: 600;
+    color: var(--text-dark);
+    margin-bottom: var(--spacing-md);
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-sm);
+}
+
+.section-title i {
+    font-size: 16px;
+    color: var(--primary);
+}
+
+/* Card titles */
+.card-title {
+    font-size: var(--font-size-lg);
+    font-weight: 700;
+    color: var(--text-dark);
+    margin: 0 0 var(--spacing-xs) 0;
+}
+
+/* Card subtitles/descriptions */
+.card-subtitle,
+.card-description {
+    font-size: var(--font-size-sm);
+    color: var(--text-muted);
+    margin: 0;
+    line-height: 1.4;
+}
+
+/* Labels (form, info) */
+.label,
+.info-label {
+    font-size: var(--font-size-xs);
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.3px;
+    font-weight: 600;
+}
+
+/* Values (info display) */
+.value,
+.info-value {
+    font-size: var(--font-size-md);
+    color: var(--text-dark);
+    font-weight: 500;
+}
+
+/* Meta text (timestamps, ids, etc) */
+.meta-text {
+    font-size: var(--font-size-xs);
+    color: var(--text-muted);
+}
+
+/* ========================================
+   CONTENT CONTAINERS
+   Content flows between fixed header and bottom nav
+   ======================================== */
+
+/* For pages with fixed page-header */
+.content,
+.content-container {
+    padding: var(--spacing-md); /* Side padding only */
+    padding-top: var(--header-safe-area); /* Clears fixed header */
+    padding-bottom: var(--bottom-safe-area); /* Clears fixed nav */
+    min-height: 100dvh;
+}
+
+/* For pages with non-fixed app-header (dashboard) */
+.main-content {
+    padding: var(--spacing-md);
+    padding-bottom: var(--bottom-safe-area);
+}
+
+/* Ensure main element fills space */
+main {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+/* ========================================
+   UTILITY CLASSES
+   ======================================== */
+.text-center { text-align: center; }
+.text-muted { color: var(--text-muted); }
+.text-primary { color: var(--primary); }
+.text-danger { color: #ef4444; }
+.text-success { color: #10b981; }
+
+.mt-sm { margin-top: var(--spacing-sm); }
+.mt-md { margin-top: var(--spacing-md); }
+.mt-lg { margin-top: var(--spacing-lg); }
+.mb-sm { margin-bottom: var(--spacing-sm); }
+.mb-md { margin-bottom: var(--spacing-md); }
+.mb-lg { margin-bottom: var(--spacing-lg); }
+
+.hidden { display: none !important; }
+.invisible { visibility: hidden; }
+
+/* ========================================
+   SCROLLBAR STYLING
+   ======================================== */
+::-webkit-scrollbar {
+    width: 4px;
+    height: 4px;
+}
+
+::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+    background: var(--gray-300);
+    border-radius: 4px;
+}

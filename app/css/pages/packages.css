@@ -1,0 +1,212 @@
+/**
+ * PACKAGES PAGE CSS
+ * Compact, mobile-optimized health packages listing
+ */
+
+/* Page header uses global styles from navigation.css */
+.page-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.page-header .back-btn {
+    width: 36px;
+    height: 36px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(255,255,255,0.15);
+    border-radius: var(--radius-md);
+    color: white;
+    text-decoration: none;
+    font-size: var(--icon-base);
+}
+
+.page-header .page-title {
+    font-size: var(--font-size-lg);
+    font-weight: 700;
+    margin: 0;
+}
+
+/* Packages Grid - Compact Cards */
+.packages-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+/* Package Card - Compact Version */
+.package-card {
+    background: var(--white);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    box-shadow: var(--shadow-sm);
+    text-decoration: none;
+    color: inherit;
+    display: block;
+}
+
+.package-card:active {
+    transform: scale(0.98);
+}
+
+/* Package Header */
+.package-header {
+    background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+    padding: 14px;
+    color: white;
+    position: relative;
+}
+
+.package-badge {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    background: var(--warning, #f59e0b);
+    color: #1a1a2e;
+    font-size: var(--font-size-2xs);
+    font-weight: 700;
+    padding: 3px 8px;
+    border-radius: var(--radius-full);
+    display: flex;
+    align-items: center;
+    gap: 3px;
+}
+
+.package-badge i {
+    font-size: 8px;
+}
+
+.package-name {
+    font-size: var(--font-size-base);
+    font-weight: 700;
+    margin: 0 0 6px 0;
+    padding-right: 70px;
+    line-height: 1.3;
+}
+
+.package-meta {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: var(--font-size-2xs);
+    opacity: 0.9;
+}
+
+.package-meta i {
+    margin-right: 3px;
+}
+
+/* Package Body */
+.package-body {
+    padding: 14px;
+}
+
+.package-description {
+    color: var(--text-muted);
+    font-size: var(--font-size-xs);
+    margin-bottom: 12px;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    line-height: 1.4;
+}
+
+.package-price-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    margin-bottom: 12px;
+}
+
+.package-price {
+    font-size: var(--font-size-lg);
+    font-weight: 800;
+    color: var(--primary);
+}
+
+.package-price small {
+    font-size: var(--font-size-xs);
+    font-weight: 500;
+    color: var(--text-muted);
+}
+
+.package-savings {
+    background: #dcfce7;
+    color: #166534;
+    font-size: var(--font-size-2xs);
+    font-weight: 600;
+    padding: 3px 8px;
+    border-radius: var(--radius-full);
+}
+
+.package-total {
+    font-size: var(--font-size-xs);
+    color: var(--text-muted);
+    text-decoration: line-through;
+    margin-top: 2px;
+}
+
+.package-tests {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding-top: 12px;
+    border-top: 1px solid var(--border);
+}
+
+.tests-count {
+    background: var(--primary-light);
+    color: var(--primary);
+    font-size: var(--font-size-xs);
+    font-weight: 600;
+    padding: 6px 10px;
+    border-radius: var(--radius-sm);
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.tests-count i {
+    font-size: var(--icon-sm);
+}
+
+.view-details {
+    margin-left: auto;
+    color: var(--primary);
+    font-weight: 600;
+    font-size: var(--font-size-xs);
+    display: flex;
+    align-items: center;
+    gap: 2px;
+}
+
+.view-details i {
+    font-size: var(--icon-sm);
+}
+
+/* No Results */
+.no-results {
+    text-align: center;
+    padding: 48px 20px;
+}
+
+.no-results i {
+    font-size: var(--icon-3xl);
+    color: var(--text-muted);
+    opacity: 0.3;
+    margin-bottom: 12px;
+}
+
+.no-results h3 {
+    color: var(--text-dark);
+    font-size: var(--font-size-md);
+    margin-bottom: 4px;
+}
+
+.no-results p {
+    color: var(--text-muted);
+    font-size: var(--font-size-sm);
+}

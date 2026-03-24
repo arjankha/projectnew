@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Clear Cache & Service Worker</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 600px;
+            margin: 50px auto;
+            padding: 20px;
+            background: #f5f5f5;
+        }
+        .container {
+            background: white;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        h1 {
+            color: #333;
+            margin-bottom: 20px;
+        }
+        button {
+            background: #007bff;
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            font-size: 16px;
+            border-radius: 4px;
+            cursor: pointer;
+            margin: 5px;
+        }
+        button:hover {
+            background: #0056b3;
+        }
+        .success {
+            background: #28a745;
+            color: white;
+            padding: 10px;
+            border-radius: 4px;
+            margin: 10px 0;
+            display: none;
+        }
+        .info {
+            background: #17a2b8;
+            color: white;
+            padding: 10px;
+            border-radius: 4px;
+            margin: 10px 0;
+        }
+        #status {
+            margin-top: 20px;
+            padding: 10px;
+            background: #f8f9fa;
+            border-radius: 4px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🧹 Clear Cache & Service Worker</h1>
+        
+        <div class="info">
+            <strong>After renaming your folder, you need to:</strong>
+            <ol>
+                <li>Unregister old service workers</li>
+                <li>Clear browser cache</li>
+                <li>Hard refresh the page</li>
+            </ol>
+        </div>
+
+        <button onclick="clearServiceWorkers()">1. Clear Service Workers</button>
+        <button onclick="clearCaches()">2. Clear All Caches</button>
+        <button onclick="clearAll()">3. Clear Everything & Reload</button>
+
+        <div id="status"></div>
+    </div>
+
+    <script>
+        const status = document.getElementById('status');
+
+        function log(message, type = 'info') {
+            const div = document.createElement('div');
+            div.style.padding = '5px';
+            div.style.margin = '5px 0';
+            div.style.borderLeft = `3px solid ${type === 'success' ? '#28a745' : '#007bff'}`;
+            div.style.paddingLeft = '10px';
+            div.textContent = message;
+            status.appendChild(div);
+            console.log(message);
+        }
+
+        async function clearServiceWorkers() {
+            status.innerHTML = '';
+            log('Checking for service workers...');
+            
+            if ('serviceWorker' in navigator) {
+                try {
+                    const registrations = await navigator.serviceWorker.getRegistrations();
+                    log(`Found ${registrations.length} service worker(s)`);
+                    
+                    for (let registration of registrations) {
+                        await registration.unregister();
+                        log(`Unregistered: ${registration.scope}`, 'success');
+                    }
+                    
+                    if (registrations.length === 0) {
+                        log('No service workers found');
+                    } else {
+                        log('✅ All service workers cleared!', 'success');
+                    }
+                } catch (error) {
+                    log(`Error: ${error.message}`);
+                }
+            } else {
+                log('Service Workers not supported');
+            }
+        }
+
+        async function clearCaches() {
+            status.innerHTML = '';
+            log('Checking for caches...');
+            
+            if ('caches' in window) {
+                try {
+                    const cacheNames = await caches.keys();
+                    log(`Found ${cacheNames.length} cache(s)`);
+                    
+                    for (let cacheName of cacheNames) {
+                        await caches.delete(cacheName);
+                        log(`Deleted cache: ${cacheName}`, 'success');
+                    }
+                    
+                    if (cacheNames.length === 0) {
+                        log('No caches found');
+                    } else {
+                        log('✅ All caches cleared!', 'success');
+                    }
+                } catch (error) {
+                    log(`Error: ${error.message}`);
+                }
+            } else {
+                log('Cache API not supported');
+            }
+        }
+
+        async function clearAll() {
+            status.innerHTML = '';
+            log('Starting complete cleanup...');
+            
+            await clearServiceWorkers();
+            await clearCaches();
+            
+            log('Clearing localStorage...');
+            try {
+                localStorage.clear();
+                log('✅ localStorage cleared!', 'success');
+            } catch (error) {
+                log(`Error clearing localStorage: ${error.message}`);
+            }
+            
+            log('Clearing sessionStorage...');
+            try {
+                sessionStorage.clear();
+                log('✅ sessionStorage cleared!', 'success');
+            } catch (error) {
+                log(`Error clearing sessionStorage: ${error.message}`);
+            }
+            
+            log('');
+            log('🎉 Everything cleared!', 'success');
+            log('Reloading page in 2 seconds...');
+            
+            setTimeout(() => {
+                window.location.reload(true);
+            }, 2000);
+        }
+    </script>
+</body>
+</html>

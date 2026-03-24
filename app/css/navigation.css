@@ -1,0 +1,346 @@
+/**
+ * NAVIGATION CSS - Header and Floating Nav
+ * Note: Old bottom nav is replaced with floating radial nav
+ */
+
+/* Hide old bottom nav - replaced by floating radial nav */
+nav.bottom-nav {
+    display: none !important;
+}
+
+/* ========================================
+   PAGE HEADER - FIXED AT TOP
+   Z-index below modals but above ALL content
+   NEVER moves or disappears
+   ======================================== */
+.page-header {
+    position: fixed !important;
+    top: 0 !important;
+    left: 0 !important;
+    right: 0 !important;
+    width: 100% !important;
+    background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+    padding: 12px var(--spacing-md);
+    padding-top: calc(12px + env(safe-area-inset-top));
+    z-index: var(--z-nav, 9000) !important;
+    box-shadow: var(--shadow-sm);
+    color: white;
+    /* Ensure no movement */
+    transform: none !important;
+    -webkit-transform: none !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+}
+
+/* Light variant for pages that need white header */
+.page-header.page-header-light {
+    background: var(--white);
+    border-bottom: 1px solid var(--border);
+    color: var(--text-dark);
+}
+
+.page-header.page-header-light .header-back {
+    background: var(--gray-100);
+    color: var(--text-dark);
+}
+
+.page-header.page-header-light .header-title {
+    color: var(--text-dark);
+}
+
+.header-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--spacing-sm);
+}
+
+.header-back {
+    width: 44px;
+    height: 44px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(255, 255, 255, 0.2);
+    border-radius: 50%;
+    color: white;
+    font-size: 20px;
+    text-decoration: none;
+    flex-shrink: 0;
+}
+
+.header-back i {
+    font-size: 20px;
+}
+
+.header-title {
+    font-size: var(--font-size-lg); /* 15px - consistent */
+    font-weight: 700;
+    flex: 1;
+    text-align: center;
+    color: white;
+    margin: 0;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.header-action {
+    width: 44px;
+    height: 44px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(255, 255, 255, 0.2);
+    border-radius: 50%;
+    flex-shrink: 0;
+}
+
+.header-action i {
+    font-size: 18px;
+}
+
+.header-action a {
+    color: white;
+    font-size: 16px;
+    text-decoration: none;
+}
+
+/* ========================================
+   BOTTOM NAVIGATION - FIXED AT BOTTOM
+   Z-index below modals but above ALL content
+   NEVER moves, disappears, or gets overlapped
+   ======================================== */
+.bottom-nav {
+    position: fixed !important;
+    bottom: 0 !important;
+    left: 0 !important;
+    right: 0 !important;
+    width: 100% !important;
+    background: var(--white);
+    padding: 8px 0;
+    padding-bottom: calc(8px + env(safe-area-inset-bottom));
+    display: flex !important;
+    justify-content: center;
+    align-items: flex-end;
+    box-shadow: 0 -2px 16px rgba(0, 0, 0, 0.06);
+    z-index: var(--z-nav, 9000) !important;
+    /* Ensure no movement or transformation */
+    margin: 0 !important;
+    transform: none !important;
+    -webkit-transform: none !important;
+    /* GPU acceleration for smooth rendering */
+    will-change: auto;
+    /* Prevent any scrolling/movement */
+    -webkit-backface-visibility: hidden;
+    backface-visibility: hidden;
+    /* Ensure it's never hidden */
+    visibility: visible !important;
+    opacity: 1 !important;
+    pointer-events: auto !important;
+}
+
+.nav-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+    text-decoration: none;
+    color: var(--text-muted);
+    font-size: var(--font-size-2xs, 9px); /* Consistent small text */
+    font-weight: 600;
+    /* Equal width for all nav items for perfect centering */
+    flex: 1;
+    max-width: 80px;
+    min-width: 60px;
+    min-height: 44px;
+    padding: 6px 0;
+    text-align: center;
+}
+
+.nav-item i {
+    font-size: var(--icon-nav, 20px); /* Consistent nav icon size */
+    line-height: 1;
+}
+
+.nav-item span {
+    line-height: 1.2;
+}
+
+.nav-item.active {
+    color: var(--primary);
+}
+
+.nav-center {
+    width: 48px;
+    height: 48px;
+    flex: 0 0 48px; /* Don't grow or shrink */
+    background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+    border-radius: var(--radius-lg, 14px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: var(--icon-center, 22px); /* Consistent center icon */
+    margin: 0 8px;
+    margin-top: -20px;
+    box-shadow: 0 4px 16px rgba(15, 71, 124, 0.35);
+    text-decoration: none;
+}
+
+/* ========================================
+   FILTER TABS
+   Inside content container
+   ======================================== */
+.filter-tabs {
+    display: flex;
+    gap: 6px;
+    padding: 0;
+    margin-bottom: var(--spacing-md);
+    background: transparent;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+}
+
+.filter-tab {
+    flex-shrink: 0;
+    padding: 12px 18px;
+    min-height: 44px;
+    background: var(--gray-100);
+    border-radius: var(--radius-full);
+    font-size: var(--font-size-sm);
+    font-weight: 600;
+    color: var(--text-muted);
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+.filter-tab.active {
+    background: var(--primary);
+    color: white;
+}
+
+/* Tab badge for counts */
+.tab-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 16px;
+    height: 16px;
+    padding: 0 4px;
+    background: #dc2626;
+    color: white;
+    font-size: 9px;
+    font-weight: 700;
+    border-radius: 10px;
+    margin-left: 4px;
+}
+
+.filter-tab.active .tab-badge {
+    background: white;
+    color: var(--primary);
+}
+
+/* ========================================
+   SEARCH BAR
+   ======================================== */
+.search-container {
+    padding: var(--spacing-sm) var(--spacing-md);
+    background: var(--white);
+}
+
+.search-bar {
+    position: relative;
+}
+
+.search-input {
+    width: 100%;
+    padding: 12px 14px 12px 44px;
+    min-height: 48px;
+    background: var(--gray-100);
+    border: none;
+    border-radius: var(--radius-md);
+    font-size: var(--font-size-base);
+    font-family: inherit;
+}
+
+.search-input:focus {
+    outline: none;
+    background: var(--gray-200);
+}
+
+.search-icon {
+    position: absolute;
+    left: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--text-muted);
+    font-size: 16px;
+}
+
+.search-input::placeholder {
+    color: var(--text-muted);
+}
+
+/* ========================================
+   BOTTOM NAVIGATION STABILITY RULES
+   Ensure nav is ALWAYS visible, fixed,
+   and properly layered below modals
+   ======================================== */
+
+/* When modal is open, nav stays fixed but below modal */
+body.modal-open .bottom-nav {
+    position: fixed !important;
+    bottom: 0 !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+    /* Stay BELOW modal backdrop (10000) and modal content (10500) */
+    z-index: var(--z-nav, 9000) !important;
+}
+
+/* When modal is open, header stays fixed but below modal */
+body.modal-open .page-header {
+    position: fixed !important;
+    top: 0 !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+    z-index: var(--z-nav, 9000) !important;
+}
+
+/* Prevent forms, keyboards, or any input from moving the nav */
+.bottom-nav,
+html .bottom-nav,
+body .bottom-nav {
+    position: fixed !important;
+    bottom: 0 !important;
+}
+
+/* Prevent forms, keyboards, or any input from moving the header */
+.page-header,
+html .page-header,
+body .page-header {
+    position: fixed !important;
+    top: 0 !important;
+}
+
+/* Ensure nav and header are not affected by form focus */
+input:focus ~ .bottom-nav,
+textarea:focus ~ .bottom-nav,
+select:focus ~ .bottom-nav,
+.form-input:focus ~ .bottom-nav,
+body:has(input:focus) .bottom-nav,
+body:has(textarea:focus) .bottom-nav {
+    position: fixed !important;
+    bottom: 0 !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+}
+
+body:has(input:focus) .page-header,
+body:has(textarea:focus) .page-header {
+    position: fixed !important;
+    top: 0 !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+}

@@ -1,0 +1,2733 @@
+/**
+ * Academics Module CSS
+ * Clean professional design for medical college
+ * Version: 1.0
+ */
+
+/* ===== CSS VARIABLES ===== */
+:root {
+    --acad-primary: #0056A3;
+    --acad-secondary: #00A89D;
+    --acad-accent: #FF6B35;
+    --acad-light: #F8F9FA;
+    --acad-dark: #2D3748;
+    --acad-gray: #718096;
+    --acad-white: #FFFFFF;
+    --acad-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    --acad-radius: 8px;
+    --acad-transition: all 0.3s ease;
+}
+
+/* ===== GLOBAL OVERFLOW FIX ===== */
+html {
+    overflow-x: hidden;
+    scroll-behavior: smooth;
+}
+
+body {
+    overflow-x: hidden;
+    max-width: 100vw;
+}
+
+/* ===== BASE STYLES ===== */
+.academics-page {
+    font-family: 'Open Sans', sans-serif;
+    color: var(--acad-dark);
+    line-height: 1.6;
+    background-color: var(--acad-white);
+    padding-top: 64px; /* Space for fixed header */
+    overflow-x: hidden;
+    max-width: 100vw;
+}
+
+.academics-page h1,
+.academics-page h2,
+.academics-page h3,
+.academics-page h4,
+.academics-page h5 {
+    font-family: 'Inter', sans-serif;
+    font-weight: 600;
+    line-height: 1.3;
+    margin-bottom: 1rem;
+}
+
+.academics-page .container {
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+    box-sizing: border-box;
+}
+
+.academics-page section {
+    padding: 80px 0;
+    position: relative;
+    overflow: hidden;
+}
+
+/* Main content wrapper */
+.college-main-content {
+    overflow-x: hidden;
+    width: 100%;
+    max-width: 100vw;
+}
+
+/* ===== SECTION TITLE ===== */
+.acad-section-title {
+    text-align: center;
+    margin-bottom: 60px;
+}
+
+.acad-section-title h2 {
+    font-size: 2.25rem;
+    color: var(--acad-primary);
+    position: relative;
+    display: inline-block;
+    margin-bottom: 0;
+}
+
+.acad-section-title h2::after {
+    content: '';
+    position: absolute;
+    width: 50px;
+    height: 3px;
+    background: linear-gradient(90deg, var(--acad-secondary), var(--acad-primary));
+    bottom: -15px;
+    left: 50%;
+    transform: translateX(-50%);
+    border-radius: 2px;
+}
+
+.acad-section-title p {
+    font-size: 1.05rem;
+    color: var(--acad-gray);
+    max-width: 650px;
+    margin: 28px auto 0;
+    line-height: 1.7;
+}
+
+/* Section Badge */
+.acad-section-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 18px;
+    background: linear-gradient(135deg, rgba(0, 86, 163, 0.08), rgba(0, 168, 157, 0.08));
+    color: var(--acad-primary);
+    font-size: 0.85rem;
+    font-weight: 600;
+    border-radius: 30px;
+    margin-bottom: 16px;
+    border: 1px solid rgba(0, 86, 163, 0.1);
+}
+
+.acad-section-badge i {
+    font-size: 0.9rem;
+    color: var(--acad-secondary);
+}
+
+.acad-section-badge.acad-badge-light {
+    background: rgba(255, 255, 255, 0.15);
+    color: white;
+    border-color: rgba(255, 255, 255, 0.2);
+}
+
+.acad-section-badge.acad-badge-light i {
+    color: rgba(255, 255, 255, 0.9);
+}
+
+/* Section Header (centered with badge) */
+.acad-section-header {
+    max-width: 700px;
+    margin: 0 auto 50px;
+}
+
+.acad-section-header.text-center {
+    text-align: center;
+}
+
+.acad-section-header h2 {
+    font-size: 2.25rem;
+    color: var(--acad-dark);
+    margin-bottom: 16px;
+    line-height: 1.25;
+}
+
+.acad-section-header h2 span {
+    color: var(--acad-primary);
+}
+
+.acad-section-header p {
+    font-size: 1.05rem;
+    color: var(--acad-gray);
+    line-height: 1.7;
+    margin: 0;
+}
+
+/* ===== BUTTONS ===== */
+.acad-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 12px 28px;
+    border-radius: 10px;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 0.95rem;
+    transition: all 0.3s ease;
+    cursor: pointer;
+    border: none;
+    font-family: 'Inter', sans-serif;
+}
+
+.acad-btn i {
+    font-size: 0.9rem;
+}
+
+.acad-btn-primary {
+    background: linear-gradient(135deg, var(--acad-primary), #004080);
+    color: var(--acad-white);
+    box-shadow: 0 4px 15px rgba(0, 86, 163, 0.3);
+}
+
+.acad-btn-primary:hover {
+    background: linear-gradient(135deg, #004080, var(--acad-primary));
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(0, 86, 163, 0.4);
+    color: var(--acad-white);
+}
+
+.acad-btn-secondary {
+    background: linear-gradient(135deg, var(--acad-secondary), #00857a);
+    color: var(--acad-white);
+    box-shadow: 0 4px 15px rgba(0, 168, 157, 0.3);
+}
+
+.acad-btn-secondary:hover {
+    background: linear-gradient(135deg, #00857a, var(--acad-secondary));
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(0, 168, 157, 0.4);
+    color: var(--acad-white);
+}
+
+.acad-btn-outline {
+    background-color: transparent;
+    color: var(--acad-primary);
+    border: 2px solid var(--acad-primary);
+    box-shadow: none;
+}
+
+.acad-btn-outline:hover {
+    background-color: var(--acad-primary);
+    color: var(--acad-white);
+    box-shadow: 0 4px 15px rgba(0, 86, 163, 0.3);
+}
+
+.acad-btn-outline-dark {
+    background-color: transparent;
+    color: var(--acad-dark);
+    border: 2px solid rgba(45, 55, 72, 0.3);
+}
+
+.acad-btn-outline-dark:hover {
+    background-color: var(--acad-dark);
+    color: var(--acad-white);
+    border-color: var(--acad-dark);
+}
+
+/* ===== HEADER - COMPACT FIXED ===== */
+.acad-header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 1000;
+    background-color: var(--acad-white);
+    box-shadow: 0 1px 10px rgba(0, 0, 0, 0.06);
+    transition: all 0.3s ease;
+    height: 64px;
+    overflow: visible; /* Allow mobile menu to show */
+}
+
+.acad-header.scrolled {
+    box-shadow: 0 2px 20px rgba(0, 0, 0, 0.1);
+    background: rgba(255, 255, 255, 0.98);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+}
+
+.acad-header-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 24px;
+    max-width: 1200px;
+    margin: 0 auto;
+    gap: 24px;
+    height: 100%;
+}
+
+.acad-logo {
+    display: flex;
+    align-items: center;
+    text-decoration: none;
+    flex-shrink: 0;
+    gap: 10px;
+}
+
+.acad-logo-img {
+    height: 44px;
+    width: auto;
+    max-width: 200px;
+    object-fit: contain;
+}
+
+.acad-logo-icon {
+    background: linear-gradient(135deg, var(--acad-primary), var(--acad-secondary));
+    color: var(--acad-white);
+    width: 42px;
+    height: 42px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.15rem;
+    flex-shrink: 0;
+}
+
+.acad-logo-text {
+    font-family: 'Inter', sans-serif;
+    font-weight: 700;
+    font-size: 1.2rem;
+    color: var(--acad-primary);
+    white-space: nowrap;
+}
+
+.acad-logo-text span {
+    color: var(--acad-secondary);
+}
+
+/* Desktop Navigation */
+.acad-nav-menu {
+    display: flex;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    align-items: center;
+    gap: 4px;
+}
+
+.acad-nav-menu li {
+    margin: 0;
+}
+
+.acad-nav-menu a {
+    display: block;
+    padding: 10px 16px;
+    text-decoration: none;
+    color: var(--acad-dark);
+    font-weight: 500;
+    font-size: 0.9rem;
+    border-radius: 8px;
+    transition: all 0.2s ease;
+    position: relative;
+}
+
+.acad-nav-menu a:hover {
+    color: var(--acad-primary);
+    background: rgba(0, 86, 163, 0.06);
+}
+
+.acad-nav-menu a.active {
+    color: var(--acad-primary);
+    font-weight: 600;
+    background: rgba(0, 86, 163, 0.08);
+}
+
+.acad-nav-menu a.active::after {
+    content: '';
+    position: absolute;
+    bottom: 4px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 20px;
+    height: 2px;
+    background: var(--acad-primary);
+    border-radius: 1px;
+}
+
+.acad-mobile-cta {
+    display: none;
+}
+
+.acad-header-actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-shrink: 0;
+}
+
+.acad-header-actions .acad-btn {
+    padding: 10px 22px;
+    font-size: 0.875rem;
+    font-weight: 600;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0, 86, 163, 0.25);
+}
+
+.acad-header-actions .acad-btn:hover {
+    box-shadow: 0 4px 12px rgba(0, 86, 163, 0.35);
+}
+
+/* Mobile Menu Button */
+.acad-mobile-menu-btn {
+    display: none;
+    width: 44px;
+    height: 44px;
+    align-items: center;
+    justify-content: center;
+    background: var(--acad-light);
+    border: none;
+    border-radius: 8px;
+    font-size: 1.2rem;
+    color: var(--acad-primary);
+    cursor: pointer;
+    transition: all 0.2s ease;
+    flex-shrink: 0;
+}
+
+.acad-mobile-menu-btn:hover {
+    background: var(--acad-primary);
+    color: white;
+}
+
+/* ===== HERO SECTION ===== */
+.acad-hero {
+    background: linear-gradient(rgba(0, 86, 163, 0.85), rgba(0, 168, 157, 0.85)),
+                url('https://images.unsplash.com/photo-1579684385127-1ef15d508118?ixlib=rb-4.0.3&auto=format&fit=crop&w=1600&q=80');
+    background-size: cover;
+    background-position: center;
+    color: var(--acad-white);
+    text-align: center;
+    padding: 120px 0;
+}
+
+.acad-hero-content {
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.acad-hero h1 {
+    font-size: 3.5rem;
+    margin-bottom: 20px;
+    color: var(--acad-white);
+}
+
+.acad-hero p {
+    font-size: 1.2rem;
+    margin-bottom: 40px;
+    max-width: 700px;
+    margin-left: auto;
+    margin-right: auto;
+    opacity: 0.9;
+}
+
+.acad-hero-actions {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    margin-top: 30px;
+}
+
+/* ===== QUICK NAV CARDS ===== */
+.acad-quick-nav {
+    background-color: var(--acad-light);
+}
+
+.acad-cards-container {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 25px;
+}
+
+.acad-nav-card {
+    background-color: var(--acad-white);
+    border-radius: var(--acad-radius);
+    padding: 30px 25px;
+    text-align: center;
+    box-shadow: var(--acad-shadow);
+    transition: var(--acad-transition);
+}
+
+.acad-nav-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+}
+
+.acad-nav-card-icon {
+    width: 70px;
+    height: 70px;
+    border-radius: 50%;
+    background-color: rgba(0, 86, 163, 0.1);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 20px;
+    font-size: 1.8rem;
+    color: var(--acad-primary);
+}
+
+.acad-nav-card h3 {
+    font-size: 1.3rem;
+    margin-bottom: 10px;
+}
+
+.acad-nav-card p {
+    color: var(--acad-gray);
+    font-size: 0.95rem;
+    margin-bottom: 20px;
+}
+
+.acad-card-link {
+    color: var(--acad-primary);
+    font-weight: 600;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    transition: var(--acad-transition);
+}
+
+.acad-card-link i {
+    margin-left: 5px;
+    transition: var(--acad-transition);
+}
+
+.acad-card-link:hover {
+    color: var(--acad-accent);
+}
+
+.acad-card-link:hover i {
+    transform: translateX(5px);
+}
+
+.acad-quick-links {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    margin-top: 40px;
+}
+
+/* ===== CURRICULUM TIMELINE ===== */
+.acad-timeline-container {
+    position: relative;
+    max-width: 900px;
+    margin: 50px auto;
+}
+
+.acad-timeline {
+    display: flex;
+    justify-content: space-between;
+    position: relative;
+}
+
+.acad-timeline::before {
+    content: '';
+    position: absolute;
+    top: 40px;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background-color: var(--acad-secondary);
+    z-index: 1;
+}
+
+.acad-timeline-item {
+    text-align: center;
+    position: relative;
+    z-index: 2;
+    flex: 1;
+    max-width: 180px;
+}
+
+.acad-timeline-dot {
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background-color: var(--acad-secondary);
+    margin: 0 auto 15px;
+    position: relative;
+    z-index: 3;
+    border: 4px solid var(--acad-white);
+}
+
+.acad-timeline-content {
+    background-color: var(--acad-white);
+    padding: 20px 15px;
+    border-radius: var(--acad-radius);
+    box-shadow: var(--acad-shadow);
+    margin-top: 10px;
+}
+
+.acad-timeline-content h4 {
+    color: var(--acad-primary);
+    margin-bottom: 5px;
+}
+
+.acad-timeline-content p {
+    font-size: 0.9rem;
+    color: var(--acad-gray);
+    margin: 0;
+}
+
+.acad-curriculum-features {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 15px;
+    margin-top: 40px;
+}
+
+.acad-feature-tag {
+    background-color: rgba(0, 168, 157, 0.1);
+    color: var(--acad-secondary);
+    padding: 8px 18px;
+    border-radius: 30px;
+    font-weight: 600;
+    font-size: 0.9rem;
+}
+
+.acad-curriculum-actions {
+    text-align: center;
+    margin-top: 50px;
+}
+
+/* ===== TEACHING METHODS ===== */
+.acad-teaching-methods {
+    background-color: var(--acad-light);
+}
+
+.acad-methods-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 30px;
+}
+
+.acad-method-card {
+    background-color: var(--acad-white);
+    border-radius: var(--acad-radius);
+    padding: 35px 30px;
+    text-align: center;
+    box-shadow: var(--acad-shadow);
+    transition: var(--acad-transition);
+}
+
+.acad-method-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+}
+
+.acad-method-icon {
+    width: 70px;
+    height: 70px;
+    border-radius: 50%;
+    background-color: rgba(0, 86, 163, 0.1);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 20px;
+    font-size: 1.8rem;
+    color: var(--acad-primary);
+}
+
+.acad-method-card h3 {
+    font-size: 1.3rem;
+    margin-bottom: 15px;
+}
+
+.acad-method-card p {
+    color: var(--acad-gray);
+    margin: 0;
+}
+
+/* ===== DEPARTMENTS ===== */
+.acad-dept-filters,
+.acad-filter-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    margin-bottom: 40px;
+    flex-wrap: wrap;
+}
+
+.acad-filter-btn {
+    background-color: var(--acad-white);
+    border: 2px solid var(--acad-primary);
+    color: var(--acad-primary);
+    padding: 10px 20px;
+    border-radius: 30px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: var(--acad-transition);
+    font-family: 'Inter', sans-serif;
+}
+
+.acad-filter-btn:hover,
+.acad-filter-btn.active {
+    background-color: var(--acad-primary);
+    color: var(--acad-white);
+}
+
+.acad-dept-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 30px;
+}
+
+.acad-dept-card {
+    background-color: var(--acad-white);
+    border-radius: var(--acad-radius);
+    overflow: hidden;
+    box-shadow: var(--acad-shadow);
+    transition: var(--acad-transition);
+    padding: 30px 25px;
+    text-align: center;
+}
+
+.acad-dept-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+}
+
+.acad-dept-icon {
+    width: 70px;
+    height: 70px;
+    border-radius: 50%;
+    background-color: rgba(0, 86, 163, 0.1);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 20px;
+    font-size: 1.8rem;
+    color: var(--acad-primary);
+}
+
+.acad-dept-card h3 {
+    font-size: 1.2rem;
+    margin-bottom: 12px;
+    color: var(--acad-dark);
+}
+
+.acad-dept-card p {
+    color: var(--acad-gray);
+    font-size: 0.9rem;
+    margin-bottom: 15px;
+    line-height: 1.5;
+}
+
+.acad-dept-tag {
+    display: inline-block;
+    background-color: rgba(0, 168, 157, 0.1);
+    color: var(--acad-secondary);
+    padding: 5px 12px;
+    border-radius: 15px;
+    font-size: 0.8rem;
+    font-weight: 600;
+}
+
+.acad-dept-header {
+    background-color: var(--acad-primary);
+    color: var(--acad-white);
+    padding: 20px;
+    text-align: center;
+}
+
+.acad-dept-header h3 {
+    margin-bottom: 0;
+    color: var(--acad-white);
+}
+
+.acad-dept-body {
+    padding: 25px;
+}
+
+.acad-dept-stats {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 20px;
+}
+
+.acad-stat-item {
+    text-align: center;
+}
+
+.acad-stat-value {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--acad-primary);
+}
+
+.acad-stat-label {
+    font-size: 0.8rem;
+    color: var(--acad-gray);
+}
+
+.acad-dept-research {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.acad-dept-research li {
+    margin-bottom: 8px;
+    padding-left: 20px;
+    position: relative;
+}
+
+.acad-dept-research li::before {
+    content: '•';
+    color: var(--acad-secondary);
+    font-size: 1.5rem;
+    position: absolute;
+    left: 0;
+    top: -5px;
+}
+
+.acad-dept-actions {
+    text-align: center;
+    margin-top: 50px;
+}
+
+/* ===== STATS SECTION ===== */
+.acad-stats {
+    background-color: var(--acad-primary);
+    color: var(--acad-white);
+}
+
+.acad-stats .acad-section-title h2 {
+    color: var(--acad-white);
+}
+
+.acad-stats .acad-section-title h2::after {
+    background-color: rgba(255, 255, 255, 0.5);
+}
+
+.acad-stats .acad-section-title p {
+    color: rgba(255, 255, 255, 0.8);
+}
+
+.acad-stats-grid {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 20px;
+}
+
+.acad-stat-box {
+    text-align: center;
+}
+
+.acad-stat-icon {
+    font-size: 2rem;
+    margin-bottom: 15px;
+    opacity: 0.9;
+}
+
+.acad-stat-count {
+    font-size: 2.5rem;
+    font-weight: 700;
+    margin-bottom: 10px;
+    font-family: 'Inter', sans-serif;
+}
+
+.acad-stat-label {
+    font-size: 0.9rem;
+    opacity: 0.9;
+}
+
+.acad-stats-actions {
+    text-align: center;
+    margin-top: 50px;
+}
+
+/* ===== CTA SECTION ===== */
+.acad-cta-section {
+    background-color: var(--acad-light);
+}
+
+.acad-cta-container {
+    display: flex;
+    background-color: var(--acad-white);
+    border-radius: var(--acad-radius);
+    overflow: hidden;
+    box-shadow: var(--acad-shadow);
+}
+
+.acad-cta-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0;
+}
+
+.acad-cta-box {
+    padding: 50px 40px;
+}
+
+.acad-cta-admission {
+    background-color: rgba(0, 86, 163, 0.03);
+}
+
+.acad-cta-resources {
+    background-color: rgba(0, 168, 157, 0.03);
+}
+
+.acad-cta-box h3 {
+    color: var(--acad-primary);
+    margin-bottom: 15px;
+}
+
+.acad-cta-box p {
+    color: var(--acad-gray);
+    margin-bottom: 25px;
+}
+
+.acad-cta-btn {
+    display: inline-block;
+    background-color: var(--acad-primary);
+    color: var(--acad-white);
+    padding: 12px 28px;
+    border-radius: var(--acad-radius);
+    text-decoration: none;
+    font-weight: 600;
+    transition: var(--acad-transition);
+}
+
+.acad-cta-btn:hover {
+    background-color: #004080;
+}
+
+.acad-resource-links {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.acad-resource-link {
+    color: var(--acad-primary);
+    text-decoration: none;
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+    transition: var(--acad-transition);
+}
+
+.acad-resource-link i {
+    margin-right: 10px;
+    width: 20px;
+    color: var(--acad-secondary);
+}
+
+.acad-resource-link:hover {
+    color: var(--acad-secondary);
+    padding-left: 5px;
+}
+
+.acad-cta-left {
+    flex: 3;
+    padding: 50px;
+    background-color: rgba(0, 86, 163, 0.03);
+}
+
+.acad-cta-right {
+    flex: 2;
+    padding: 50px;
+    background-color: rgba(0, 168, 157, 0.03);
+}
+
+.acad-cta-left h3,
+.acad-cta-right h3 {
+    color: var(--acad-primary);
+    margin-bottom: 25px;
+}
+
+.acad-cta-list {
+    list-style: none;
+    margin-bottom: 30px;
+    padding: 0;
+}
+
+.acad-cta-list li {
+    margin-bottom: 15px;
+    padding-left: 30px;
+    position: relative;
+}
+
+.acad-cta-list li i {
+    position: absolute;
+    left: 0;
+    top: 2px;
+    color: var(--acad-secondary);
+}
+
+.acad-cta-link {
+    color: var(--acad-primary);
+    font-weight: 600;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    transition: var(--acad-transition);
+}
+
+.acad-cta-link:hover {
+    color: var(--acad-accent);
+}
+
+.acad-cta-link i {
+    margin-left: 8px;
+    transition: var(--acad-transition);
+}
+
+.acad-cta-link:hover i {
+    transform: translateX(5px);
+}
+
+.acad-cta-actions {
+    display: flex;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+/* ===== EVENTS SECTION ===== */
+.acad-events-list {
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.acad-event-item {
+    background-color: var(--acad-white);
+    border-radius: var(--acad-radius);
+    padding: 25px;
+    margin-bottom: 20px;
+    box-shadow: var(--acad-shadow);
+    display: flex;
+    align-items: center;
+}
+
+.acad-event-date {
+    background-color: var(--acad-primary);
+    color: var(--acad-white);
+    padding: 15px;
+    border-radius: var(--acad-radius);
+    text-align: center;
+    min-width: 100px;
+    margin-right: 25px;
+}
+
+.acad-event-date .day {
+    font-size: 2rem;
+    font-weight: 700;
+    line-height: 1;
+}
+
+.acad-event-date .month {
+    font-size: 1rem;
+    text-transform: uppercase;
+}
+
+/* Event item span-based date */
+.acad-event-day {
+    display: block;
+    font-size: 2rem;
+    font-weight: 700;
+    line-height: 1;
+}
+
+.acad-event-month {
+    display: block;
+    font-size: 0.9rem;
+    text-transform: uppercase;
+    margin-top: 5px;
+}
+
+.acad-event-content {
+    flex: 1;
+}
+
+.acad-event-content h3 {
+    margin-bottom: 8px;
+    color: var(--acad-primary);
+    font-size: 1.2rem;
+}
+
+.acad-event-content p {
+    color: var(--acad-gray);
+    margin-bottom: 8px;
+    font-size: 0.95rem;
+}
+
+.acad-event-location {
+    color: var(--acad-secondary);
+    font-size: 0.9rem;
+    font-weight: 500;
+}
+
+.acad-event-location i {
+    margin-right: 6px;
+}
+
+.acad-event-btn {
+    background-color: var(--acad-primary);
+    color: var(--acad-white);
+    padding: 10px 20px;
+    border-radius: var(--acad-radius);
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 0.9rem;
+    transition: var(--acad-transition);
+}
+
+.acad-event-btn:hover {
+    background-color: #004080;
+}
+
+.acad-events-footer {
+    text-align: center;
+    margin-top: 40px;
+}
+
+.acad-view-all {
+    color: var(--acad-primary);
+    font-weight: 600;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    transition: var(--acad-transition);
+}
+
+.acad-view-all i {
+    margin-left: 8px;
+    transition: var(--acad-transition);
+}
+
+.acad-view-all:hover {
+    color: var(--acad-secondary);
+}
+
+.acad-view-all:hover i {
+    transform: translateX(5px);
+}
+
+.acad-event-details h4 {
+    margin-bottom: 5px;
+    color: var(--acad-primary);
+}
+
+.acad-event-details p {
+    color: var(--acad-gray);
+    margin-bottom: 5px;
+}
+
+.acad-event-time {
+    display: flex;
+    align-items: center;
+    color: var(--acad-secondary);
+    font-weight: 600;
+}
+
+.acad-event-time i {
+    margin-right: 8px;
+}
+
+.acad-events-actions {
+    text-align: center;
+    margin-top: 40px;
+}
+
+/* ===== FOOTER ===== */
+.acad-footer {
+    background: linear-gradient(180deg, var(--acad-dark) 0%, #1a202c 100%);
+    color: var(--acad-white);
+    padding: 80px 0 0;
+    overflow: hidden;
+}
+
+.acad-footer-container {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr 1fr 1.2fr;
+    gap: 50px;
+}
+
+.acad-footer-col h4 {
+    color: var(--acad-white);
+    margin-bottom: 24px;
+    font-size: 1.1rem;
+    font-weight: 600;
+    position: relative;
+    padding-bottom: 12px;
+}
+
+.acad-footer-col h4::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 30px;
+    height: 2px;
+    background: var(--acad-secondary);
+    border-radius: 1px;
+}
+
+.acad-footer-col p {
+    color: rgba(255, 255, 255, 0.7);
+    margin-bottom: 20px;
+    line-height: 1.7;
+    font-size: 0.95rem;
+}
+
+.acad-footer-links {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.acad-footer-links li {
+    margin-bottom: 14px;
+}
+
+.acad-footer-links a {
+    color: rgba(255, 255, 255, 0.7);
+    text-decoration: none;
+    transition: all 0.25s ease;
+    font-size: 0.95rem;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.acad-footer-links a::before {
+    content: '';
+    width: 0;
+    height: 1px;
+    background: var(--acad-secondary);
+    transition: width 0.25s ease;
+}
+
+.acad-footer-links a:hover {
+    color: var(--acad-white);
+    transform: translateX(5px);
+}
+
+.acad-footer-links a:hover::before {
+    width: 12px;
+}
+
+.acad-footer-contact li {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    margin-bottom: 16px;
+    color: rgba(255, 255, 255, 0.75);
+    font-size: 0.95rem;
+}
+
+.acad-footer-contact li i {
+    color: var(--acad-secondary);
+    margin-top: 3px;
+    font-size: 0.9rem;
+}
+
+/* Footer Social Links */
+.acad-social-links {
+    display: flex;
+    gap: 10px;
+    margin-top: 24px;
+}
+
+.acad-social-links a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    background: rgba(255, 255, 255, 0.08);
+    border-radius: 10px;
+    color: rgba(255, 255, 255, 0.75);
+    font-size: 1rem;
+    transition: all 0.3s ease;
+}
+
+.acad-social-links a:hover {
+    background: var(--acad-secondary);
+    color: #fff;
+    transform: translateY(-3px);
+    box-shadow: 0 4px 15px rgba(0, 168, 157, 0.4);
+}
+
+/* Footer Logo */
+.acad-footer-logo img {
+    max-height: 60px;
+    width: auto;
+}
+
+.acad-copyright {
+    text-align: center;
+    margin-top: 60px;
+    padding: 25px 0;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+    color: rgba(255, 255, 255, 0.5);
+    font-size: 0.875rem;
+    background: rgba(0, 0, 0, 0.1);
+}
+
+.acad-copyright p {
+    margin: 0;
+}
+
+/* ===== RESPONSIVE DESIGN ===== */
+@media (max-width: 1024px) {
+    .acad-cards-container,
+    .acad-methods-grid,
+    .acad-dept-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    
+    .acad-stats-grid {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 30px;
+    }
+    
+    .acad-footer-container {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    
+    .acad-cta-container {
+        flex-direction: column;
+    }
+}
+
+@media (max-width: 768px) {
+    .acad-hero h1 {
+        font-size: 2.5rem;
+    }
+    
+    .acad-section-title h2 {
+        font-size: 2rem;
+    }
+    
+    .acad-timeline {
+        flex-direction: column;
+        gap: 20px;
+    }
+    
+    .acad-timeline::before {
+        display: none;
+    }
+    
+    .acad-timeline-item {
+        max-width: 100%;
+    }
+    
+    .acad-nav-menu {
+        display: none;
+        position: fixed;
+        top: 64px;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: var(--acad-white);
+        flex-direction: column;
+        padding: 20px;
+        box-shadow: var(--acad-shadow);
+        z-index: 999;
+        overflow-y: auto;
+    }
+    
+    .acad-nav-menu.active {
+        display: flex;
+    }
+    
+    .acad-nav-menu li {
+        margin: 10px 0;
+        margin-left: 0;
+    }
+    
+    .acad-mobile-menu-btn {
+        display: flex;
+    }
+    
+    .acad-header-actions {
+        display: none;
+    }
+    
+    .acad-hero-actions {
+        flex-direction: column;
+        align-items: center;
+    }
+    
+    .acad-btn {
+        width: 100%;
+        max-width: 250px;
+        text-align: center;
+    }
+    
+    .acad-event-item {
+        flex-direction: column;
+        text-align: center;
+    }
+    
+    .acad-event-date {
+        margin-right: 0;
+        margin-bottom: 15px;
+    }
+}
+
+@media (max-width: 576px) {
+    .acad-cards-container,
+    .acad-methods-grid,
+    .acad-dept-grid,
+    .acad-stats-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .acad-footer-container {
+        grid-template-columns: 1fr;
+    }
+    
+    .acad-quick-links {
+        flex-direction: column;
+        align-items: center;
+        gap: 15px;
+    }
+    
+    .academics-page section {
+        padding: 35px 0;
+    }
+    
+    .acad-cta-left,
+    .acad-cta-right {
+        padding: 30px;
+    }
+}
+
+/* ===== NEW COMPONENTS ===== */
+
+/* Hero Enhancements */
+.acad-hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(255,255,255,0.15);
+    padding: 8px 20px;
+    border-radius: 30px;
+    font-size: 0.9rem;
+    margin-bottom: 20px;
+    backdrop-filter: blur(10px);
+}
+
+.acad-hero-highlights {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    flex-wrap: wrap;
+    margin: 25px 0;
+}
+
+.acad-hero-highlight {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.95rem;
+    opacity: 0.9;
+}
+
+.acad-hero-highlight i {
+    color: var(--acad-accent, #FF6B35);
+}
+
+.acad-hero-scroll {
+    margin-top: 40px;
+}
+
+.acad-scroll-indicator {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    color: rgba(255,255,255,0.7);
+    text-decoration: none;
+    font-size: 0.85rem;
+    animation: bounce 2s infinite;
+}
+
+@keyframes bounce {
+    0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+    40% { transform: translateY(-10px); }
+    60% { transform: translateY(-5px); }
+}
+
+.acad-btn-lg {
+    padding: 16px 32px;
+    font-size: 1.1rem;
+}
+
+/* Programs Section */
+.acad-programs-section {
+    background-color: #f8f9fa;
+    padding: 80px 0;
+}
+
+.acad-program-tabs {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 40px;
+}
+
+.acad-tab-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 12px 24px;
+    border: 2px solid #e2e8f0;
+    background: white;
+    border-radius: 30px;
+    cursor: pointer;
+    font-weight: 500;
+    transition: all 0.3s ease;
+    font-family: 'Inter', sans-serif;
+}
+
+.acad-tab-btn:hover {
+    border-color: var(--acad-primary);
+    color: var(--acad-primary);
+}
+
+.acad-tab-btn.active {
+    background: var(--acad-primary);
+    color: white;
+    border-color: var(--acad-primary);
+}
+
+.acad-tab-count {
+    background: rgba(0,0,0,0.1);
+    padding: 2px 10px;
+    border-radius: 15px;
+    font-size: 0.85rem;
+}
+
+.acad-tab-btn.active .acad-tab-count {
+    background: rgba(255,255,255,0.2);
+}
+
+.acad-programs-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 25px;
+}
+
+.acad-program-card {
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+    overflow: hidden;
+    border-left: 4px solid var(--acad-primary);
+    transition: all 0.3s ease;
+}
+
+.acad-program-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 30px rgba(0,0,0,0.12);
+}
+
+.acad-program-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    padding: 20px 20px 0;
+}
+
+.acad-program-icon {
+    width: 50px;
+    height: 50px;
+    background: linear-gradient(135deg, var(--acad-primary), var(--acad-secondary));
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 1.3rem;
+}
+
+.acad-program-type-badge {
+    padding: 5px 12px;
+    border-radius: 20px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-transform: uppercase;
+}
+
+.acad-program-type-badge.primary {
+    background: rgba(27,48,98,0.1);
+    color: var(--acad-primary);
+}
+
+.acad-program-type-badge.secondary {
+    background: rgba(27,49,100,0.1);
+    color: var(--acad-secondary);
+}
+
+.acad-program-type-badge.accent {
+    background: rgba(255,107,53,0.1);
+    color: #e55a2b;
+}
+
+.acad-program-body {
+    padding: 15px 20px;
+}
+
+.acad-program-name {
+    font-size: 1.15rem;
+    margin-bottom: 5px;
+    color: var(--acad-dark);
+}
+
+.acad-program-code {
+    color: var(--acad-gray);
+    font-size: 0.85rem;
+    font-weight: 500;
+}
+
+.acad-program-desc {
+    margin-top: 10px;
+    font-size: 0.9rem;
+    color: #64748b;
+    line-height: 1.5;
+}
+
+.acad-program-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 20px;
+    border-top: 1px solid #f1f5f9;
+    background: #fafbfc;
+}
+
+.acad-program-meta {
+    display: flex;
+    gap: 15px;
+    font-size: 0.85rem;
+    color: var(--acad-gray);
+}
+
+.acad-program-meta i {
+    margin-right: 5px;
+    color: var(--acad-primary);
+}
+
+.acad-program-link {
+    color: var(--acad-primary);
+    font-weight: 600;
+    font-size: 0.9rem;
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.acad-program-link:hover {
+    color: var(--acad-secondary);
+}
+
+.acad-program-link i {
+    transition: transform 0.3s ease;
+}
+
+.acad-program-link:hover i {
+    transform: translateX(5px);
+}
+
+/* Program Facts */
+.acad-program-facts {
+    display: flex;
+    justify-content: center;
+    gap: 40px;
+    margin-top: 50px;
+    padding: 30px;
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+    flex-wrap: wrap;
+}
+
+.acad-fact-item {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.acad-fact-icon {
+    width: 45px;
+    height: 45px;
+    background: linear-gradient(135deg, var(--acad-primary), var(--acad-secondary));
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 1.1rem;
+}
+
+.acad-fact-text strong {
+    display: block;
+    font-size: 0.95rem;
+    color: var(--acad-dark);
+}
+
+.acad-fact-text span {
+    font-size: 0.85rem;
+    color: var(--acad-gray);
+}
+
+.acad-no-programs {
+    text-align: center;
+    padding: 60px 20px;
+    background: white;
+    border-radius: 12px;
+}
+
+.acad-no-programs i {
+    font-size: 3rem;
+    color: var(--acad-gray);
+    margin-bottom: 20px;
+}
+
+/* Features Section */
+.acad-features {
+    padding: 80px 0;
+    background: white;
+}
+
+.acad-features-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 25px;
+}
+
+.acad-feature-card {
+    display: flex;
+    gap: 20px;
+    padding: 25px;
+    background: #f8f9fa;
+    border-radius: 12px;
+    transition: all 0.3s ease;
+}
+
+.acad-feature-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+    background: white;
+}
+
+.acad-feature-icon {
+    width: 60px;
+    height: 60px;
+    min-width: 60px;
+    background: linear-gradient(135deg, var(--acad-primary), var(--acad-secondary));
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 1.5rem;
+}
+
+.acad-feature-highlight {
+    display: inline-block;
+    background: rgba(27,48,98,0.1);
+    color: var(--acad-primary);
+    padding: 4px 12px;
+    border-radius: 15px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+}
+
+.acad-feature-content h3 {
+    font-size: 1.1rem;
+    margin-bottom: 8px;
+    color: var(--acad-dark);
+}
+
+.acad-feature-content p {
+    font-size: 0.9rem;
+    color: var(--acad-gray);
+    line-height: 1.6;
+}
+
+/* Stats Header */
+.acad-stats-header {
+    text-align: center;
+    margin-bottom: 40px;
+    color: white;
+}
+
+.acad-stats-header h2 {
+    font-size: 2rem;
+    color: white;
+    margin-bottom: 10px;
+}
+
+.acad-stats-header p {
+    opacity: 0.9;
+}
+
+/* Department Enhancements */
+.acad-filter-count {
+    font-weight: 400;
+    opacity: 0.7;
+}
+
+.acad-dept-clinical-badge {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    background: rgba(27,48,98,0.1);
+    color: var(--acad-primary);
+    padding: 4px 10px;
+    border-radius: 15px;
+    font-size: 0.7rem;
+    font-weight: 600;
+}
+
+.acad-dept-card {
+    position: relative;
+}
+
+.acad-dept-short {
+    font-size: 0.8rem;
+    color: var(--acad-gray);
+    margin-top: 5px;
+}
+
+.acad-dept-more {
+    text-align: center;
+    margin-top: 40px;
+}
+
+/* Admission Section */
+.acad-admission-section {
+    padding: 80px 0;
+    background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+}
+
+.acad-admission-wrapper {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 40px;
+    background: white;
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+}
+
+.acad-admission-content {
+    padding: 50px;
+}
+
+.acad-admission-badge span {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 16px;
+    border-radius: 30px;
+    font-size: 0.85rem;
+    font-weight: 600;
+}
+
+.acad-badge-open {
+    background: #dcfce7;
+    color: #166534;
+}
+
+.acad-badge-open i {
+    animation: pulse 1.5s infinite;
+}
+
+@keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.5; }
+}
+
+.acad-badge-closed {
+    background: #fef3c7;
+    color: #92400e;
+}
+
+.acad-admission-content h2 {
+    font-size: 2rem;
+    margin: 20px 0 15px;
+    color: var(--acad-dark);
+}
+
+.acad-admission-content > p {
+    color: var(--acad-gray);
+    font-size: 1.05rem;
+    line-height: 1.7;
+}
+
+.acad-deadline-notice {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background: #fef3c7;
+    color: #92400e;
+    padding: 12px 20px;
+    border-radius: 8px;
+    margin-top: 20px;
+    font-size: 0.95rem;
+}
+
+.acad-admission-steps {
+    display: flex;
+    gap: 30px;
+    margin: 30px 0;
+    flex-wrap: wrap;
+}
+
+.acad-step {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.acad-step-number {
+    width: 45px;
+    height: 45px;
+    background: linear-gradient(135deg, var(--acad-primary), var(--acad-secondary));
+    color: white;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 1.2rem;
+}
+
+.acad-step-text strong {
+    display: block;
+    font-size: 0.95rem;
+    color: var(--acad-dark);
+}
+
+.acad-step-text span {
+    font-size: 0.85rem;
+    color: var(--acad-gray);
+}
+
+.acad-admission-actions {
+    display: flex;
+    gap: 15px;
+    margin-top: 30px;
+    flex-wrap: wrap;
+}
+
+.acad-admission-contact {
+    background: linear-gradient(135deg, var(--acad-primary), var(--acad-primary-dark, #152040));
+    color: white;
+    padding: 50px 40px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.acad-admission-contact h4 {
+    font-size: 1.3rem;
+    margin-bottom: 15px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.acad-admission-contact > p {
+    opacity: 0.9;
+    margin-bottom: 25px;
+    line-height: 1.6;
+}
+
+.acad-contact-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.acad-contact-list li {
+    margin-bottom: 15px;
+}
+
+.acad-contact-list a {
+    color: white;
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 15px;
+    background: rgba(255,255,255,0.1);
+    border-radius: 8px;
+    transition: all 0.3s ease;
+}
+
+.acad-contact-list a:hover {
+    background: rgba(255,255,255,0.2);
+    transform: translateX(5px);
+}
+
+/* ===== RESPONSIVE DESIGN ===== */
+
+/* Tablet (992px - 1199px) */
+@media (max-width: 1199px) {
+    .acad-header-container {
+        gap: 15px;
+    }
+    
+    .acad-nav-menu li {
+        margin-left: 5px;
+    }
+    
+    .acad-nav-menu a {
+        padding: 8px 10px;
+        font-size: 0.9rem;
+    }
+}
+
+/* Tablet/Mobile Breakpoint */
+@media (max-width: 991px) {
+    /* Body padding for fixed header */
+    .academics-page {
+        padding-top: 56px;
+    }
+    
+    /* Compact Header on Mobile */
+    .acad-header {
+        height: 56px;
+    }
+    
+    .acad-header-container {
+        padding: 8px 15px;
+    }
+    
+    .acad-logo-img {
+        height: 36px !important;
+        max-width: 150px !important;
+    }
+    
+    .acad-logo-icon {
+        width: 36px;
+        height: 36px;
+        font-size: 1rem;
+    }
+    
+    .acad-logo-text {
+        font-size: 1.1rem;
+    }
+    
+    /* Mobile Menu Button */
+    .acad-mobile-menu-btn {
+        display: flex;
+    }
+    
+    /* Hide Desktop Actions */
+    .acad-header-actions {
+        display: none;
+    }
+    
+    /* Mobile Navigation Menu */
+    .acad-nav-menu {
+        display: none;
+        position: fixed;
+        top: 56px; /* Match header height */
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: white;
+        flex-direction: column;
+        padding: 20px;
+        gap: 0;
+        overflow-y: auto;
+        z-index: 999;
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+    }
+    
+    .acad-nav-menu.active {
+        display: flex;
+        animation: slideDown 0.3s ease;
+    }
+    
+    @keyframes slideDown {
+        from {
+            opacity: 0;
+            transform: translateY(-10px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+    
+    .acad-nav-menu li {
+        margin: 0;
+        border-bottom: 1px solid #f0f0f0;
+    }
+    
+    .acad-nav-menu li:last-child {
+        border-bottom: none;
+    }
+    
+    .acad-nav-menu a {
+        display: block;
+        padding: 15px 12px;
+        font-size: 1rem;
+        border-radius: 0;
+    }
+    
+    .acad-nav-menu a:hover,
+    .acad-nav-menu a.active {
+        background: var(--acad-light);
+    }
+    
+    /* Mobile CTA Button in Nav */
+    .acad-mobile-cta {
+        display: block !important;
+        margin-top: 15px;
+        padding: 0 !important;
+        border: none !important;
+    }
+    
+    .acad-mobile-cta .acad-btn {
+        display: block;
+        text-align: center;
+        width: 100%;
+        padding: 14px 20px;
+    }
+    
+    /* Prevent body scroll when menu open */
+    body.menu-open {
+        overflow: hidden;
+    }
+    
+    /* Section Spacing */
+    .academics-page section {
+        padding: 45px 0;
+    }
+    
+    /* Container */
+    .container,
+    .academics-page .container {
+        padding-left: 15px;
+        padding-right: 15px;
+    }
+    
+    /* Hero Fixes for Fixed Header */
+    .acad-hero-enhanced {
+        margin-top: 0;
+        min-height: auto;
+        padding: 35px 0 25px;
+    }
+    
+    .acad-hero-image {
+        background-attachment: scroll;
+    }
+    
+    /* Programs Grid */
+    .acad-admission-wrapper {
+        grid-template-columns: 1fr;
+    }
+    
+    .acad-admission-contact {
+        padding: 40px;
+    }
+    
+    .acad-program-facts {
+        gap: 25px;
+    }
+}
+
+/* Mobile Breakpoint */
+@media (max-width: 576px) {
+    /* Smaller header on mobile */
+    .academics-page {
+        padding-top: 50px;
+    }
+    
+    .acad-header {
+        height: 50px;
+    }
+    
+    .acad-header-container {
+        padding: 6px 12px;
+    }
+    
+    .acad-logo-img {
+        height: 32px !important;
+        max-width: 130px !important;
+    }
+    
+    .acad-logo-icon {
+        width: 32px;
+        height: 32px;
+        font-size: 0.9rem;
+    }
+    
+    .acad-logo-text {
+        font-size: 1rem;
+    }
+    
+    .acad-mobile-menu-btn {
+        width: 40px;
+        height: 40px;
+        font-size: 1.1rem;
+    }
+    
+    .acad-nav-menu {
+        top: 50px;
+        padding: 15px;
+    }
+    
+    .acad-nav-menu a {
+        padding: 12px 10px;
+        font-size: 0.95rem;
+    }
+    
+    /* Hero on Mobile */
+    .acad-hero-enhanced {
+        margin-top: 0;
+        min-height: auto;
+        padding: 20px 15px 15px;
+    }
+    
+    /* Section Spacing */
+    .academics-page section {
+        padding: 35px 0;
+    }
+    
+    /* Typography */
+    h1, .acad-section-title h2 {
+        font-size: 1.4rem !important;
+    }
+    
+    h2 {
+        font-size: 1.25rem !important;
+    }
+    
+    h3 {
+        font-size: 1.05rem !important;
+    }
+    
+    /* Buttons */
+    .acad-btn {
+        padding: 12px 20px;
+        font-size: 0.9rem;
+    }
+    
+    .acad-btn-lg {
+        padding: 14px 24px;
+        font-size: 0.95rem;
+    }
+    
+    /* Cards Grid */
+    .acad-cards-container {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+    
+    .acad-nav-card {
+        padding: 25px 20px;
+    }
+    
+    /* Programs */
+    .acad-program-tabs {
+        flex-direction: column;
+        align-items: stretch;
+    }
+    
+    .acad-tab-btn {
+        justify-content: center;
+    }
+    
+    .acad-programs-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .acad-admission-steps {
+        flex-direction: column;
+    }
+    
+    .acad-admission-content {
+        padding: 25px;
+    }
+    
+    /* Features */
+    .acad-hero-highlights {
+        flex-direction: column;
+        gap: 15px;
+    }
+    
+    .acad-feature-card {
+        flex-direction: column;
+        text-align: center;
+        padding: 25px;
+    }
+    
+    .acad-feature-icon {
+        margin: 0 auto 15px;
+    }
+    
+    /* Fix iOS input zoom */
+    input, select, textarea {
+        font-size: 16px !important;
+    }
+}
+
+/* Hero Section Mobile */
+@media (max-width: 576px) {
+    .acad-hero-badge-new {
+        padding: 6px 12px;
+        font-size: 0.75rem;
+    }
+    
+    .acad-hero-title {
+        font-size: 1.75rem !important;
+        margin-bottom: 12px;
+    }
+    
+    .acad-hero-desc {
+        font-size: 0.9rem;
+        margin-bottom: 20px;
+    }
+    
+    .acad-hero-cta {
+        flex-direction: column;
+        align-items: center;
+        gap: 8px;
+    }
+    
+    .acad-btn-glass,
+    .acad-hero-cta .acad-btn {
+        width: auto;
+        min-width: 200px;
+        text-align: center;
+    }
+    
+    .acad-hero-scroll-new,
+    .acad-hero-shape {
+        display: none;
+    }
+}
+
+/* Welcome Section Mobile */
+@media (max-width: 991px) {
+    .acad-welcome {
+        padding: 45px 0;
+    }
+    
+    .acad-welcome-grid {
+        grid-template-columns: 1fr;
+        gap: 40px;
+    }
+    
+    .acad-welcome-images {
+        order: -1;
+        height: auto;
+        max-width: 500px;
+        margin: 0 auto;
+    }
+    
+    .acad-welcome-img-main {
+        width: 100%;
+        height: 300px;
+    }
+    
+    .acad-welcome-content {
+        text-align: center;
+    }
+    
+    .acad-welcome-content h2 {
+        font-size: 1.8rem;
+    }
+    
+    .acad-welcome-actions {
+        justify-content: center;
+    }
+}
+
+@media (max-width: 576px) {
+    .acad-welcome-img-secondary,
+    .acad-welcome-img-tertiary {
+        display: none;
+    }
+    
+    .acad-welcome-badge {
+        right: 15px;
+        bottom: 15px;
+        padding: 15px 20px;
+    }
+    
+    .acad-welcome-years {
+        font-size: 2rem;
+    }
+    
+    .acad-welcome-highlights {
+        grid-template-columns: 1fr;
+    }
+    
+    .acad-welcome-actions {
+        flex-direction: column;
+        width: 100%;
+    }
+    
+    .acad-welcome-actions .acad-btn {
+        width: 100%;
+        text-align: center;
+    }
+}
+
+/* Facilities Section Mobile */
+@media (max-width: 991px) {
+    .acad-facilities {
+        padding: 45px 0;
+    }
+    
+    .acad-facilities-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 20px;
+    }
+}
+
+@media (max-width: 576px) {
+    .acad-facilities-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .acad-facility-image {
+        height: 180px;
+    }
+    
+    .acad-facility-content {
+        padding: 20px;
+    }
+    
+    .acad-facility-content h3 {
+        font-size: 1.1rem;
+    }
+    
+    .acad-facilities-cta {
+        flex-direction: column;
+    }
+    
+    .acad-facilities-cta .acad-btn {
+        width: 100%;
+        text-align: center;
+    }
+}
+
+/* Testimonials Mobile */
+@media (max-width: 768px) {
+    .acad-testimonials {
+        padding: 45px 0;
+    }
+    
+    .acad-testimonial-card-inner {
+        padding: 25px 20px;
+    }
+    
+    .acad-testimonial-text {
+        font-size: 0.95rem;
+    }
+    
+    .acad-testimonial-author {
+        flex-direction: column;
+        text-align: center;
+        gap: 10px;
+    }
+    
+    .acad-testimonials-stats {
+        gap: 25px;
+    }
+    
+    .acad-stat-number {
+        font-size: 2rem;
+    }
+}
+
+/* News & Events Mobile */
+@media (max-width: 991px) {
+    .acad-news-events {
+        padding: 45px 0;
+    }
+    
+    .acad-news-grid {
+        grid-template-columns: 1fr;
+        gap: 30px;
+    }
+    
+    .acad-news-featured {
+        grid-template-columns: 1fr;
+    }
+    
+    .acad-news-featured .acad-news-image {
+        min-height: 220px;
+    }
+}
+
+@media (max-width: 576px) {
+    .acad-news-content {
+        padding: 20px;
+    }
+    
+    .acad-news-content h3 {
+        font-size: 1.1rem;
+    }
+    
+    .acad-events-widget {
+        padding: 20px;
+    }
+    
+    .acad-newsletter-widget {
+        padding: 25px 20px;
+    }
+    
+    .acad-newsletter-form {
+        flex-direction: column;
+    }
+    
+    .acad-newsletter-form button {
+        width: 100%;
+        height: 45px;
+    }
+}
+
+/* FAQ Section Mobile */
+@media (max-width: 991px) {
+    .acad-faq {
+        padding: 45px 0;
+    }
+    
+    .acad-faq-wrapper {
+        grid-template-columns: 1fr;
+        gap: 40px;
+    }
+    
+    .acad-faq-contact {
+        text-align: center;
+    }
+    
+    .acad-faq-contact-box {
+        max-width: 400px;
+        margin: 0 auto;
+    }
+}
+
+@media (max-width: 576px) {
+    .acad-faq-contact h2 {
+        font-size: 1.6rem;
+    }
+    
+    .acad-faq-question {
+        padding: 15px;
+        gap: 10px;
+    }
+    
+    .acad-faq-number {
+        display: none;
+    }
+    
+    .acad-faq-text {
+        font-size: 0.95rem;
+    }
+    
+    .acad-faq-answer-content {
+        padding: 0 15px 15px;
+    }
+}
+
+/* Affiliations Mobile */
+@media (max-width: 991px) {
+    .acad-affiliations {
+        padding: 45px 0;
+    }
+    
+    .acad-accreditations-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 20px;
+    }
+}
+
+@media (max-width: 576px) {
+    .acad-accreditations-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .acad-accreditation-card {
+        padding: 25px 20px;
+    }
+    
+    .acad-partner-logo {
+        width: 100px;
+        height: 50px;
+        padding: 10px;
+    }
+}
+
+/* Programs Tabs Mobile */
+@media (max-width: 768px) {
+    .acad-program-tabs {
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        padding-bottom: 10px;
+        gap: 10px;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+    }
+    
+    .acad-program-tabs::-webkit-scrollbar {
+        display: none;
+    }
+    
+    .acad-tab-btn {
+        white-space: nowrap;
+        flex-shrink: 0;
+        padding: 10px 18px;
+        font-size: 0.85rem;
+    }
+}
+
+/* Features Grid Mobile */
+@media (max-width: 768px) {
+    .acad-features-grid {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+}
+
+/* Stats Section Mobile */
+@media (max-width: 768px) {
+    .acad-stats-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 25px;
+    }
+    
+    .acad-stat-count {
+        font-size: 2rem;
+    }
+}
+
+@media (max-width: 576px) {
+    .acad-stats {
+        padding: 35px 0;
+    }
+    
+    .acad-stats-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 15px;
+    }
+    
+    .acad-stat-number,
+    .acad-stat-count {
+        font-size: 1.6rem;
+    }
+    
+    .acad-stat-label {
+        font-size: 0.8rem;
+    }
+    
+    .acad-stat-box {
+        padding: 15px 10px;
+    }
+}
+
+/* Footer Mobile */
+@media (max-width: 768px) {
+    .acad-footer {
+        padding: 40px 0 25px;
+    }
+    
+    .acad-footer-container {
+        grid-template-columns: 1fr;
+        gap: 30px;
+        text-align: center;
+    }
+    
+    .acad-footer-col h4 {
+        margin-bottom: 15px;
+    }
+    
+    .acad-social-links {
+        justify-content: center;
+    }
+    
+    .acad-footer-links {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 10px 20px;
+    }
+    
+    .acad-footer-links li {
+        margin: 0;
+    }
+}
+
+/* Admission CTA Mobile */
+@media (max-width: 576px) {
+    .acad-admission-cta {
+        padding: 35px 0;
+    }
+    
+    .acad-admission-wrapper {
+        border-radius: 15px;
+    }
+    
+    .acad-admission-content h2 {
+        font-size: 1.5rem;
+    }
+    
+    .acad-admission-contact {
+        padding: 25px;
+    }
+    
+    .acad-admission-actions {
+        flex-direction: column;
+    }
+    
+    .acad-admission-actions .acad-btn {
+        width: 100%;
+        text-align: center;
+    }
+}
+
+/* Video Modal Mobile */
+@media (max-width: 576px) {
+    .acad-video-modal-content {
+        width: 95%;
+    }
+    
+    .acad-video-modal-close {
+        top: -45px;
+        width: 35px;
+        height: 35px;
+        font-size: 1.5rem;
+    }
+}
+
+/* Better touch targets */
+@media (max-width: 768px) {
+    a, button {
+        min-height: 44px;
+    }
+}
+
+/* Smooth scrolling */
+html {
+    scroll-behavior: smooth;
+}

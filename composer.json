@@ -1,0 +1,6 @@
+{
+    "require": {
+        "picqer/php-barcode-generator": "^2.0",
+        "phpmailer/phpmailer": "^7.0"
+    }
+}

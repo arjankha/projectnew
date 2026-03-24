@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AJAX Real-Time Queue Display</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body {
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            color: white;
+            font-family: 'Segoe UI', sans-serif;
+            min-height: 100vh;
+        }
+        .token-card {
+            background: linear-gradient(135deg, #28a745, #20c997);
+            border-radius: 15px;
+            padding: 25px;
+            margin: 15px 0;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            text-align: center;
+            animation: slideIn 0.5s ease-out;
+        }
+        .token-number {
+            font-size: 4rem;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+        .counter-info {
+            font-size: 1.5rem;
+            opacity: 0.9;
+        }
+        .waiting-token {
+            background: rgba(255,255,255,0.9);
+            color: #333;
+            padding: 8px 15px;
+            border-radius: 25px;
+            margin: 5px;
+            display: inline-block;
+            font-weight: bold;
+        }
+        @keyframes slideIn {
+            from { transform: translateX(-100px); opacity: 0; }
+            to { transform: translateX(0); opacity: 1; }
+        }
+        .status-bar {
+            background: rgba(0,0,0,0.2);
+            padding: 10px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+        }
+        .pulse { animation: pulse 2s infinite; }
+        @keyframes pulse {
+            0% { opacity: 1; }
+            50% { opacity: 0.7; }
+            100% { opacity: 1; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container-fluid py-4">
+        <div class="text-center mb-4">
+            <h1 class="display-4 mb-3">🏥 General Registration</h1>
+            <div class="status-bar">
+                <div class="row">
+                    <div class="col-md-4">
+                        <strong>Last Update:</strong> <span id="lastUpdate">Loading...</span>
+                    </div>
+                    <div class="col-md-4">
+                        <strong>Serving:</strong> <span id="servingCount" class="badge bg-success">0</span>
+                    </div>
+                    <div class="col-md-4">
+                        <strong>Waiting:</strong> <span id="waitingCount" class="badge bg-warning">0</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Serving Tokens -->
+        <div class="row mb-5">
+            <div class="col-12">
+                <h2 class="text-center mb-4">🟢 Now Serving</h2>
+                <div id="servingTokens" class="row">
+                    <div class="col-12 text-center py-5">
+                        <div class="spinner-border text-light" role="status"></div>
+                        <p class="mt-3">Loading tokens...</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Waiting Tokens -->
+        <div class="row">
+            <div class="col-12">
+                <h2 class="text-center mb-4">⏳ Waiting Queue</h2>
+                <div id="waitingTokens" class="bg-light rounded p-4 text-dark">
+                    <div class="text-center">
+                        <div class="spinner-border text-primary" role="status"></div>
+                        <p class="mt-3">Loading waiting tokens...</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Manual Refresh Button -->
+        <div class="text-center mt-4">
+            <button id="refreshBtn" class="btn btn-light btn-lg" onclick="loadTokens()">
+                <i class="fas fa-sync-alt"></i> Refresh Now
+            </button>
+        </div>
+    </div>
+
+    <script>
+        let updateInterval;
+        
+        function loadTokens() {
+            console.log('Loading tokens...');
+            document.getElementById('refreshBtn').classList.add('pulse');
+            
+            fetch('ajax-tokens.php?service_id=11&' + Date.now())
+                .then(response => response.json())
+                .then(data => {
+                    console.log('Data received:', data);
+                    
+                    if (data.success) {
+                        updateServingTokens(data.serving);
+                        updateWaitingTokens(data.waiting);
+                        updateStatusBar(data);
+                    } else {
+                        console.error('API Error:', data.error);
+                        showError('Error loading tokens: ' + data.error);
+                    }
+                })
+                .catch(error => {
+                    console.error('Fetch error:', error);
+                    showError('Connection error. Retrying...');
+                })
+                .finally(() => {
+                    document.getElementById('refreshBtn').classList.remove('pulse');
+                });
+        }
+        
+        function updateServingTokens(tokens) {
+            const container = document.getElementById('servingTokens');
+            
+            if (tokens.length === 0) {
+                container.innerHTML = `
+                    <div class="col-12 text-center py-5">
+                        <i class="fas fa-clock fa-3x mb-3 opacity-50"></i>
+                        <h4>No tokens currently being served</h4>
+                    </div>
+                `;
+            } else {
+                container.innerHTML = tokens.map(token => `
+                    <div class="col-lg-4 col-md-6">
+                        <div class="token-card">
+                            <div class="token-number">${token.token_number.padStart(3, '0')}</div>
+                            <div class="counter-info">Counter ${token.counter_id}</div>
+                            ${token.called_at ? `<small>Called: ${new Date(token.called_at).toLocaleTimeString()}</small>` : ''}
+                        </div>
+                    </div>
+                `).join('');
+            }
+        }
+        
+        function updateWaitingTokens(tokens) {
+            const container = document.getElementById('waitingTokens');
+            
+            if (tokens.length === 0) {
+                container.innerHTML = `
+                    <div class="text-center py-4">
+                        <i class="fas fa-check-circle fa-3x text-success mb-3"></i>
+                        <h5>No tokens waiting</h5>
+                    </div>
+                `;
+            } else {
+                const tokensHtml = tokens.slice(0, 50).map(token => 
+                    `<span class="waiting-token">${token.token_number.padStart(3, '0')}</span>`
+                ).join('');
+                
+                const extraCount = tokens.length > 50 ? `<span class="waiting-token bg-secondary">+${tokens.length - 50} more</span>` : '';
+                
+                container.innerHTML = tokensHtml + extraCount;
+            }
+        }
+        
+        function updateStatusBar(data) {
+            document.getElementById('lastUpdate').textContent = new Date().toLocaleTimeString();
+            document.getElementById('servingCount').textContent = data.serving_count;
+            document.getElementById('waitingCount').textContent = data.waiting_count;
+        }
+        
+        function showError(message) {
+            document.getElementById('servingTokens').innerHTML = `
+                <div class="col-12 text-center py-5">
+                    <i class="fas fa-exclamation-triangle fa-3x text-warning mb-3"></i>
+                    <h4>${message}</h4>
+                </div>
+            `;
+        }
+        
+        // Start automatic updates
+        console.log('Starting AJAX real-time updates...');
+        loadTokens(); // Load immediately
+        updateInterval = setInterval(loadTokens, 2000); // Update every 2 seconds
+        
+        // Auto-refresh page every 5 minutes to prevent memory leaks
+        setTimeout(() => {
+            location.reload();
+        }, 300000);
+    </script>
+</body>
+</html>

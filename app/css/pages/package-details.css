@@ -1,0 +1,369 @@
+/**
+ * PACKAGE DETAILS PAGE CSS
+ * Compact, mobile-optimized package details view
+ */
+
+/* Page Header */
+.detail-header {
+    background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+    padding: 14px var(--spacing-md);
+    padding-top: calc(14px + env(safe-area-inset-top, 0px));
+    color: white;
+    position: relative;
+}
+
+/* Ensure body has no margin that could cause overlap */
+body {
+    padding-top: 0;
+    margin-top: 0;
+}
+
+.detail-header .header-nav {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 16px;
+}
+
+.detail-header .back-btn {
+    width: 36px;
+    height: 36px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(255,255,255,0.15);
+    border-radius: var(--radius-md);
+    color: white;
+    text-decoration: none;
+    font-size: var(--icon-base);
+}
+
+.detail-header .share-btn {
+    margin-left: auto;
+    width: 36px;
+    height: 36px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(255,255,255,0.15);
+    border-radius: var(--radius-md);
+    color: white;
+    border: none;
+    font-size: var(--icon-base);
+    cursor: pointer;
+}
+
+.package-header-content {
+    text-align: center;
+    padding-bottom: 24px;
+}
+
+.package-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    background: var(--warning, #f59e0b);
+    color: #1a1a2e;
+    font-size: var(--font-size-2xs);
+    font-weight: 700;
+    padding: 4px 10px;
+    border-radius: var(--radius-full);
+    margin-bottom: 8px;
+}
+
+.package-badge i {
+    font-size: 9px;
+}
+
+.package-title {
+    font-size: var(--font-size-xl);
+    font-weight: 800;
+    margin: 0 0 10px 0;
+}
+
+.package-meta {
+    display: flex;
+    justify-content: center;
+    gap: 16px;
+    font-size: var(--font-size-xs);
+    opacity: 0.95;
+}
+
+.package-meta span {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+}
+
+/* Price Card - Floating */
+.price-card {
+    background: var(--white);
+    margin: -20px var(--spacing-md) 0;
+    border-radius: var(--radius-lg);
+    padding: 16px;
+    box-shadow: var(--shadow-md);
+    position: relative;
+    z-index: 10;
+}
+
+.price-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12px;
+}
+
+.price-main {
+    font-size: var(--font-size-2xl);
+    font-weight: 800;
+    color: var(--primary);
+}
+
+.price-main small {
+    font-size: var(--font-size-sm);
+    font-weight: 500;
+    color: var(--text-muted);
+}
+
+.savings-badge {
+    background: #dcfce7;
+    color: #166534;
+    font-size: var(--font-size-xs);
+    font-weight: 700;
+    padding: 6px 12px;
+    border-radius: var(--radius-full);
+}
+
+.price-details {
+    display: flex;
+    justify-content: space-between;
+    padding-top: 12px;
+    border-top: 1px dashed var(--border);
+    font-size: var(--font-size-xs);
+}
+
+.price-details span {
+    color: var(--text-muted);
+}
+
+.price-details .original {
+    text-decoration: line-through;
+}
+
+/* Content Area */
+.detail-content {
+    padding: var(--spacing-md);
+}
+
+.section-title {
+    font-size: var(--font-size-md);
+    font-weight: 700;
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.section-title i {
+    color: var(--primary);
+    font-size: var(--icon-md);
+}
+
+/* Description Card */
+.description-card {
+    background: var(--white);
+    border-radius: var(--radius-md);
+    padding: 14px;
+    margin-bottom: 16px;
+    box-shadow: var(--shadow-sm);
+}
+
+.description-text {
+    color: var(--text-muted);
+    font-size: var(--font-size-sm);
+    line-height: 1.6;
+    margin: 0;
+}
+
+/* Tests Card */
+.tests-card {
+    background: var(--white);
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    box-shadow: var(--shadow-sm);
+    margin-bottom: 16px;
+}
+
+.tests-header {
+    padding: 12px 14px;
+    background: var(--bg);
+    border-bottom: 1px solid var(--border);
+}
+
+.tests-count {
+    font-size: var(--font-size-sm);
+    font-weight: 700;
+    color: var(--primary);
+}
+
+.test-item {
+    display: flex;
+    align-items: flex-start;
+    padding: 12px 14px;
+    border-bottom: 1px solid #f5f5f5;
+}
+
+.test-item:last-child {
+    border-bottom: none;
+}
+
+.test-icon {
+    width: 32px;
+    height: 32px;
+    background: var(--primary-light);
+    color: var(--primary);
+    border-radius: var(--radius-sm);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: var(--icon-sm);
+    margin-right: 10px;
+    flex-shrink: 0;
+    margin-top: 2px;
+}
+
+.test-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.test-name {
+    font-weight: 600;
+    font-size: var(--font-size-sm);
+    margin-bottom: 2px;
+    color: var(--text-dark);
+}
+
+.test-category {
+    font-size: var(--font-size-2xs);
+    color: var(--text-muted);
+}
+
+.test-instructions {
+    font-size: var(--font-size-2xs);
+    color: #0d6efd;
+    background: #f0f9ff;
+    padding: 5px 8px;
+    border-radius: var(--radius-sm);
+    margin-top: 5px;
+    display: flex;
+    align-items: flex-start;
+    gap: 5px;
+    line-height: 1.4;
+}
+
+.test-instructions i {
+    margin-top: 1px;
+    flex-shrink: 0;
+    font-size: 10px;
+}
+
+.test-price {
+    font-size: var(--font-size-xs);
+    color: var(--text-muted);
+    text-align: right;
+    flex-shrink: 0;
+}
+
+.test-qty {
+    font-size: var(--font-size-2xs);
+    color: var(--text-light);
+    margin-left: 3px;
+}
+
+/* Preparation Tips */
+.tips-card {
+    background: #fffbeb;
+    border: 1px solid #fcd34d;
+    border-radius: var(--radius-md);
+    padding: 14px;
+    margin-bottom: 16px;
+}
+
+.tips-title {
+    font-size: var(--font-size-sm);
+    font-weight: 700;
+    color: #92400e;
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.tips-title i {
+    font-size: var(--icon-sm);
+}
+
+.tips-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.tips-list li {
+    color: #78350f;
+    font-size: var(--font-size-xs);
+    padding: 6px 0;
+    padding-left: 18px;
+    position: relative;
+    line-height: 1.4;
+}
+
+.tips-list li::before {
+    content: "•";
+    position: absolute;
+    left: 6px;
+    color: #f59e0b;
+}
+
+/* Book Footer */
+.book-footer {
+    position: fixed;
+    bottom: calc(56px + env(safe-area-inset-bottom));
+    left: 0;
+    right: 0;
+    background: var(--white);
+    padding: 12px var(--spacing-md);
+    box-shadow: 0 -2px 16px rgba(0,0,0,0.08);
+    z-index: var(--z-fixed);
+}
+
+.book-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    width: 100%;
+    padding: 14px 20px;
+    background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+    color: white;
+    font-size: var(--font-size-md);
+    font-weight: 700;
+    border: none;
+    border-radius: var(--radius-md);
+    cursor: pointer;
+    transition: transform 0.2s;
+}
+
+.book-btn:active {
+    transform: scale(0.98);
+}
+
+.book-btn i {
+    font-size: var(--icon-lg);
+}
+
+/* Add bottom padding to content for fixed footer and bottom nav */
+.detail-content {
+    padding-bottom: calc(140px + env(safe-area-inset-bottom));
+}

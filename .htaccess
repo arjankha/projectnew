@@ -1,0 +1,60 @@
+RewriteEngine On
+
+# ================================================
+# Production Security & Domain Configuration
+# ================================================
+# HSTS - Tell browsers to always use HTTPS for this domain
+Header always set Strict-Transport-Security "max-age=31536000; includeSubDomains" env=HTTPS
+
+# Redirect www to non-www for consistency
+RewriteCond %{HTTP_HOST} ^www\.hmis\.bmcteachinghospital\.com$ [NC]
+RewriteRule ^(.*)$ https://hmis.bmcteachinghospital.com:%{SERVER_PORT}/$1 [R=301,L]
+
+# Block access to sensitive files and directories (allow .well-known for SSL)
+RewriteRule ^\.well-known/ - [L]
+RedirectMatch 403 /\.
+RedirectMatch 403 /config/
+RedirectMatch 403 /database/
+RedirectMatch 403 /logs/
+RedirectMatch 403 /backups/
+
+# ================================================
+# PHP Upload Limits - Allow larger file uploads
+# ================================================
+php_value upload_max_filesize 20M
+php_value post_max_size 25M
+php_value max_execution_time 300
+php_value max_input_time 300
+
+# ================================================
+# Hide /public from URL - Public Website Only
+# FULLY DYNAMIC - Works with any folder name!
+# NO MANUAL CHANGES NEEDED!
+# ================================================
+
+# List of backend/admin folders that should NOT be routed to public
+# These are accessed directly (e.g., /admin, /api, /billing, etc.)
+# Using RewriteRule pattern matching instead of hardcoded folder names
+
+# Skip rewriting for existing files and directories
+RewriteCond %{REQUEST_FILENAME} -f [OR]
+RewriteCond %{REQUEST_FILENAME} -d
+RewriteRule ^ - [L]
+
+# Skip rewriting for backend/admin folders (let them pass through)
+RewriteRule ^(admin|api|auth|billing|patients|pharmacy|appointments|hr|queue|maintenance|outpatient|profile|website-management|service-management|vendor|config|database|includes|academics|accommodation-management|assets-management|it-support|medical_equipment|token_sfx|uploads)(/.*)?$ - [L]
+
+# Route static assets (css, js, images, fonts) to public folder
+RewriteRule ^(css|js|images|fonts|sections|ajax)/(.*)$ public/$1/$2 [L]
+
+# Route root request to login page instead of public/index.php
+RewriteRule ^$ auth/login.php [L]
+
+# Route /academics or /academics.php to academics.php at root
+RewriteRule ^academics(\.php)?$ academics.php [L]
+
+# Route all other requests to public/route.php for clean URLs
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^(.*)$ public/route.php?slug=$1 [L,QSA]
+

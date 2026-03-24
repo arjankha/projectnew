@@ -1,0 +1,461 @@
+/**
+ * MODALS CSS - All modal styles
+ */
+
+/* ========================================
+   MODAL OVERLAY
+   Modals appear ABOVE header and bottom nav
+   ======================================== */
+.app-modal-overlay,
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0,0,0,0.5);
+    z-index: var(--z-modal-backdrop);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 12px;
+    /* Ensure modal content fits between header and nav */
+    padding-top: calc(var(--header-safe-area, 64px) + 12px);
+    padding-bottom: calc(var(--bottom-safe-area, 56px) + 12px);
+}
+
+.app-modal-overlay.show,
+.modal-overlay.show {
+    display: flex;
+    animation: modalFadeIn 0.2s ease;
+}
+
+@keyframes modalFadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+/* ========================================
+   MODAL CONTENT
+   ======================================== */
+.app-modal {
+    background: white;
+    width: 100%;
+    max-width: 380px;
+    /* Max height accounts for header and bottom nav */
+    max-height: calc(100dvh - var(--header-safe-area, 64px) - var(--bottom-safe-area, 56px) - 24px);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+    animation: modalSlideUp 0.3s ease;
+    display: flex;
+    flex-direction: column;
+    z-index: var(--z-modal);
+}
+
+@keyframes modalSlideUp {
+    from { transform: translateY(20px); opacity: 0; }
+    to { transform: translateY(0); opacity: 1; }
+}
+
+/* Form inside modal - ensures proper flex layout */
+.app-modal form {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    min-height: 0;
+    overflow: hidden;
+}
+
+/* ========================================
+   MODAL HEADER
+   ======================================== */
+.app-modal-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 14px;
+    border-bottom: 1px solid var(--border);
+    flex-shrink: 0;
+    background: white;
+    position: sticky;
+    top: 0;
+    z-index: 1;
+}
+
+.app-modal-header h3 {
+    font-size: var(--font-size-md);
+    font-weight: 700;
+    margin: 0;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.app-modal-header h3 i {
+    color: var(--primary);
+    font-size: var(--icon-md, 16px);
+}
+
+.app-modal-close {
+    width: 44px;
+    height: 44px;
+    border: none;
+    background: var(--gray-100);
+    border-radius: 50%;
+    font-size: 18px;
+    color: var(--text-muted);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.app-modal-close:hover {
+    background: var(--gray-200);
+}
+
+/* ========================================
+   MODAL BODY - Scrollable content area
+   ======================================== */
+.app-modal-body {
+    padding: 14px;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+    flex: 1;
+    min-height: 0;
+    overscroll-behavior: contain;
+}
+
+/* ========================================
+   MODAL FOOTER - Fixed at bottom, always visible
+   ======================================== */
+.app-modal-footer {
+    padding: 12px 14px;
+    padding-bottom: calc(12px + env(safe-area-inset-bottom, 0px));
+    border-top: 1px solid var(--border);
+    display: flex;
+    gap: 10px;
+    flex-shrink: 0;
+    background: white;
+    position: sticky;
+    bottom: 0;
+    z-index: 1;
+}
+
+.app-modal-footer .btn-cancel {
+    flex: 1;
+    padding: 14px 16px;
+    min-height: 48px;
+    border: 1px solid var(--border);
+    background: white;
+    border-radius: var(--radius-md);
+    font-size: var(--font-size-base);
+    font-weight: 600;
+    color: var(--text-muted);
+    cursor: pointer;
+}
+
+.app-modal-footer .btn-submit {
+    flex: 1;
+    padding: 14px 16px;
+    min-height: 48px;
+    border: none;
+    background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+    border-radius: var(--radius-md);
+    font-size: var(--font-size-base);
+    font-weight: 600;
+    color: white;
+    cursor: pointer;
+}
+
+.app-modal-footer .btn-submit:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+/* ========================================
+   MODAL FORM INPUTS
+   ======================================== */
+.form-section-title {
+    font-size: var(--font-size-sm, 11px);
+    font-weight: 700;
+    color: var(--primary);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin: 16px 0 8px 0;
+    padding-bottom: 6px;
+    border-bottom: 1px solid var(--gray-100);
+}
+
+.form-section-title:first-child {
+    margin-top: 0;
+}
+
+.app-form-group {
+    margin-bottom: 12px;
+}
+
+.app-form-group:last-child {
+    margin-bottom: 0;
+}
+
+.app-form-label {
+    display: block;
+    font-size: var(--font-size-sm, 11px);
+    font-weight: 600;
+    color: var(--text-dark);
+    margin-bottom: 4px;
+}
+
+.app-form-label .required {
+    color: #ef4444;
+}
+
+.app-form-input,
+.app-form-select,
+.app-form-textarea {
+    width: 100%;
+    padding: 12px 14px;
+    min-height: 44px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    font-size: var(--font-size-base);
+    font-family: inherit;
+    background: white;
+    color: var(--text-dark);
+}
+
+.app-form-input:focus,
+.app-form-select:focus,
+.app-form-textarea:focus {
+    outline: none;
+    border-color: var(--primary);
+    box-shadow: 0 0 0 2px var(--primary-light);
+}
+
+.app-form-select {
+    appearance: none;
+    background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3e%3cpath fill='none' stroke='%23666' stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='m2 5 6 6 6-6'/%3e%3c/svg%3e");
+    background-repeat: no-repeat;
+    background-position: right 10px center;
+    background-size: 10px;
+    padding-right: 30px;
+}
+
+.app-form-textarea {
+    resize: vertical;
+    min-height: 60px;
+}
+
+.app-form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+}
+
+/* ========================================
+   BOTTOM SHEET MODAL
+   ======================================== */
+.modal-sheet {
+    background: white;
+    border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+    width: 100%;
+    max-width: 480px;
+    max-height: calc(100dvh - 60px);
+    overflow-y: auto;
+    z-index: var(--z-modal);
+}
+
+.modal-sheet .modal-handle {
+    width: 36px;
+    height: 4px;
+    background: var(--gray-300);
+    border-radius: 2px;
+    margin: 10px auto;
+}
+
+.modal-sheet .modal-header {
+    padding: 0 14px 12px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.modal-sheet .modal-header h3 {
+    font-size: var(--font-size-md);
+    margin: 0;
+}
+
+.modal-sheet .modal-body {
+    padding: 14px;
+}
+
+/* ========================================
+   ALERT MODAL
+   ======================================== */
+.alert-modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.5);
+    z-index: var(--z-modal-backdrop);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.3s ease;
+}
+
+.alert-modal-overlay.show {
+    opacity: 1;
+    visibility: visible;
+}
+
+.alert-modal {
+    background: white;
+    border-radius: var(--radius-lg);
+    padding: 20px;
+    width: 100%;
+    max-width: 300px;
+    text-align: center;
+    z-index: var(--z-modal);
+}
+
+.alert-modal-icon {
+    width: 50px;
+    height: 50px;
+    background: var(--primary-light);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 12px;
+}
+
+.alert-modal-icon i {
+    font-size: var(--icon-xl, 24px);
+    color: var(--primary);
+}
+
+.alert-modal-title {
+    font-size: var(--font-size-lg);
+    margin-bottom: 6px;
+}
+
+.alert-modal-message {
+    color: var(--text-muted);
+    font-size: var(--font-size-sm);
+    margin-bottom: 16px;
+}
+
+.alert-modal-btn {
+    width: 100%;
+    padding: 10px;
+    background: var(--primary);
+    color: white;
+    border: none;
+    border-radius: var(--radius-sm);
+    font-size: var(--font-size-base);
+    font-weight: 600;
+    cursor: pointer;
+}
+
+/* ========================================
+   TOAST NOTIFICATION
+   ======================================== */
+.toast-notification {
+    position: fixed;
+    bottom: calc(var(--bottom-safe-area) + 12px);
+    left: 50%;
+    transform: translateX(-50%) translateY(100px);
+    background: white;
+    padding: 12px 16px;
+    border-radius: var(--radius-md);
+    box-shadow: 0 8px 24px rgba(0,0,0,0.15);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    z-index: var(--z-toast);
+    opacity: 0;
+    transition: all 0.3s ease;
+    max-width: calc(100% - 32px);
+}
+
+.toast-notification.show {
+    transform: translateX(-50%) translateY(0);
+    opacity: 1;
+}
+
+.toast-notification.success {
+    border-left: 3px solid #10b981;
+}
+
+.toast-notification.error {
+    border-left: 3px solid #ef4444;
+}
+
+.toast-icon {
+    font-size: var(--icon-base, 18px);
+}
+
+.toast-message {
+    font-size: var(--font-size-sm);
+    font-weight: 500;
+}
+/* ========================================
+   DETAIL ROWS (for modals with info)
+   ======================================== */
+.detail-row {
+    display: flex;
+    justify-content: space-between;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--gray-100);
+}
+
+.detail-row:last-child {
+    border-bottom: none;
+}
+
+.detail-label {
+    color: var(--text-muted);
+    font-size: var(--font-size-sm);
+}
+
+.detail-value {
+    font-weight: 600;
+    color: var(--text-dark);
+    font-size: var(--font-size-sm);
+}
+
+/* Modal Footer Buttons */
+.modal-footer .btn {
+    flex: 1;
+    padding: 10px;
+    border-radius: var(--radius-md);
+    font-weight: 600;
+    font-size: var(--font-size-sm);
+    border: none;
+    cursor: pointer;
+}
+
+.modal-footer .btn-secondary {
+    background: var(--gray-100);
+    color: var(--text-dark);
+}
+
+.modal-footer .btn-danger {
+    background: #dc2626;
+    color: white;
+}
+
+.modal-footer .btn-primary {
+    background: var(--primary);
+    color: white;
+}

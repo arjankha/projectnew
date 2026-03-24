@@ -1,0 +1,28 @@
+{
+  "appId": "app.mymediq.bmcth",
+  "appName": "Birat Medical College Teaching Hospital",
+  "webDir": "www",
+  "server": {
+    "url": "http://10.0.2.2/mymediqhmis/app",
+    "cleartext": true
+  },
+  "android": {
+    "allowMixedContent": true,
+    "backgroundColor": "#1b3062"
+  },
+  "plugins": {
+    "SplashScreen": {
+      "launchShowDuration": 1000,
+      "backgroundColor": "#1b3062",
+      "showSpinner": false
+    },
+    "StatusBar": {
+      "style": "LIGHT",
+      "backgroundColor": "#1b3062"
+    },
+    "LocalNotifications": {
+      "smallIcon": "ic_stat_icon_config_sample",
+      "iconColor": "#1b3062"
+    }
+  }
+}

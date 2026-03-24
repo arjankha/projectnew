@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 60" width="200" height="60">
+  <!-- Background -->
+  <rect width="200" height="60" fill="#ffffff" rx="5"/>
+  
+  <!-- Medical Cross -->
+  <g transform="translate(10, 15)">
+    <!-- Vertical bar -->
+    <rect x="12" y="5" width="6" height="20" fill="#2c7be5"/>
+    <!-- Horizontal bar -->
+    <rect x="7" y="12" width="16" height="6" fill="#2c7be5"/>
+  </g>
+  
+  <!-- Hospital Name -->
+  <text x="50" y="25" font-family="Arial, sans-serif" font-size="16" font-weight="bold" fill="#2c7be5">MyMediq</text>
+  <text x="50" y="42" font-family="Arial, sans-serif" font-size="12" fill="#6c757d">Hospital</text>
+  
+  <!-- Medical Symbol -->
+  <circle cx="170" cy="20" r="8" fill="none" stroke="#2c7be5" stroke-width="2"/>
+  <path d="M165,20 Q170,15 175,20 Q170,25 165,20" fill="#2c7be5"/>
+  
+  <!-- Tagline -->
+  <text x="50" y="52" font-family="Arial, sans-serif" font-size="8" fill="#adb5bd">Quality Healthcare</text>
+</svg>

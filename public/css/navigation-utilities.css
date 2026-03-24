@@ -1,0 +1,168 @@
+/**
+ * Navigation Utilities CSS
+ * Extracted from inline styles in header.php
+ * Last updated: 2025
+ */
+
+/* Mobile Navigation Chevron Animation */
+.mobile-nav-link i.fa-chevron-down {
+    transition: transform 0.3s ease;
+}
+
+.mobile-nav-link.active i.fa-chevron-down {
+    transform: rotate(180deg);
+}
+
+/* Mobile Dropdown Item Chevron */
+.mobile-dropdown-item i.fa-chevron-right {
+    float: right;
+    margin-top: 2px;
+}
+
+/* Mobile Sub-Dropdown */
+.mobile-sub-dropdown {
+    display: none;
+    padding-left: 15px;
+    background: rgba(15, 71, 124, 0.03);
+}
+
+.mobile-sub-dropdown.active {
+    display: block;
+}
+
+.mobile-sub-dropdown .mobile-dropdown-item {
+    font-size: 0.85rem;
+    padding: 8px 20px;
+}
+
+/* Navigation Call Button (Desktop) */
+.nav-call-btn {
+    display: inline-flex !important;
+    align-items: center;
+    gap: 12px;
+    background: linear-gradient(135deg, var(--db-primary, #23458b) 0%, #1a3366 100%);
+    color: white !important;
+    padding: 12px 24px;
+    border-radius: 50px;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 15px;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(35, 69, 139, 0.3);
+    border: 2px solid transparent;
+}
+
+.nav-call-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(35, 69, 139, 0.4);
+    border-color: rgba(255, 255, 255, 0.3);
+    background: linear-gradient(135deg, #1a3366 0%, var(--db-primary, #23458b) 100%);
+}
+
+.nav-call-btn i {
+    font-size: 18px;
+    animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+    0%, 100% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(1.1);
+    }
+}
+
+.nav-call-btn .call-text {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    line-height: 1.3;
+}
+
+.nav-call-btn .call-label {
+    font-size: 11px;
+    opacity: 0.9;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.nav-call-btn .call-number {
+    font-size: 16px;
+    font-weight: 700;
+    letter-spacing: 0.3px;
+}
+
+/* Emergency Call Button (Mobile Menu) */
+.mobile-emergency-call {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+    background: linear-gradient(135deg, #dc3545 0%, #c82333 100%);
+    color: white;
+    padding: 18px 30px;
+    margin: 20px;
+    border-radius: 50px;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 16px;
+    box-shadow: 0 6px 20px rgba(220, 53, 69, 0.4);
+    transition: all 0.3s ease;
+    border: 2px solid transparent;
+}
+
+.mobile-emergency-call:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 30px rgba(220, 53, 69, 0.5);
+    border-color: rgba(255, 255, 255, 0.3);
+}
+
+.mobile-emergency-call i {
+    font-size: 24px;
+    animation: pulse 2s infinite;
+}
+
+.mobile-emergency-call span {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+}
+
+.mobile-emergency-call .emergency-label {
+    font-size: 12px;
+    opacity: 0.95;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.mobile-emergency-call .emergency-number {
+    font-size: 18px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+}
+
+/* Responsive Adjustments */
+@media (max-width: 991px) {
+    .nav-call-btn {
+        display: none !important;
+    }
+}
+
+@media (max-width: 480px) {
+    .mobile-emergency-call {
+        padding: 15px 25px;
+        margin: 15px;
+        font-size: 15px;
+    }
+    
+    .mobile-emergency-call i {
+        font-size: 20px;
+    }
+    
+    .mobile-emergency-call .emergency-number {
+        font-size: 16px;
+    }
+}

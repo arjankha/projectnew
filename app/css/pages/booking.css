@@ -1,0 +1,1827 @@
+/**
+ * BOOKING PAGES CSS
+ * Styles for: book-slot.php, booking-payment.php, booking-success.php, fonepay-qr.php
+ * Optimized for mobile touch interfaces
+ */
+
+/* ========================================
+   COMPACT MOBILE OVERRIDES
+   ======================================== */
+.content-container {
+    padding-top: var(--header-safe-area, 70px) !important;
+    padding-left: 10px !important;
+    padding-right: 10px !important;
+}
+
+.section-card,
+.card {
+    padding: 10px !important;
+    margin-bottom: 8px !important;
+    border-radius: var(--radius-lg) !important;
+}
+
+.section-title {
+    font-size: 0.8rem !important;
+    margin-bottom: 8px !important;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    color: var(--text-muted);
+    font-weight: 600;
+}
+
+/* ========================================
+   DOCTOR CARD (List View - doctors.php)
+   ======================================== */
+.doctor-card {
+    display: flex;
+    gap: 12px;
+    padding: 12px;
+    background: white;
+    border-radius: var(--radius-lg);
+    box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+    margin-bottom: 10px;
+    text-decoration: none;
+    color: inherit;
+    align-items: center;
+}
+
+.doctor-card .doctor-avatar {
+    width: 70px;
+    height: 90px;
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    background: linear-gradient(135deg, var(--gray-100) 0%, var(--gray-200) 100%);
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.doctor-card .doctor-avatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.doctor-card .doctor-avatar i {
+    font-size: 2rem;
+    color: var(--text-muted);
+}
+
+.doctor-card .doctor-info {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.doctor-card .doctor-name {
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--text-dark);
+    margin: 0;
+    line-height: 1.2;
+}
+
+.doctor-card .doctor-specialty {
+    font-size: 0.8rem;
+    color: var(--primary);
+    margin: 0;
+    font-weight: 500;
+}
+
+.doctor-card .doctor-dept {
+    font-size: 0.75rem;
+    color: var(--text-muted);
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    margin-top: 2px;
+}
+
+.doctor-card .doctor-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 3px;
+    margin-top: 4px;
+    font-size: 0.7rem;
+    font-weight: 600;
+    padding: 3px 8px;
+    border-radius: 12px;
+    width: fit-content;
+}
+
+.doctor-card .doctor-status.available {
+    background: #dcfce7;
+    color: #16a34a;
+}
+
+.doctor-card .doctor-status.unavailable {
+    background: #fef3c7;
+    color: #b45309;
+}
+
+.doctor-card .card-arrow {
+    flex-shrink: 0;
+    color: var(--text-light);
+    font-size: 1rem;
+}
+
+/* Doctor Card Compact (for detail pages) */
+.doctor-card.compact {
+    padding: 10px;
+    gap: 10px;
+}
+
+.doctor-card.compact .doctor-avatar {
+    width: 56px;
+    height: 70px;
+}
+
+/* ========================================
+   DOCTOR PREVIEW (Payment page) - Compact
+   ======================================== */
+.doctor-preview {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 10px;
+}
+
+.doctor-preview .doctor-avatar {
+    width: 40px;
+    height: 50px;
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    background: var(--bg-light);
+    flex-shrink: 0;
+}
+
+.doctor-preview .doctor-avatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.doctor-preview .avatar-placeholder {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.doctor-preview .avatar-placeholder i {
+    font-size: 1.25rem;
+    color: var(--text-muted);
+}
+
+.doctor-preview .doctor-info {
+    flex: 1;
+}
+
+.doctor-preview .doctor-info h4 {
+    margin: 0 0 2px;
+    font-size: 0.9rem;
+    color: var(--primary);
+}
+
+.doctor-preview .doctor-info p {
+    margin: 0;
+    font-size: 0.75rem;
+    color: var(--text-muted);
+}
+
+/* ========================================
+   FEE CARD (Gradient) - Compact
+   ======================================== */
+.fee-card {
+    background: linear-gradient(135deg, var(--primary) 0%, #1a5a9e 100%);
+    color: white;
+    border-radius: var(--radius-lg);
+    padding: 12px 16px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+}
+
+.fee-card .fee-info {
+    flex: 1;
+}
+
+.fee-card .fee-label {
+    opacity: 0.8;
+    font-size: 0.75rem;
+}
+
+.fee-card .fee-amount {
+    font-size: 1.25rem;
+    font-weight: 700;
+}
+
+.fee-card .fee-icon {
+    font-size: 1.5rem;
+    opacity: 0.6;
+}
+
+/* ========================================
+   PATIENT INFO CARD - Compact
+   ======================================== */
+.patient-info {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 6px 0;
+}
+
+.patient-info .patient-avatar {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: var(--primary);
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.patient-info .patient-avatar i {
+    font-size: 1rem;
+}
+
+.patient-info .patient-name {
+    font-weight: 600;
+    font-size: 0.9rem;
+    color: var(--text-dark);
+}
+
+.patient-info .patient-details {
+    font-size: 0.75rem;
+    color: var(--text-muted);
+}
+
+/* ========================================
+   DATE SCROLL SELECTOR - Touch Friendly
+   ======================================== */
+.date-scroll {
+    display: flex;
+    gap: 8px;
+    overflow-x: auto;
+    padding: 6px 0;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+}
+
+.date-scroll::-webkit-scrollbar {
+    display: none;
+}
+
+.date-item {
+    flex-shrink: 0;
+    width: 52px;
+    min-height: 70px; /* Touch target */
+    padding: 8px 6px;
+    text-align: center;
+    border-radius: var(--radius-lg);
+    background: var(--gray-50);
+    border: 2px solid transparent;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.date-item:hover {
+    background: var(--primary-light);
+}
+
+.date-item.selected {
+    background: var(--primary-light);
+    border-color: var(--primary);
+}
+
+.date-item .date-day {
+    display: block;
+    font-size: 0.6rem;
+    font-weight: 600;
+    color: var(--text-muted);
+    text-transform: uppercase;
+}
+
+.date-item .date-num {
+    display: block;
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--text-dark);
+    margin: 2px 0;
+}
+
+.date-item.selected .date-num {
+    color: var(--primary);
+}
+
+.date-item .date-month {
+    display: block;
+    font-size: 0.6rem;
+    color: var(--text-muted);
+    text-transform: uppercase;
+}
+
+/* ========================================
+   SLOT SELECTION - Touch Friendly (min 44px)
+   ======================================== */
+.slot-group {
+    margin-bottom: 12px;
+}
+
+.slot-group:last-child {
+    margin-bottom: 0;
+}
+
+.slot-group-title {
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--text-muted);
+    margin-bottom: 8px;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.slots-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+}
+
+.slot-btn {
+    min-height: 50px; /* Better touch target */
+    padding: 14px 10px;
+    text-align: center;
+    border: 2px solid var(--border);
+    border-radius: var(--radius-lg);
+    background: white;
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: var(--text-dark);
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.slot-btn:hover {
+    border-color: var(--primary);
+    background: var(--primary-light);
+}
+
+.slot-btn.selected {
+    border-color: var(--primary);
+    background: var(--primary);
+    color: white;
+}
+
+.slot-btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    background: var(--gray-100);
+}
+
+/* ========================================
+   TIMER CARD - Compact
+   ======================================== */
+.timer-card {
+    background: linear-gradient(135deg, #fff7ed 0%, #ffedd5 100%);
+    border: 1px solid #fed7aa;
+    border-radius: var(--radius-lg);
+    padding: 10px 14px;
+    margin-bottom: 10px;
+}
+
+.timer-card .timer-content {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 6px;
+}
+
+.timer-card .timer-content > i {
+    color: #ea580c;
+    font-size: 1.25rem;
+}
+
+.timer-card .timer-content > div {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.timer-card .timer-content span {
+    font-size: 0.8rem;
+    color: #9a3412;
+}
+
+.timer-card .timer-content strong {
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: #c2410c;
+}
+
+.timer-card .timer-bar {
+    height: 3px;
+    background: #fed7aa;
+    border-radius: var(--radius-full);
+    overflow: hidden;
+}
+
+.timer-card .timer-progress {
+    height: 100%;
+    background: linear-gradient(90deg, #f97316, #ea580c);
+    border-radius: var(--radius-full);
+    transition: width 1s linear;
+}
+
+/* ========================================
+   PAYMENT SUMMARY - Compact
+   ======================================== */
+.summary-rows {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.summary-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 6px 0;
+    border-bottom: 1px solid var(--gray-100);
+}
+
+.summary-row:last-child {
+    border-bottom: none;
+}
+
+.summary-row span {
+    color: var(--text-muted);
+    font-size: 0.8rem;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.summary-row strong {
+    color: var(--text-dark);
+    font-weight: 600;
+    font-size: 0.85rem;
+}
+
+.summary-row.total {
+    border-top: 2px solid var(--primary-light);
+    padding-top: 10px;
+    margin-top: 4px;
+}
+
+.summary-row.total span,
+.summary-row.total strong {
+    font-size: 0.9rem;
+}
+
+.summary-row.total strong {
+    color: var(--primary);
+    font-weight: 700;
+}
+
+/* ========================================
+   PAYMENT METHODS - Touch Friendly
+   ======================================== */
+.payment-methods {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.payment-method {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px;
+    min-height: 56px; /* Touch target */
+    border: 2px solid var(--border);
+    border-radius: var(--radius-lg);
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.payment-method:hover {
+    border-color: var(--primary);
+    background: var(--primary-light);
+}
+
+.payment-method.selected {
+    border-color: var(--primary);
+    background: var(--primary-light);
+}
+
+.payment-method .method-icon {
+    width: 40px;
+    height: 40px;
+    border-radius: var(--radius-md);
+    background: var(--gray-50);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.payment-method .method-icon i {
+    font-size: 1.25rem;
+}
+
+.payment-method .method-icon.has-logo {
+    background: white;
+    padding: 4px;
+}
+
+.payment-method .method-icon img {
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+}
+
+.payment-method .method-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.payment-method .method-info h4 {
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--text-dark);
+    margin: 0 0 2px;
+}
+
+.payment-method .method-info p {
+    font-size: 0.7rem;
+    color: var(--text-muted);
+    margin: 0;
+}
+
+.payment-method .method-check {
+    color: var(--primary);
+    opacity: 0;
+    transition: opacity 0.2s ease;
+}
+
+.payment-method.selected .method-check {
+    opacity: 1;
+}
+
+/* ========================================
+   SUCCESS PAGE - Compact
+   ======================================== */
+.success-hero {
+    text-align: center;
+    padding: 20px 16px;
+}
+
+.success-icon {
+    width: 64px;
+    height: 64px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #22c55e 0%, #16a34a 100%);
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 12px;
+    animation: successPop 0.5s ease-out;
+}
+
+.success-icon i {
+    font-size: 28px;
+}
+
+@keyframes successPop {
+    0% { transform: scale(0); opacity: 0; }
+    50% { transform: scale(1.2); }
+    100% { transform: scale(1); opacity: 1; }
+}
+
+.success-hero h2 {
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: var(--text-dark);
+    margin: 0 0 4px;
+}
+
+.success-hero p {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    margin: 0;
+}
+
+/* ========================================
+   APPOINTMENT TICKET - Compact
+   ======================================== */
+.appointment-ticket {
+    background: white;
+    border-radius: var(--radius-xl);
+    box-shadow: var(--shadow-lg);
+    overflow: hidden;
+    margin-bottom: 12px;
+}
+
+.ticket-header {
+    background: linear-gradient(135deg, var(--primary) 0%, #1a5a9e 100%);
+    color: white;
+    padding: 10px 14px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.ticket-badge {
+    font-size: 0.8rem;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.ticket-number {
+    font-size: 0.75rem;
+    font-family: monospace;
+    opacity: 0.9;
+}
+
+.ticket-body {
+    padding: 12px;
+}
+
+.ticket-doctor {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 12px;
+    padding-bottom: 12px;
+    border-bottom: 1px dashed var(--border);
+}
+
+.ticket-doctor .doctor-photo {
+    width: 44px;
+    height: 56px;
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    background: var(--gray-100);
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.ticket-doctor .doctor-photo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.ticket-doctor .doctor-photo i {
+    font-size: 1.25rem;
+    color: var(--text-muted);
+}
+
+.ticket-doctor .doctor-details h3 {
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--primary);
+    margin: 0 0 2px;
+}
+
+.ticket-doctor .doctor-details p {
+    font-size: 0.75rem;
+    color: var(--text-muted);
+    margin: 0;
+}
+
+.ticket-info {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+}
+
+.ticket-info-item {
+    text-align: center;
+}
+
+.ticket-info-item .info-label {
+    font-size: 0.65rem;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    margin-bottom: 2px;
+}
+
+.ticket-info-item .info-value {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--text-dark);
+}
+
+/* ========================================
+   QR CODE
+   ======================================== */
+.qr-container {
+    text-align: center;
+    padding: var(--spacing-lg);
+    background: var(--gray-50);
+    border-radius: var(--radius-lg);
+}
+
+.qr-container .qr-code {
+    background: white;
+    padding: var(--spacing-md);
+    border-radius: var(--radius-md);
+    display: inline-block;
+    margin-bottom: var(--spacing-md);
+}
+
+.qr-container .qr-label {
+    font-size: var(--font-size-sm);
+    color: var(--text-muted);
+}
+
+/* ========================================
+   PROCESSING OVERLAY
+   ======================================== */
+.processing-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(255, 255, 255, 0.95);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    z-index: var(--z-modal);
+}
+
+.processing-overlay .spinner {
+    width: 50px;
+    height: 50px;
+    border: 4px solid var(--gray-200);
+    border-top-color: var(--primary);
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+
+.processing-overlay h3 {
+    margin: var(--spacing-lg) 0 var(--spacing-sm);
+    color: var(--primary);
+    font-size: var(--font-size-lg);
+}
+
+.processing-overlay p {
+    color: var(--text-muted);
+    font-size: var(--font-size-sm);
+    margin: 0;
+}
+
+/* ========================================
+   LOADING SPINNER
+   ======================================== */
+.loading-spinner {
+    text-align: center;
+    padding: var(--spacing-xl);
+}
+
+.loading-spinner .spinner {
+    width: 36px;
+    height: 36px;
+    border: 3px solid var(--gray-200);
+    border-top-color: var(--primary);
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+    margin: 0 auto var(--spacing-md);
+}
+
+.loading-spinner p {
+    color: var(--text-muted);
+    font-size: var(--font-size-sm);
+    margin: 0;
+}
+
+/* ========================================
+   NO SLOTS MESSAGE
+   ======================================== */
+.no-slots {
+    text-align: center;
+    padding: var(--spacing-xl);
+    color: var(--text-muted);
+}
+
+.no-slots i {
+    font-size: var(--icon-3xl);
+    margin-bottom: var(--spacing-sm);
+    opacity: 0.5;
+}
+
+.no-slots p {
+    margin: 0;
+    font-size: var(--font-size-sm);
+}
+
+/* ========================================
+   ALERT CARD
+   ======================================== */
+.alert-card {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-md);
+    padding: var(--spacing-md) var(--spacing-lg);
+    border-radius: var(--radius-lg);
+    margin-bottom: var(--spacing-md);
+}
+
+.alert-card.error {
+    background: #fff5f5;
+    border: 1px solid #fed7d7;
+    color: #c53030;
+}
+
+.alert-card.warning {
+    background: #fffbeb;
+    border: 1px solid #fcd34d;
+    color: #92400e;
+}
+
+.alert-card.success {
+    background: #f0fdf4;
+    border: 1px solid #86efac;
+    color: #166534;
+}
+
+.alert-card i {
+    font-size: var(--icon-lg);
+}
+
+/* ========================================
+   ACTION BUTTONS (Sticky Footer) - Touch
+   ======================================== */
+.sticky-book {
+    position: relative;
+    margin: var(--spacing-lg) 0;
+    padding: 10px 12px;
+    z-index: 10;
+}
+
+.book-btn {
+    width: 100%;
+    min-height: 48px; /* Touch target */
+    padding: 12px 16px;
+    background: linear-gradient(135deg, var(--primary) 0%, #1a5a9e 100%);
+    color: white;
+    font-size: 0.95rem;
+    font-weight: 600;
+    border: none;
+    border-radius: var(--radius-lg);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.book-btn:hover {
+    transform: translateY(-1px);
+    box-shadow: var(--shadow-md);
+}
+
+.book-btn:active {
+    transform: translateY(0);
+}
+
+.book-btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    transform: none;
+    background: var(--gray-400);
+}
+
+/* ========================================
+   ACTION BUTTONS ROW (Success Page)
+   ======================================== */
+.action-buttons {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 16px;
+}
+
+.action-buttons .btn,
+.action-buttons .btn-primary,
+.action-buttons .btn-secondary {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 48px; /* Touch target */
+    padding: 12px 16px;
+    border-radius: var(--radius-lg);
+    font-size: 0.9rem;
+    font-weight: 600;
+    text-decoration: none;
+    transition: all 0.2s ease;
+    cursor: pointer;
+}
+
+.action-buttons .btn-primary {
+    background: var(--primary);
+    color: white;
+    border: none;
+}
+
+.action-buttons .btn-primary:hover {
+    background: #0d3d6b;
+}
+
+.action-buttons .btn-secondary {
+    background: white;
+    color: var(--primary);
+    border: 2px solid var(--primary);
+}
+
+.action-buttons .btn-secondary:hover {
+    background: rgba(15, 71, 124, 0.05);
+}
+
+.action-buttons .btn-outline {
+    background: white;
+    border: 2px solid var(--border);
+    color: var(--text-dark);
+}
+
+.action-buttons .btn-outline:hover {
+    border-color: var(--primary);
+    color: var(--primary);
+}
+
+/* ========================================
+   PAY AT COUNTER NOTICE
+   ======================================== */
+.pay-at-counter-notice {
+    background: #fff7ed !important;
+    border-color: #fed7aa !important;
+}
+
+.pay-at-counter-notice .notice-content {
+    display: flex;
+    gap: var(--spacing-md);
+}
+
+.pay-at-counter-notice .notice-content > i {
+    color: #c2410c;
+    font-size: 1.25rem;
+    flex-shrink: 0;
+}
+
+.pay-at-counter-notice .notice-content h4 {
+    margin: 0 0 4px;
+    font-size: 0.95rem;
+    color: #9a3412;
+}
+
+.pay-at-counter-notice .notice-content p {
+    margin: 0;
+    font-size: 0.85rem;
+    color: #c2410c;
+}
+
+/* ========================================
+   FONEPAY QR PAYMENT PAGE - Compact Mobile
+   ======================================== */
+
+/* Error Card */
+.error-card {
+    text-align: center;
+    padding: 24px 16px;
+    background: white;
+    border-radius: var(--radius-xl);
+    box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+}
+
+.error-card i {
+    font-size: 2.5rem;
+    color: #dc2626;
+    margin-bottom: 12px;
+}
+
+.error-card h3 {
+    margin: 0 0 6px;
+    color: var(--text-dark);
+    font-size: 1rem;
+}
+
+.error-card p {
+    margin: 0 0 16px;
+    color: var(--text-muted);
+    font-size: 0.85rem;
+}
+
+.btn-retry {
+    display: inline-block;
+    padding: 10px 20px;
+    min-height: 44px;
+    background: var(--primary);
+    color: white;
+    border-radius: var(--radius-lg);
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 0.9rem;
+}
+
+/* Amount Card - Compact */
+.amount-card {
+    background: linear-gradient(135deg, var(--primary) 0%, #1a5a9e 100%);
+    border-radius: var(--radius-xl);
+    padding: 12px 16px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    color: white;
+    margin-bottom: 10px;
+}
+
+.amount-card span {
+    font-size: 0.8rem;
+    opacity: 0.9;
+}
+
+.amount-card strong {
+    font-size: 1.5rem;
+    font-weight: 700;
+}
+
+/* Payment Mode Selector - Compact */
+.payment-mode-selector {
+    background: white;
+    border-radius: var(--radius-xl);
+    padding: 10px;
+    margin-bottom: 10px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+}
+
+.mode-label {
+    font-size: 0.75rem;
+    color: var(--text-muted);
+    text-align: center;
+    margin-bottom: 8px;
+    font-weight: 500;
+}
+
+.mode-tabs {
+    display: flex;
+    gap: 6px;
+    background: var(--bg-light);
+    border-radius: var(--radius-lg);
+    padding: 3px;
+}
+
+.mode-tab {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2px;
+    min-height: 52px;
+    padding: 8px 10px;
+    border: none;
+    background: transparent;
+    border-radius: var(--radius-md);
+    cursor: pointer;
+    transition: all 0.2s ease;
+    color: var(--text-muted);
+}
+
+.mode-tab i {
+    font-size: 1.25rem;
+}
+
+.mode-tab span {
+    font-size: 0.75rem;
+    font-weight: 600;
+}
+
+.mode-tab.active {
+    background: var(--primary);
+    color: white;
+    box-shadow: 0 2px 8px rgba(15, 71, 124, 0.3);
+}
+
+.mode-tab:not(.active):hover {
+    background: white;
+    color: var(--primary);
+}
+
+/* Payment Mode Content */
+.payment-mode-content {
+    display: none;
+}
+
+.payment-mode-content.active {
+    display: block;
+    animation: fadeIn 0.3s ease;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* QR Card - Compact */
+.qr-card {
+    background: white;
+    border-radius: var(--radius-xl);
+    padding: 16px;
+    text-align: center;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+    margin-bottom: 10px;
+}
+
+.qr-header,
+.bank-header {
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+}
+
+.qr-header > i,
+.bank-header > i {
+    font-size: 1.5rem;
+    color: var(--primary);
+}
+
+.qr-header span,
+.bank-header span {
+    font-size: 0.9rem;
+    color: var(--text-dark);
+    font-weight: 600;
+}
+
+.qr-frame {
+    background: white;
+    border: 2px solid var(--primary);
+    border-radius: var(--radius-lg);
+    padding: 10px;
+    display: inline-block;
+    position: relative;
+}
+
+.qr-frame::before,
+.qr-frame::after {
+    content: '';
+    position: absolute;
+    width: 16px;
+    height: 16px;
+    border-color: var(--primary);
+    border-style: solid;
+}
+
+.qr-frame::before {
+    top: -2px;
+    left: -2px;
+    border-width: 2px 0 0 2px;
+    border-radius: 6px 0 0 0;
+}
+
+.qr-frame::after {
+    bottom: -2px;
+    right: -2px;
+    border-width: 0 2px 2px 0;
+    border-radius: 0 0 6px 0;
+}
+
+.qr-frame img {
+    width: 160px;
+    height: 160px;
+}
+
+.qr-placeholder {
+    width: 160px;
+    height: 160px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background: var(--bg-light);
+    border-radius: var(--radius-md);
+}
+
+.qr-placeholder i {
+    font-size: 3rem;
+    color: var(--text-muted);
+}
+
+/* Mobile Banking Guide (Right after QR) */
+.mobile-banking-guide,
+.bank-login-guide {
+    margin-top: 12px;
+    padding: 10px 12px;
+    background: #f0fdf4;
+    border: 1px solid #bbf7d0;
+    border-radius: var(--radius-md);
+    text-align: left;
+}
+
+.bank-login-guide {
+    background: #fefce8;
+    border: 1px solid #fef08a;
+}
+
+.guide-title {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: #166534;
+    margin-bottom: 8px;
+}
+
+.bank-login-guide .guide-title {
+    color: #a16207;
+}
+
+.guide-steps {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.guide-step {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.75rem;
+    color: var(--text-dark);
+}
+
+.step-num {
+    width: 18px;
+    height: 18px;
+    background: #22c55e;
+    color: white;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.65rem;
+    font-weight: 700;
+    flex-shrink: 0;
+}
+
+.bank-login-guide .step-num {
+    background: #eab308;
+}
+
+/* Supported Banking Apps - Compact Row */
+.supported-apps {
+    margin-top: 12px;
+    padding-top: 12px;
+    border-top: 1px dashed var(--border-color);
+}
+
+.apps-label {
+    font-size: 0.7rem;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 8px;
+    font-weight: 600;
+}
+
+.apps-grid {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 6px;
+}
+
+.app-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2px;
+    min-width: 48px;
+}
+
+.app-icon {
+    width: 32px;
+    height: 32px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 0.6rem;
+    color: white;
+}
+
+.app-icon.has-logo {
+    background: #f8f9fa;
+    border: 1px solid #e9ecef;
+    padding: 3px;
+    overflow: hidden;
+}
+
+.app-icon.has-logo img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.app-item span {
+    font-size: 0.55rem;
+    color: var(--text-muted);
+    white-space: nowrap;
+}
+
+/* Bank Login Card - Compact */
+.bank-login-card {
+    background: white;
+    border-radius: var(--radius-xl);
+    padding: 16px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+    margin-bottom: 10px;
+}
+
+/* Pay via Bank - Clickable Link */
+.pay-via-bank-link {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 14px 16px;
+    background: linear-gradient(135deg, #0284c7 0%, #0369a1 100%);
+    color: white;
+    border-radius: var(--radius-lg);
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 1rem;
+    margin-bottom: 16px;
+    min-height: 50px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.pay-via-bank-link:hover {
+    background: linear-gradient(135deg, #0369a1 0%, #075985 100%);
+    transform: translateY(-1px);
+}
+
+.pay-via-bank-link i:first-child {
+    font-size: 1.25rem;
+}
+
+.pay-via-bank-link span {
+    flex: 1;
+}
+
+.pay-via-bank-link i:last-child {
+    opacity: 0.7;
+}
+
+/* Bank Selection - Compact Grid */
+.bank-selection {
+    margin-bottom: 12px;
+    text-align: left;
+}
+
+.banks-label {
+    font-size: 0.75rem;
+    color: var(--text-muted);
+    margin-bottom: 8px;
+    font-weight: 600;
+}
+
+.banks-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 6px;
+}
+
+.bank-option {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    padding: 8px 6px;
+    min-height: 56px;
+    border: 2px solid var(--border-color);
+    border-radius: var(--radius-md);
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.bank-option:hover {
+    border-color: var(--primary);
+    background: rgba(15, 71, 124, 0.03);
+}
+
+.bank-option.selected {
+    border-color: var(--primary);
+    background: rgba(15, 71, 124, 0.08);
+}
+
+.bank-logo {
+    width: 28px;
+    height: 28px;
+    border-radius: 6px;
+    overflow: hidden;
+    background: #f8f9fa;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.6rem;
+    font-weight: 700;
+}
+
+.bank-logo.has-logo {
+    background: white;
+    border: 1px solid #e9ecef;
+    padding: 3px;
+}
+
+.bank-logo img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.bank-option span {
+    font-size: 0.55rem;
+    color: var(--text-dark);
+    text-align: center;
+    font-weight: 500;
+}
+
+/* Bank Login Button - Touch Friendly */
+.bank-login-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    width: 100%;
+    min-height: 48px;
+    background: linear-gradient(135deg, #0284c7 0%, #0369a1 100%);
+    color: white;
+    padding: 12px;
+    border: none;
+    border-radius: var(--radius-lg);
+    font-weight: 600;
+    font-size: 0.9rem;
+    text-decoration: none;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.bank-login-btn:hover {
+    background: linear-gradient(135deg, #0369a1 0%, #075985 100%);
+    transform: translateY(-1px);
+}
+
+.bank-login-btn i {
+    font-size: 1.1rem;
+}
+
+/* Status Card - Compact */
+.status-card {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: white;
+    border-radius: var(--radius-lg);
+    padding: 10px 12px;
+    margin-bottom: 10px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+}
+
+.status-icon {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.status-icon.waiting {
+    background: #fef3c7;
+    color: #d97706;
+    animation: pulse 2s infinite;
+}
+
+.status-icon.success {
+    background: #dcfce7;
+    color: #16a34a;
+}
+
+@keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.6; }
+}
+
+.status-icon i {
+    font-size: 1rem;
+}
+
+.status-text strong {
+    display: block;
+    color: var(--text-dark);
+    font-size: 0.85rem;
+}
+
+.status-text span {
+    font-size: 0.7rem;
+    color: var(--text-muted);
+}
+
+.status-card.success {
+    background: #f0fdf4;
+    border: 1px solid #86efac;
+}
+
+/* Summary Card (FonePay) - Compact */
+.summary-card {
+    background: var(--bg-light);
+    border-radius: var(--radius-lg);
+    padding: 12px;
+}
+
+.summary-header {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    color: var(--text-muted);
+    font-size: 0.75rem;
+    margin-bottom: 8px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.summary-card .summary-row {
+    display: flex;
+    justify-content: space-between;
+    padding: 5px 0;
+    border-bottom: none;
+}
+
+.summary-card .summary-row span {
+    color: var(--text-muted);
+    font-size: 0.8rem;
+}
+
+.summary-card .summary-row strong {
+    color: var(--text-dark);
+    font-size: 0.8rem;
+}
+
+/* ========================================
+   DOCTOR DETAILS PAGE
+   ======================================== */
+
+/* Tab Navigation - Compact & Touch Friendly */
+.detail-tabs {
+    display: flex;
+    background: white;
+    border-radius: var(--radius-lg);
+    padding: 3px;
+    margin-bottom: 10px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+}
+
+.detail-tab {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    min-height: 44px;
+    padding: 8px 10px;
+    border: none;
+    background: transparent;
+    border-radius: var(--radius-md);
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--text-muted);
+    cursor: pointer;
+    transition: all 0.2s ease;
+    position: relative;
+}
+
+.detail-tab.active {
+    background: var(--primary);
+    color: white;
+}
+
+.detail-tab:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.tab-dot {
+    position: absolute;
+    top: 5px;
+    right: 5px;
+    width: 5px;
+    height: 5px;
+    background: #22c55e;
+    border-radius: 50%;
+}
+
+.detail-tab.active .tab-dot {
+    background: white;
+}
+
+/* Tab Content */
+.tab-content {
+    display: none;
+}
+
+.tab-content.active {
+    display: block;
+    animation: fadeIn 0.3s ease;
+}
+
+/* Specialty Tags */
+.specialty-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+.specialty-tag {
+    background: var(--primary-light);
+    color: var(--primary);
+    padding: 4px 10px;
+    border-radius: 20px;
+    font-size: 0.75rem;
+    font-weight: 500;
+}
+
+/* Bio Text */
+.bio-text {
+    font-size: 0.85rem;
+    color: var(--text-dark);
+    line-height: 1.6;
+}
+
+/* Education Item */
+.edu-item {
+    display: flex;
+    gap: 10px;
+    padding: 8px 0;
+    border-bottom: 1px solid var(--gray-100);
+}
+
+.edu-item:last-child {
+    border-bottom: none;
+}
+
+.edu-icon {
+    width: 36px;
+    height: 36px;
+    background: var(--primary-light);
+    color: var(--primary);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.edu-text h4 {
+    margin: 0 0 2px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--text-dark);
+}
+
+.edu-text p {
+    margin: 0;
+    font-size: 0.75rem;
+    color: var(--text-muted);
+}
+
+/* Experience Badge */
+.experience-badge {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px;
+    background: var(--bg-light);
+    border-radius: var(--radius-md);
+}
+
+.experience-badge strong {
+    font-size: 1.25rem;
+    color: var(--primary);
+}
+
+.experience-badge span {
+    color: var(--text-muted);
+    font-size: 0.8rem;
+}
+
+/* Patient Info Row */
+.patient-info-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 6px 0;
+}
+
+/* Empty State */
+.empty-state {
+    text-align: center;
+    padding: 30px 16px;
+}
+
+.empty-icon {
+    width: 60px;
+    height: 60px;
+    background: var(--gray-100);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 12px;
+}
+
+.empty-icon i {
+    font-size: 1.5rem;
+    color: var(--text-muted);
+}
+
+.empty-state h3 {
+    margin: 0 0 4px;
+    font-size: 1rem;
+    color: var(--text-dark);
+}
+
+.empty-state p {
+    margin: 0;
+    font-size: 0.8rem;
+    color: var(--text-muted);
+}
+
+/* ========================================
+   BOOKING INFO BAR (Compact Fee + Patient)
+   ======================================== */
+.booking-info-bar {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 12px;
+    background: linear-gradient(135deg, var(--primary) 0%, #1a5a9e 100%);
+    border-radius: var(--radius-lg);
+    margin-bottom: 10px;
+    color: white;
+}
+
+.booking-info-bar .info-item {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    flex: 1;
+}
+
+.booking-info-bar .info-label {
+    font-size: 0.75rem;
+    color: rgba(255,255,255,0.9);
+}
+
+.booking-info-bar .info-value {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: #ffffff;
+}
+
+.booking-info-bar .info-value.fee {
+    font-size: 1rem;
+    font-weight: 700;
+    color: #ffffff;
+}
+
+.booking-info-bar .info-divider {
+    width: 1px;
+    height: 24px;
+    background: rgba(255,255,255,0.3);
+}

@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta content="width=device-width, initial-scale=1.0" name="viewport">
+    <title>Queue Display | MyMediQ</title>
+    
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    
+    <!-- jQuery -->
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
+    <style>
+        body {
+            background: #80808045;
+            font-family: 'Segoe UI', sans-serif;
+        }
+        .left-side {
+            position: absolute;
+            width: calc(56%);
+            height: calc(100%);
+            left: 0;
+            top: 0;
+            background: white;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            padding-top: 20px;
+        }
+        .right-side {
+            position: absolute;
+            width: calc(44%);
+            height: calc(100%);
+            right: 0;
+            top: 0;
+            background: white;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            padding-top: 20px;
+        }
+        .card-header h2 {
+            font-size: 3em;
+        }
+        .card-body h4, .card-body h1 {
+            font-size: 2.5em;
+        }
+        #squeue {
+            font-family: "Courier New", Courier, monospace;
+            font-weight: bold;
+            font-size: 250px;
+            padding: 20px 0;
+            margin: 20px 0;
+        }
+        .table {
+            font-family: "Courier New", Courier, monospace;
+            font-weight: bold;
+            background-color: #f8f9fa;
+            border-collapse: separate;
+            border-spacing: 0;
+            border: 1px solid #dee2e6;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+            width: 90%;
+            font-size: 1.8em;
+        }
+        .table thead th {
+            background-color: #253f69;
+            color: white;
+            padding: 20px;
+            text-align: center;
+        }
+        .table tbody td {
+            padding: 15px;
+            font-size: 1.2em;
+            text-align: center;
+        }
+        .table tbody tr:nth-child(even) {
+            background-color: #e9ecef;
+        }
+        .table tbody tr:hover {
+            background-color: #ced4da;
+        }
+        .info-bar {
+            position: absolute;
+            bottom: 0;
+            width: 100%;
+            background-color: #253f69;
+            color: white;
+            font-size: 1.2em;
+            font-weight: bold;
+            white-space: nowrap;
+            overflow: hidden;
+            padding: 10px 0;
+        }
+        .scroll-text {
+            display: inline-block;
+            padding-left: 100%;
+            animation: scroll 35s linear infinite;
+        }
+        @keyframes scroll {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-100%); }
+        }
+        .bold {
+            font-weight: bold;
+        }
+        .status-indicator {
+            position: fixed;
+            top: 10px;
+            right: 10px;
+            padding: 8px 15px;
+            border-radius: 5px;
+            font-size: 14px;
+            z-index: 1000;
+        }
+        .connected { background: #28a745; color: white; }
+        .loading { background: #ffc107; color: black; }
+        .error { background: #dc3545; color: white; }
+    </style>
+</head>
+
+<body>
+    <div id="status" class="status-indicator loading">Loading...</div>
+
+    <!-- Left side - Current Token Display -->
+    <div class="left-side">
+        <div class="col-md-12">
+            <div class="card">
+                <div class="card-body">
+                    <div class="container-fluid">
+                        <div class="card">
+                            <div class="card-body bg-primary">
+                                <h4 class="text-center text-white"><b>General Registration Counter</b></h4>
+                            </div>
+                        </div>
+                        <br>
+                        <div class="card">
+                            <div class="card-header bg-primary text-white">
+                                <h2 class="text-center"><b>Now Serving</b></h2>
+                            </div>
+                            <div class="card-body">
+                                <h4 class="text-center" id="sname">General Registration</h4>
+                                <hr>
+                                <div class="text-center">
+                                    <b><h1 id="squeue">---</h1></b>
+                                </div>
+                                <div class="text-center" style="margin-top: -20px;">
+                                    <h1 id="window" style="font-size: 70px; font-weight: bold;">Counter --</h1>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Right side - Previous Tokens Table -->
+    <div class="right-side">
+        <table id="oldQueueTable" class="table table-bordered">
+            <thead>
+                <tr>
+                    <th>Token Number</th>
+                    <th>Counter</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td id="queueValue5" class="bold">-</td>
+                    <td id="counterValue5" class="bold">-</td>
+                </tr>
+                <tr>
+                    <td id="queueValue4" class="bold">-</td>
+                    <td id="counterValue4" class="bold">-</td>
+                </tr>
+                <tr>
+                    <td id="queueValue3" class="bold">-</td>
+                    <td id="counterValue3" class="bold">-</td>
+                </tr>
+                <tr>
+                    <td id="queueValue2" class="bold">-</td>
+                    <td id="counterValue2" class="bold">-</td>
+                </tr>
+                <tr>
+                    <td id="queueValue1" class="bold">-</td>
+                    <td id="counterValue1" class="bold">-</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <!-- Bottom scrolling info bar -->
+    <div class="info-bar">
+        <div class="scroll-text">
+            Welcome to MyMediQ Hospital Management System - Your health is our priority - 
+            Please wait for your token to be called - 
+            For any assistance, please contact the reception desk
+        </div>
+    </div>
+
+    <script>
+        $(document).ready(function() {
+            var currentQueue = '';
+            var oldData = []; // Array to store old queue and counter values
+            const serviceId = 11; // General Registration service
+
+            function updateStatus(status, message) {
+                const statusEl = document.getElementById('status');
+                statusEl.className = `status-indicator ${status}`;
+                statusEl.textContent = message;
+            }
+
+            // Real-time polling function (same concept as the original)
+            var renderServe = setInterval(function() {
+                $.ajax({
+                    url: 'ajax-tokens.php?service_id=' + serviceId,
+                    method: "GET",
+                    dataType: "json",
+                    success: function(resp) {
+                        if (resp.success && resp.serving && resp.serving.length > 0) {
+                            // Get the most recent token (first in serving array)
+                            const latestToken = resp.serving[0];
+                            const newQueue = latestToken.token_number.padStart(3, '0');
+                            const newWindow = 'Counter ' + latestToken.counter_id;
+
+                            // Check if there's a new token
+                            if (currentQueue !== newQueue) {
+                                // Save the previous data before updating
+                                if (currentQueue !== '') {
+                                    oldData.push({
+                                        queue_no: currentQueue,
+                                        window_name: $('#window').text()
+                                    });
+                                    updateTable(); // Update the historical table
+                                }
+
+                                // Update current display
+                                currentQueue = newQueue;
+                                $('#squeue').html(newQueue);
+                                $('#window').html(newWindow);
+                                
+                                updateStatus('connected', 'Connected - ' + new Date().toLocaleTimeString());
+                            }
+                        } else {
+                            // No tokens being served
+                            if (currentQueue !== '---') {
+                                currentQueue = '---';
+                                $('#squeue').html('---');
+                                $('#window').html('Counter --');
+                            }
+                            updateStatus('connected', 'No tokens serving - ' + new Date().toLocaleTimeString());
+                        }
+                    },
+                    error: function(xhr, status, error) {
+                        console.log('AJAX Error:', error);
+                        updateStatus('error', 'Connection Error');
+                    }
+                });
+            }, 1500); // Poll every 1.5 seconds (same as original)
+
+            function updateTable() {
+                // Keep only the last 5 entries
+                if (oldData.length > 5) {
+                    oldData = oldData.slice(-5);
+                }
+
+                // Update values in the table cells (reverse order for most recent first)
+                for (let i = 0; i < 5; i++) {
+                    const dataIndex = oldData.length - 1 - i;
+                    if (dataIndex >= 0) {
+                        $('#queueValue' + (i + 1)).html(oldData[dataIndex].queue_no);
+                        $('#counterValue' + (i + 1)).html(oldData[dataIndex].window_name);
+                    } else {
+                        $('#queueValue' + (i + 1)).html('-');
+                        $('#counterValue' + (i + 1)).html('-');
+                    }
+                }
+            }
+
+            // Initial status
+            updateStatus('loading', 'Loading...');
+        });
+    </script>
+</body>
+</html>

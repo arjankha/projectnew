@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dynamic Content Organization Guide - MediQ BNH</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        .code-block {
+            background: #f8f9fa;
+            border-left: 4px solid #007bff;
+            padding: 1rem;
+            margin: 1rem 0;
+            border-radius: 0.375rem;
+        }
+        .feature-card {
+            border: 1px solid #e3e6f0;
+            border-radius: 0.35rem;
+            transition: all 0.3s;
+        }
+        .feature-card:hover {
+            box-shadow: 0 0.15rem 1.75rem 0 rgba(58, 59, 69, 0.15);
+            transform: translateY(-2px);
+        }
+        .nav-pills .nav-link.active {
+            background-color: #007bff;
+        }
+        .badge-custom {
+            font-size: 0.75rem;
+            padding: 0.375rem 0.5rem;
+        }
+    </style>
+</head>
+<body class="bg-light">
+    <div class="container-fluid py-4">
+        <div class="row">
+            <div class="col-12">
+                <div class="card">
+                    <div class="card-header bg-primary text-white">
+                        <h1 class="h4 mb-0">
+                            <i class="fas fa-cogs me-2"></i>
+                            Dynamic Content Organization System
+                        </h1>
+                        <small>Comprehensive guide for managing department content</small>
+                    </div>
+                    <div class="card-body">
+                        
+                        <!-- Navigation Tabs -->
+                        <ul class="nav nav-pills mb-4" id="pills-tab" role="tablist">
+                            <li class="nav-item" role="presentation">
+                                <button class="nav-link active" id="overview-tab" data-bs-toggle="pill" data-bs-target="#overview" role="tab">
+                                    <i class="fas fa-eye me-1"></i> Overview
+                                </button>
+                            </li>
+                            <li class="nav-item" role="presentation">
+                                <button class="nav-link" id="structure-tab" data-bs-toggle="pill" data-bs-target="#structure" role="tab">
+                                    <i class="fas fa-sitemap me-1"></i> Data Structure
+                                </button>
+                            </li>
+                            <li class="nav-item" role="presentation">
+                                <button class="nav-link" id="workflow-tab" data-bs-toggle="pill" data-bs-target="#workflow" role="tab">
+                                    <i class="fas fa-tasks me-1"></i> Workflow
+                                </button>
+                            </li>
+                            <li class="nav-item" role="presentation">
+                                <button class="nav-link" id="technical-tab" data-bs-toggle="pill" data-bs-target="#technical" role="tab">
+                                    <i class="fas fa-code me-1"></i> Technical Details
+                                </button>
+                            </li>
+                        </ul>
+
+                        <!-- Tab Content -->
+                        <div class="tab-content" id="pills-tabContent">
+                            
+                            <!-- Overview Tab -->
+                            <div class="tab-pane fade show active" id="overview" role="tabpanel">
+                                <div class="row">
+                                    <div class="col-lg-8">
+                                        <h3>System Architecture Overview</h3>
+                                        <p class="lead">Our dynamic content system provides a flexible, organized way to manage department pages with variable content sections.</p>
+                                        
+                                        <div class="row g-3">
+                                            <div class="col-md-6">
+                                                <div class="feature-card p-4 h-100">
+                                                    <div class="text-center mb-3">
+                                                        <i class="fas fa-database fa-2x text-primary"></i>
+                                                    </div>
+                                                    <h5>Normalized Database</h5>
+                                                    <p class="text-muted">Content stored in <code>page_contents</code> table with proper relationships and indexing.</p>
+                                                    <ul class="list-unstyled">
+                                                        <li><i class="fas fa-check text-success me-2"></i>Flexible field storage</li>
+                                                        <li><i class="fas fa-check text-success me-2"></i>Easy content updates</li>
+                                                        <li><i class="fas fa-check text-success me-2"></i>Version control ready</li>
+                                                    </ul>
+                                                </div>
+                                            </div>
+                                            <div class="col-md-6">
+                                                <div class="feature-card p-4 h-100">
+                                                    <div class="text-center mb-3">
+                                                        <i class="fas fa-edit fa-2x text-success"></i>
+                                                    </div>
+                                                    <h5>Dynamic Editor</h5>
+                                                    <p class="text-muted">Add/remove services, conditions, and FAQs with real-time preview.</p>
+                                                    <ul class="list-unstyled">
+                                                        <li><i class="fas fa-check text-success me-2"></i>Drag & drop interface</li>
+                                                        <li><i class="fas fa-check text-success me-2"></i>Live validation</li>
+                                                        <li><i class="fas fa-check text-success me-2"></i>Image upload support</li>
+                                                    </ul>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-lg-4">
+                                        <div class="card border-0 bg-light">
+                                            <div class="card-body">
+                                                <h5><i class="fas fa-lightbulb text-warning me-2"></i>Key Benefits</h5>
+                                                <ul class="list-unstyled">
+                                                    <li class="mb-2">
+                                                        <span class="badge bg-primary badge-custom me-2">Scalable</span>
+                                                        Easy to add new field types
+                                                    </li>
+                                                    <li class="mb-2">
+                                                        <span class="badge bg-success badge-custom me-2">Flexible</span>
+                                                        Variable content sections
+                                                    </li>
+                                                    <li class="mb-2">
+                                                        <span class="badge bg-info badge-custom me-2">Organized</span>
+                                                        Clear data categorization
+                                                    </li>
+                                                    <li class="mb-2">
+                                                        <span class="badge bg-warning badge-custom me-2">Fast</span>
+                                                        Optimized database queries
+                                                    </li>
+                                                </ul>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- Data Structure Tab -->
+                            <div class="tab-pane fade" id="structure" role="tabpanel">
+                                <h3>Database Schema & Organization</h3>
+                                
+                                <div class="row">
+                                    <div class="col-lg-6">
+                                        <h5>Core Tables</h5>
+                                        <div class="code-block">
+                                            <strong>website_pages</strong> - Main page information<br>
+                                            ├─ id (Primary Key)<br>
+                                            ├─ title<br>
+                                            ├─ slug<br>
+                                            ├─ page_type (department)<br>
+                                            └─ seo_meta<br><br>
+                                            
+                                            <strong>page_contents</strong> - Dynamic field storage<br>
+                                            ├─ id (Primary Key)<br>
+                                            ├─ page_id (Foreign Key)<br>
+                                            ├─ field_name<br>
+                                            ├─ field_value<br>
+                                            └─ field_type
+                                        </div>
+                                    </div>
+                                    <div class="col-lg-6">
+                                        <h5>Content Categories</h5>
+                                        <div class="table-responsive">
+                                            <table class="table table-sm table-striped">
+                                                <thead>
+                                                    <tr>
+                                                        <th>Category</th>
+                                                        <th>Field Pattern</th>
+                                                        <th>Example</th>
+                                                    </tr>
+                                                </thead>
+                                                <tbody>
+                                                    <tr>
+                                                        <td><span class="badge bg-primary">Basic</span></td>
+                                                        <td><code>dept_*, department_*</code></td>
+                                                        <td>dept_name, department_contact</td>
+                                                    </tr>
+                                                    <tr>
+                                                        <td><span class="badge bg-success">Overview</span></td>
+                                                        <td><code>overview_*_[number]</code></td>
+                                                        <td>overview_title_1, overview_icon_2</td>
+                                                    </tr>
+                                                    <tr>
+                                                        <td><span class="badge bg-info">Services</span></td>
+                                                        <td><code>service_*</code></td>
+                                                        <td>service_names, service_descriptions</td>
+                                                    </tr>
+                                                    <tr>
+                                                        <td><span class="badge bg-warning">Conditions</span></td>
+                                                        <td><code>condition_*</code></td>
+                                                        <td>condition_names, condition_descriptions</td>
+                                                    </tr>
+                                                    <tr>
+                                                        <td><span class="badge bg-secondary">FAQs</span></td>
+                                                        <td><code>faq_*</code></td>
+                                                        <td>faq_questions, faq_answers</td>
+                                                    </tr>
+                                                </tbody>
+                                            </table>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <div class="mt-4">
+                                    <h5>Array Field Storage Format</h5>
+                                    <div class="code-block">
+                                        <strong>Comma-Separated Values (CSV) Approach:</strong><br>
+                                        • service_names: "NICU Care,Pediatric Surgery,Emergency Care"<br>
+                                        • service_descriptions: "24/7 NICU monitoring...,Specialized surgery...,Emergency response..."<br>
+                                        • service_images: "assets/img/nicu.jpg,assets/img/surgery.jpg,assets/img/emergency.jpg"<br><br>
+                                        
+                                        <strong>Benefits:</strong> Simple parsing, efficient storage, easy updates<br>
+                                        <strong>Parsing:</strong> PHP explode() function splits into arrays for display
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- Workflow Tab -->
+                            <div class="tab-pane fade" id="workflow" role="tabpanel">
+                                <h3>Content Management Workflow</h3>
+                                
+                                <div class="row">
+                                    <div class="col-lg-8">
+                                        <h5>1. Content Creation Process</h5>
+                                        <div class="d-flex align-items-start mb-4">
+                                            <div class="bg-primary text-white rounded-circle d-flex align-items-center justify-content-center me-3" style="width: 32px; height: 32px; font-weight: bold;">1</div>
+                                            <div>
+                                                <strong>Access Department Editor</strong>
+                                                <p class="mb-1">Navigate to <code>/website-management/department-editor.php?id=[page_id]</code></p>
+                                                <small class="text-muted">Requires website.edit_pages permission</small>
+                                            </div>
+                                        </div>
+                                        
+                                        <div class="d-flex align-items-start mb-4">
+                                            <div class="bg-success text-white rounded-circle d-flex align-items-center justify-content-center me-3" style="width: 32px; height: 32px; font-weight: bold;">2</div>
+                                            <div>
+                                                <strong>Dynamic Content Addition</strong>
+                                                <p class="mb-1">Use "Add Service", "Add Condition", "Add FAQ" buttons</p>
+                                                <small class="text-muted">JavaScript dynamically creates form fields</small>
+                                            </div>
+                                        </div>
+                                        
+                                        <div class="d-flex align-items-start mb-4">
+                                            <div class="bg-info text-white rounded-circle d-flex align-items-center justify-content-center me-3" style="width: 32px; height: 32px; font-weight: bold;">3</div>
+                                            <div>
+                                                <strong>Content Processing</strong>
+                                                <p class="mb-1">DynamicContentHelper organizes and saves to database</p>
+                                                <small class="text-muted">Automatic categorization and normalization</small>
+                                            </div>
+                                        </div>
+                                        
+                                        <div class="d-flex align-items-start">
+                                            <div class="bg-warning text-white rounded-circle d-flex align-items-center justify-content-center me-3" style="width: 32px; height: 32px; font-weight: bold;">4</div>
+                                            <div>
+                                                <strong>Display Rendering</strong>
+                                                <p class="mb-1">Template dynamically displays organized content</p>
+                                                <small class="text-muted">Responsive design with proper styling</small>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-lg-4">
+                                        <div class="card border-0 bg-light h-100">
+                                            <div class="card-body">
+                                                <h6><i class="fas fa-tools text-primary me-2"></i>Tools & Files</h6>
+                                                <ul class="list-unstyled small">
+                                                    <li><strong>Editor:</strong> department-editor.php</li>
+                                                    <li><strong>Helper:</strong> dynamic_content_helper.php</li>
+                                                    <li><strong>Template:</strong> templates/department.php</li>
+                                                    <li><strong>Handler:</strong> page-handler.php</li>
+                                                </ul>
+                                                
+                                                <h6 class="mt-4"><i class="fas fa-database text-success me-2"></i>Database</h6>
+                                                <ul class="list-unstyled small">
+                                                    <li><strong>Main:</strong> website_pages</li>
+                                                    <li><strong>Content:</strong> page_contents</li>
+                                                    <li><strong>Images:</strong> file system + DB paths</li>
+                                                </ul>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- Technical Details Tab -->
+                            <div class="tab-pane fade" id="technical" role="tabpanel">
+                                <h3>Technical Implementation</h3>
+                                
+                                <div class="row">
+                                    <div class="col-12">
+                                        <h5>Key Code Components</h5>
+                                        
+                                        <div class="accordion" id="technicalAccordion">
+                                            <div class="accordion-item">
+                                                <h2 class="accordion-header" id="helperHeader">
+                                                    <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#helperCollapse">
+                                                        DynamicContentHelper Class
+                                                    </button>
+                                                </h2>
+                                                <div id="helperCollapse" class="accordion-collapse collapse show" data-bs-parent="#technicalAccordion">
+                                                    <div class="accordion-body">
+                                                        <div class="code-block">
+                                                            <strong>Key Methods:</strong><br>
+                                                            • <code>getPageContent($page_id)</code> - Retrieves and organizes all content<br>
+                                                            • <code>parseArrayFields($fields, $prefix)</code> - Converts CSV to arrays<br>
+                                                            • <code>saveArrayContent($page_id, $type, $names, $descriptions, $images)</code> - Saves dynamic arrays<br>
+                                                            • <code>getOverviewSections($content)</code> - Organizes overview cards<br><br>
+                                                            
+                                                            <strong>Usage Pattern:</strong><br>
+                                                            $content = DynamicContentHelper::getPageContent(8);<br>
+                                                            $services = $content['services']; // Auto-parsed array<br>
+                                                            $basic = $content['basic']; // Basic info fields
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            
+                                            <div class="accordion-item">
+                                                <h2 class="accordion-header" id="templateHeader">
+                                                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#templateCollapse">
+                                                        Template Structure
+                                                    </button>
+                                                </h2>
+                                                <div id="templateCollapse" class="accordion-collapse collapse" data-bs-parent="#technicalAccordion">
+                                                    <div class="accordion-body">
+                                                        <div class="code-block">
+                                                            <strong>Template Sections:</strong><br>
+                                                            1. <strong>Hero:</strong> Dynamic background, title, description<br>
+                                                            2. <strong>Overview:</strong> Cards with icons, titles, content<br>
+                                                            3. <strong>Services:</strong> Grid of service cards with images<br>
+                                                            4. <strong>Conditions:</strong> List of treatable conditions<br>
+                                                            5. <strong>FAQs:</strong> Collapsible question/answer pairs<br>
+                                                            6. <strong>Contact:</strong> Department contact information<br><br>
+                                                            
+                                                            <strong>Responsive Design:</strong><br>
+                                                            • CSS Grid for flexible layouts<br>
+                                                            • Mobile-first responsive breakpoints<br>
+                                                            • Touch-friendly interactions
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            
+                                            <div class="accordion-item">
+                                                <h2 class="accordion-header" id="editorHeader">
+                                                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#editorCollapse">
+                                                        Editor JavaScript
+                                                    </button>
+                                                </h2>
+                                                <div id="editorCollapse" class="accordion-collapse collapse" data-bs-parent="#technicalAccordion">
+                                                    <div class="accordion-body">
+                                                        <div class="code-block">
+                                                            <strong>Dynamic Functions:</strong><br>
+                                                            • <code>addService()</code> - Creates new service input fields<br>
+                                                            • <code>addFaq()</code> - Creates new FAQ input fields<br>
+                                                            • <code>removeService(button)</code> - Removes service sections<br>
+                                                            • <code>removeFaq(button)</code> - Removes FAQ sections<br><br>
+                                                            
+                                                            <strong>Features:</strong><br>
+                                                            • Dynamic form field creation<br>
+                                                            • Smooth animations on add/remove<br>
+                                                            • Input validation<br>
+                                                            • Image upload preview
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <div class="mt-4">
+                                    <h5>Best Practices</h5>
+                                    <div class="row">
+                                        <div class="col-md-6">
+                                            <div class="card border-success">
+                                                <div class="card-header bg-success text-white">
+                                                    <i class="fas fa-check-circle me-2"></i>Do
+                                                </div>
+                                                <div class="card-body">
+                                                    <ul class="mb-0">
+                                                        <li>Use helper methods for content operations</li>
+                                                        <li>Validate input data before saving</li>
+                                                        <li>Test dynamic additions/removals</li>
+                                                        <li>Optimize images for web display</li>
+                                                        <li>Follow naming conventions for fields</li>
+                                                    </ul>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <div class="card border-danger">
+                                                <div class="card-header bg-danger text-white">
+                                                    <i class="fas fa-times-circle me-2"></i>Don't
+                                                </div>
+                                                <div class="card-body">
+                                                    <ul class="mb-0">
+                                                        <li>Directly manipulate page_contents table</li>
+                                                        <li>Use complex JSON in field_value</li>
+                                                        <li>Skip input sanitization</li>
+                                                        <li>Create duplicate field names</li>
+                                                        <li>Ignore database constraints</li>
+                                                    </ul>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="mt-4 p-3 bg-light rounded">
+                            <h6><i class="fas fa-info-circle text-info me-2"></i>Next Steps</h6>
+                            <p class="mb-2">To extend this system for other page types:</p>
+                            <ol class="mb-0">
+                                <li>Create specific helper methods in DynamicContentHelper</li>
+                                <li>Add new field categories and naming patterns</li>
+                                <li>Design appropriate templates for new content types</li>
+                                <li>Implement corresponding editor interfaces</li>
+                                <li>Test thoroughly with various content scenarios</li>
+                            </ol>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

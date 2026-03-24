@@ -1,0 +1,49 @@
+# MyMediQ HMIS - Robots.txt
+# Allow search engines to crawl public pages
+
+User-agent: *
+
+# Crawl delay for polite crawling
+Crawl-delay: 1
+
+# Allow public pages
+Allow: /
+Allow: /public/
+Allow: /doctor/
+Allow: /doctors/
+
+# Allow public appointment booking
+Allow: /public/book-appointment
+
+# Disallow admin and private areas
+Disallow: /admin/
+Disallow: /hr/
+Disallow: /queue/
+Disallow: /billing/
+Disallow: /config/
+Disallow: /includes/
+Disallow: /logs/
+Disallow: /cache/
+Disallow: /vendor/
+Disallow: /database/
+Disallow: /auth/
+Disallow: /api/
+Disallow: /patients/
+Disallow: /pharmacy/
+Disallow: /appointments/
+Disallow: /profile/
+Disallow: /website-management/
+Disallow: /service-management/
+Disallow: /academics/
+Disallow: /accommodation-management/
+Disallow: /assets-management/
+Disallow: /it-support/
+Disallow: /medical_equipment/
+Disallow: /outpatient/
+Disallow: /maintenance/
+
+# Disallow query strings that might create duplicate content
+Disallow: /*?*
+
+# Sitemap locations
+Sitemap: https://biratnursinghome.com/public/sitemap.php

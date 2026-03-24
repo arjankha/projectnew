@@ -1,0 +1,326 @@
+/**
+ * RECORDS PAGE CSS
+ */
+
+/* Records Tab Navigation */
+.records-tabs {
+    display: flex;
+    background: white;
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-sm);
+    margin-bottom: 12px;
+    overflow: hidden;
+}
+
+.records-tab {
+    flex: 1;
+    padding: 12px;
+    min-height: 44px;
+    text-align: center;
+    font-size: var(--font-size-sm);
+    font-weight: 500;
+    color: var(--text-muted);
+    background: none;
+    border: none;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.records-tab.active {
+    color: var(--primary);
+    background: rgba(79, 70, 229, 0.05);
+    border-bottom: 2px solid var(--primary);
+}
+
+.records-tab i {
+    display: block;
+    font-size: var(--icon-base, 18px);
+    margin-bottom: 4px;
+}
+
+/* Record Card */
+.record-card {
+    background: white;
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-sm);
+    margin-bottom: 10px;
+    overflow: hidden;
+}
+
+.record-card-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 12px;
+    background: var(--gray-50);
+    border-bottom: 1px solid var(--gray-100);
+}
+
+.record-icon {
+    width: 36px;
+    height: 36px;
+    border-radius: var(--radius-sm);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: var(--icon-md, 16px);
+}
+
+.record-icon.lab {
+    background: rgba(59, 130, 246, 0.1);
+    color: #3b82f6;
+}
+
+.record-icon.prescription {
+    background: rgba(34, 197, 94, 0.1);
+    color: #22c55e;
+}
+
+.record-icon.report {
+    background: rgba(245, 158, 11, 0.1);
+    color: #f59e0b;
+}
+
+.record-icon.scan {
+    background: rgba(168, 85, 247, 0.1);
+    color: #a855f7;
+}
+
+.record-header-text {
+    flex: 1;
+    min-width: 0;
+}
+
+.record-title {
+    font-size: var(--font-size-sm);
+    font-weight: 600;
+    color: var(--text-dark);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.record-date {
+    font-size: var(--font-size-xs);
+    color: var(--text-muted);
+}
+
+.record-actions {
+    display: flex;
+    gap: 6px;
+}
+
+.record-action-btn {
+    width: 44px;
+    height: 44px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: white;
+    border: 1px solid var(--gray-200);
+    border-radius: var(--radius-md);
+    color: var(--text-muted);
+    cursor: pointer;
+    font-size: 16px;
+}
+
+.record-action-btn:hover {
+    color: var(--primary);
+    border-color: var(--primary);
+}
+
+/* Record Details */
+.record-card-body {
+    padding: 10px 12px;
+}
+
+.record-detail-row {
+    display: flex;
+    justify-content: space-between;
+    padding: 6px 0;
+    border-bottom: 1px solid var(--gray-50);
+}
+
+.record-detail-row:last-child {
+    border-bottom: none;
+}
+
+.record-detail-label {
+    font-size: var(--font-size-xs);
+    color: var(--text-muted);
+}
+
+.record-detail-value {
+    font-size: var(--font-size-xs);
+    font-weight: 500;
+    color: var(--text-dark);
+}
+
+/* Lab Results */
+.lab-results {
+    padding: 10px 12px;
+}
+
+.lab-result-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 8px 0;
+    border-bottom: 1px solid var(--gray-50);
+}
+
+.lab-result-item:last-child {
+    border-bottom: none;
+}
+
+.lab-result-name {
+    font-size: var(--font-size-sm);
+    color: var(--text-dark);
+}
+
+.lab-result-value {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.lab-value {
+    font-size: var(--font-size-sm);
+    font-weight: 600;
+}
+
+.lab-unit {
+    font-size: var(--font-size-xs);
+    color: var(--text-muted);
+}
+
+.lab-status {
+    padding: 2px 6px;
+    border-radius: var(--radius-full);
+    font-size: var(--font-size-2xs, 9px);
+    font-weight: 600;
+}
+
+.lab-status.normal {
+    background: rgba(34, 197, 94, 0.1);
+    color: #22c55e;
+}
+
+.lab-status.high {
+    background: rgba(239, 68, 68, 0.1);
+    color: #ef4444;
+}
+
+.lab-status.low {
+    background: rgba(59, 130, 246, 0.1);
+    color: #3b82f6;
+}
+
+/* Prescription Card */
+.prescription-items {
+    padding: 10px 12px;
+}
+
+.prescription-item {
+    display: flex;
+    gap: 10px;
+    padding: 8px 0;
+    border-bottom: 1px solid var(--gray-50);
+}
+
+.prescription-item:last-child {
+    border-bottom: none;
+}
+
+.medicine-icon {
+    width: 32px;
+    height: 32px;
+    background: rgba(34, 197, 94, 0.1);
+    border-radius: var(--radius-sm);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #22c55e;
+    font-size: var(--icon-sm, 14px);
+}
+
+.medicine-info {
+    flex: 1;
+}
+
+.medicine-name {
+    font-size: var(--font-size-sm);
+    font-weight: 600;
+    color: var(--text-dark);
+    margin-bottom: 2px;
+}
+
+.medicine-dosage {
+    font-size: var(--font-size-xs);
+    color: var(--text-muted);
+}
+
+.medicine-duration {
+    font-size: var(--font-size-xs);
+    color: var(--primary);
+}
+
+/* Timeline View */
+.records-timeline {
+    position: relative;
+    padding-left: 24px;
+}
+
+.records-timeline::before {
+    content: '';
+    position: absolute;
+    left: 8px;
+    top: 0;
+    bottom: 0;
+    width: 2px;
+    background: var(--gray-200);
+}
+
+.timeline-item {
+    position: relative;
+    padding-bottom: 16px;
+}
+
+.timeline-dot {
+    position: absolute;
+    left: -24px;
+    top: 0;
+    width: 18px;
+    height: 18px;
+    background: white;
+    border: 3px solid var(--primary);
+    border-radius: 50%;
+}
+
+.timeline-date {
+    font-size: var(--font-size-xs);
+    color: var(--text-muted);
+    margin-bottom: 6px;
+}
+
+/* Upload Button */
+.upload-record-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    width: 100%;
+    padding: 14px;
+    background: white;
+    border: 2px dashed var(--gray-300);
+    border-radius: var(--radius-lg);
+    color: var(--text-muted);
+    font-size: var(--font-size-sm);
+    cursor: pointer;
+    margin-bottom: 12px;
+}
+
+.upload-record-btn:hover {
+    border-color: var(--primary);
+    color: var(--primary);
+}

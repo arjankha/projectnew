@@ -1,0 +1,963 @@
+<?php
+/**
+ * Academics Section Editor
+ * Manage content for the academics landing page sections
+ */
+
+// Load everything automatically
+include '../includes/initial.php';
+
+// Check specific permission for content management
+if (!hasPermission('website.access')) {
+    header('HTTP/1.1 403 Forbidden');
+    include '../403.php';
+    exit;
+}
+
+// Get database connection
+$pdo = getDatabaseConnection();
+
+// Helper function to get content from database
+function getAcademicsContent($identifier) {
+    global $pdo;
+    try {
+        $stmt = $pdo->prepare("SELECT content FROM website_content_sections WHERE identifier = ? AND status = 'active'");
+        $stmt->execute([$identifier]);
+        $result = $stmt->fetch();
+        return $result ? $result['content'] : '';
+    } catch (Exception $e) {
+        return '';
+    }
+}
+
+// Helper function to get all academics sections
+function getAcademicsSections() {
+    global $pdo;
+    try {
+        $stmt = $pdo->query("SELECT * FROM website_sections WHERE page = 'academics' AND is_active = 1 ORDER BY display_order");
+        return $stmt->fetchAll(PDO::FETCH_ASSOC);
+    } catch (Exception $e) {
+        return [];
+    }
+}
+
+// Helper function to get content for a section
+function getSectionContent($section_id) {
+    global $pdo;
+    try {
+        $stmt = $pdo->prepare("SELECT * FROM website_content_sections WHERE section_id = ? AND status = 'active' ORDER BY identifier");
+        $stmt->execute([$section_id]);
+        return $stmt->fetchAll(PDO::FETCH_ASSOC);
+    } catch (Exception $e) {
+        return [];
+    }
+}
+
+// Handle form submission
+$success_message = '';
+$error_message = '';
+
+if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+    try {
+        $pdo->beginTransaction();
+        
+        foreach ($_POST as $key => $value) {
+            if (strpos($key, 'academics_') === 0) {
+                $identifier = $key;
+                $content = trim($value);
+                
+                // Check if exists
+                $stmt = $pdo->prepare("SELECT id FROM website_content_sections WHERE identifier = ?");
+                $stmt->execute([$identifier]);
+                $exists = $stmt->fetch();
+                
+                if ($exists) {
+                    $stmt = $pdo->prepare("UPDATE website_content_sections SET content = ?, updated_at = NOW() WHERE identifier = ?");
+                    $stmt->execute([$content, $identifier]);
+                }
+            }
+        }
+        
+        $pdo->commit();
+        $success_message = 'Academics content updated successfully!';
+        
+    } catch (Exception $e) {
+        $pdo->rollBack();
+        $error_message = 'Error updating content: ' . $e->getMessage();
+    }
+}
+
+// Get sections
+$sections = getAcademicsSections();
+
+// Get theme colors from system settings
+try {
+    $stmt = $pdo->prepare("SELECT setting_value FROM system_settings WHERE setting_key = ?");
+    $stmt->execute(['primary_color']);
+    $result = $stmt->fetch();
+    $primary_color = $result ? $result['setting_value'] : '#1b3062';
+} catch (Exception $e) {
+    $primary_color = '#1b3062';
+}
+?>
+
+<!-- Page Content -->
+<div class="container-fluid py-4">
+    <div class="row mb-4">
+        <div class="col-12">
+            <div class="d-flex justify-content-between align-items-center">
+                <div>
+                    <h4 class="mb-1"><i class="fas fa-graduation-cap me-2"></i>Academics Page Editor</h4>
+                    <p class="text-muted mb-0">Manage ALL content for the medical college academics landing page (16 sections)</p>
+                </div>
+                <div>
+                    <a href="academics-data-manager.php" class="btn btn-success me-2">
+                        <i class="fas fa-database me-1"></i> Data Manager
+                    </a>
+                    <a href="../public/pages/academics.php" target="_blank" class="btn btn-outline-primary">
+                        <i class="fas fa-external-link-alt me-1"></i> Preview Page
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <?php if ($success_message): ?>
+    <div class="alert alert-success alert-dismissible fade show" role="alert">
+        <i class="fas fa-check-circle me-2"></i><?php echo $success_message; ?>
+        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+    </div>
+    <?php endif; ?>
+    
+    <?php if ($error_message): ?>
+    <div class="alert alert-danger alert-dismissible fade show" role="alert">
+        <i class="fas fa-exclamation-circle me-2"></i><?php echo $error_message; ?>
+        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+    </div>
+    <?php endif; ?>
+    
+    <form method="POST" id="academicsForm">
+        <div class="row">
+            <div class="col-lg-8">
+                <!-- Section Accordion -->
+                <div class="accordion" id="sectionsAccordion">
+                    
+                    <!-- Hero Section -->
+                    <div class="accordion-item">
+                        <h2 class="accordion-header">
+                            <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#heroSection">
+                                <i class="fas fa-image me-2 text-primary"></i> Hero Section
+                            </button>
+                        </h2>
+                        <div id="heroSection" class="accordion-collapse collapse show" data-bs-parent="#sectionsAccordion">
+                            <div class="accordion-body">
+                                <div class="row g-3">
+                                    <div class="col-12">
+                                        <label class="form-label fw-semibold">Hero Title</label>
+                                        <input type="text" name="academics_hero_title" class="form-control" 
+                                               value="<?php echo htmlspecialchars(getAcademicsContent('academics_hero_title')); ?>"
+                                               placeholder="Enter hero title">
+                                    </div>
+                                    <div class="col-12">
+                                        <label class="form-label fw-semibold">Hero Description</label>
+                                        <textarea name="academics_hero_description" class="form-control" rows="3"
+                                                  placeholder="Enter hero description"><?php echo htmlspecialchars(getAcademicsContent('academics_hero_description')); ?></textarea>
+                                    </div>
+                                    <div class="col-12">
+                                        <label class="form-label fw-semibold">Background Image URL</label>
+                                        <div class="input-group">
+                                            <input type="text" name="academics_hero_image" id="academics_hero_image" class="form-control" 
+                                                   value="<?php echo htmlspecialchars(getAcademicsContent('academics_hero_image')); ?>"
+                                                   placeholder="Enter image URL or choose from library">
+                                            <button type="button" class="btn btn-outline-primary" onclick="openUniversalMediaLibrary('academics_hero_image')">
+                                                <i class="fas fa-images me-1"></i> Choose Image
+                                            </button>
+                                        </div>
+                                        <small class="text-muted">Recommended size: 1920x600 pixels</small>
+                                        <?php 
+                                        $currentImg = getAcademicsContent('academics_hero_image');
+                                        if ($currentImg): ?>
+                                        <div class="mt-2">
+                                            <img src="<?php echo htmlspecialchars($currentImg); ?>" class="img-thumbnail" style="max-height: 100px;" alt="Preview">
+                                        </div>
+                                        <?php endif; ?>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label class="form-label fw-semibold">Primary Button Text</label>
+                                        <input type="text" name="academics_hero_cta_text" class="form-control" 
+                                               value="<?php echo htmlspecialchars(getAcademicsContent('academics_hero_cta_text')); ?>"
+                                               placeholder="e.g. Explore Programs">
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label class="form-label fw-semibold">Secondary Button Text</label>
+                                        <input type="text" name="academics_hero_secondary_text" class="form-control" 
+                                               value="<?php echo htmlspecialchars(getAcademicsContent('academics_hero_secondary_text')); ?>"
+                                               placeholder="e.g. Apply Now">
+                                    </div>
+                                    <div class="col-12">
+                                        <label class="form-label fw-semibold">Hero Video URL (Optional)</label>
+                                        <input type="text" name="academics_hero_video" class="form-control" 
+                                               value="<?php echo htmlspecialchars(getAcademicsContent('academics_hero_video')); ?>"
+                                               placeholder="YouTube or video URL">
+                                    </div>
+                                    <div class="col-12">
+                                        <label class="form-label fw-semibold">Campus Tour Video URL (Optional)</label>
+                                        <input type="text" name="academics_campus_video" class="form-control" 
+                                               value="<?php echo htmlspecialchars(getAcademicsContent('academics_campus_video')); ?>"
+                                               placeholder="Campus virtual tour video URL">
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Welcome Section -->
+                    <div class="accordion-item">
+                        <h2 class="accordion-header">
+                            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#welcomeSection">
+                                <i class="fas fa-images me-2 text-primary"></i> Welcome/About Section
+                            </button>
+                        </h2>
+                        <div id="welcomeSection" class="accordion-collapse collapse" data-bs-parent="#sectionsAccordion">
+                            <div class="accordion-body">
+                                <div class="alert alert-info mb-3">
+                                    <i class="fas fa-info-circle me-2"></i>
+                                    Main text is pulled from System Settings → College Info. Here you can manage the 3 images.
+                                </div>
+                                <div class="row g-3">
+                                    <div class="col-12">
+                                        <label class="form-label fw-semibold">Main Image URL</label>
+                                        <div class="input-group">
+                                            <input type="text" name="academics_welcome_image_main" id="academics_welcome_image_main" class="form-control" 
+                                                   value="<?php echo htmlspecialchars(getAcademicsContent('academics_welcome_image_main')); ?>"
+                                                   placeholder="Main collage image">
+                                            <button type="button" class="btn btn-outline-primary" onclick="openUniversalMediaLibrary('academics_welcome_image_main')">
+                                                <i class="fas fa-images me-1"></i> Choose Image
+                                            </button>
+                                        </div>
+                                        <?php 
+                                        $currentImg = getAcademicsContent('academics_welcome_image_main');
+                                        if ($currentImg): ?>
+                                        <div class="mt-2">
+                                            <img src="<?php echo htmlspecialchars($currentImg); ?>" class="img-thumbnail" style="max-height: 80px;" alt="Preview">
+                                        </div>
+                                        <?php endif; ?>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label class="form-label fw-semibold">Secondary Image 1</label>
+                                        <div class="input-group">
+                                            <input type="text" name="academics_welcome_image_secondary" id="academics_welcome_image_secondary" class="form-control" 
+                                                   value="<?php echo htmlspecialchars(getAcademicsContent('academics_welcome_image_secondary')); ?>"
+                                                   placeholder="Secondary image">
+                                            <button type="button" class="btn btn-outline-primary" onclick="openUniversalMediaLibrary('academics_welcome_image_secondary')">
+                                                <i class="fas fa-images"></i>
+                                            </button>
+                                        </div>
+                                        <?php 
+                                        $currentImg = getAcademicsContent('academics_welcome_image_secondary');
+                                        if ($currentImg): ?>
+                                        <div class="mt-2">
+                                            <img src="<?php echo htmlspecialchars($currentImg); ?>" class="img-thumbnail" style="max-height: 60px;" alt="Preview">
+                                        </div>
+                                        <?php endif; ?>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label class="form-label fw-semibold">Tertiary Image</label>
+                                        <div class="input-group">
+                                            <input type="text" name="academics_welcome_image_tertiary" id="academics_welcome_image_tertiary" class="form-control" 
+                                                   value="<?php echo htmlspecialchars(getAcademicsContent('academics_welcome_image_tertiary')); ?>"
+                                                   placeholder="Third image">
+                                            <button type="button" class="btn btn-outline-primary" onclick="openUniversalMediaLibrary('academics_welcome_image_tertiary')">
+                                                <i class="fas fa-images"></i>
+                                            </button>
+                                        </div>
+                                        <?php 
+                                        $currentImg = getAcademicsContent('academics_welcome_image_tertiary');
+                                        if ($currentImg): ?>
+                                        <div class="mt-2">
+                                            <img src="<?php echo htmlspecialchars($currentImg); ?>" class="img-thumbnail" style="max-height: 60px;" alt="Preview">
+                                        </div>
+                                        <?php endif; ?>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Dean's Message Section -->
+                    <div class="accordion-item">
+                        <h2 class="accordion-header">
+                            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#deanSection">
+                                <i class="fas fa-user-tie me-2 text-secondary"></i> Principal/Dean's Message
+                            </button>
+                        </h2>
+                        <div id="deanSection" class="accordion-collapse collapse" data-bs-parent="#sectionsAccordion">
+                            <div class="accordion-body">
+                                <div class="row g-3">
+                                    <div class="col-md-6">
+                                        <label class="form-label fw-semibold">Name</label>
+                                        <input type="text" name="academics_dean_name" class="form-control" 
+                                               value="<?php echo htmlspecialchars(getAcademicsContent('academics_dean_name')); ?>"
+                                               placeholder="Prof. Dr. Full Name">
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label class="form-label fw-semibold">Designation</label>
+                                        <input type="text" name="academics_dean_designation" class="form-control" 
+                                               value="<?php echo htmlspecialchars(getAcademicsContent('academics_dean_designation')); ?>"
+                                               placeholder="Principal & Dean">
+                                    </div>
+                                    <div class="col-12">
+                                        <label class="form-label fw-semibold">Qualifications</label>
+                                        <input type="text" name="academics_dean_qualifications" class="form-control" 
+                                               value="<?php echo htmlspecialchars(getAcademicsContent('academics_dean_qualifications')); ?>"
+                                               placeholder="MBBS, MD, FRCS">
+                                    </div>
+                                    <div class="col-12">
+                                        <label class="form-label fw-semibold">Photo URL</label>
+                                        <div class="input-group">
+                                            <input type="text" name="academics_dean_image" id="academics_dean_image" class="form-control" 
+                                                   value="<?php echo htmlspecialchars(getAcademicsContent('academics_dean_image')); ?>"
+                                                   placeholder="Dean's professional photo">
+                                            <button type="button" class="btn btn-outline-primary" onclick="openUniversalMediaLibrary('academics_dean_image')">
+                                                <i class="fas fa-images me-1"></i> Choose Image
+                                            </button>
+                                        </div>
+                                        <?php 
+                                        $currentImg = getAcademicsContent('academics_dean_image');
+                                        if ($currentImg): ?>
+                                        <div class="mt-2">
+                                            <img src="<?php echo htmlspecialchars($currentImg); ?>" class="img-thumbnail" style="max-height: 100px;" alt="Preview">
+                                        </div>
+                                        <?php endif; ?>
+                                    </div>
+                                    <div class="col-12">
+                                        <label class="form-label fw-semibold">Message</label>
+                                        <textarea name="academics_dean_message" class="form-control" rows="8"
+                                                  placeholder="Welcome message from the Dean/Principal"><?php echo htmlspecialchars(getAcademicsContent('academics_dean_message')); ?></textarea>
+                                        <small class="text-muted">This appears as a quote on the academics page</small>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Programs Section -->
+                    <div class="accordion-item">
+                        <h2 class="accordion-header">
+                            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#programsSection">
+                                <i class="fas fa-book-medical me-2 text-success"></i> Programs Section
+                            </button>
+                        </h2>
+                        <div id="programsSection" class="accordion-collapse collapse" data-bs-parent="#sectionsAccordion">
+                            <div class="accordion-body">
+                                <div class="alert alert-info mb-3">
+                                    <i class="fas fa-info-circle me-2"></i>
+                                    Programs are managed from <a href="../academics/programs.php" class="alert-link">Academics &rarr; Programs</a> module.
+                                    Here you can customize the section title and description.
+                                </div>
+                                <div class="row g-3">
+                                    <div class="col-12">
+                                        <label class="form-label fw-semibold">Section Title</label>
+                                        <input type="text" name="academics_programs_title" class="form-control" 
+                                               value="<?php echo htmlspecialchars(getAcademicsContent('academics_programs_title')); ?>"
+                                               placeholder="e.g. Our Academic Programs">
+                                    </div>
+                                    <div class="col-12">
+                                        <label class="form-label fw-semibold">Section Description</label>
+                                        <textarea name="academics_programs_description" class="form-control" rows="2"
+                                                  placeholder="Brief description about programs"><?php echo htmlspecialchars(getAcademicsContent('academics_programs_description')); ?></textarea>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Features Section -->
+                    <div class="accordion-item">
+                        <h2 class="accordion-header">
+                            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#featuresSection">
+                                <i class="fas fa-star me-2 text-warning"></i> Why Choose Us Section
+                            </button>
+                        </h2>
+                        <div id="featuresSection" class="accordion-collapse collapse" data-bs-parent="#sectionsAccordion">
+                            <div class="accordion-body">
+                                <div class="row g-3">
+                                    <div class="col-12">
+                                        <label class="form-label fw-semibold">Section Title</label>
+                                        <input type="text" name="academics_features_title" class="form-control" 
+                                               value="<?php echo htmlspecialchars(getAcademicsContent('academics_features_title')); ?>"
+                                               placeholder="e.g. Why Choose Us">
+                                    </div>
+                                    <div class="col-12">
+                                        <label class="form-label fw-semibold">Section Description</label>
+                                        <textarea name="academics_features_description" class="form-control" rows="2"
+                                                  placeholder="Brief description"><?php echo htmlspecialchars(getAcademicsContent('academics_features_description')); ?></textarea>
+                                    </div>
+                                </div>
+                                <hr class="my-4">
+                                <div class="alert alert-warning">
+                                    <i class="fas fa-exclamation-triangle me-2"></i>
+                                    <strong>Note:</strong> The 6 feature cards content is currently hardcoded in the section file. 
+                                    Consider creating a database table if you need to manage individual features dynamically.
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Stats Section -->
+                    <div class="accordion-item">
+                        <h2 class="accordion-header">
+                            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#statsSection">
+                                <i class="fas fa-chart-bar me-2 text-info"></i> Statistics Section
+                            </button>
+                        </h2>
+                        <div id="statsSection" class="accordion-collapse collapse" data-bs-parent="#sectionsAccordion">
+                            <div class="accordion-body">
+                                <div class="alert alert-info mb-3">
+                                    <i class="fas fa-info-circle me-2"></i>
+                                    Statistics are automatically pulled from the database (programs, students, departments, faculty, beds).
+                                </div>
+                                <div class="row g-3">
+                                    <div class="col-12">
+                                        <label class="form-label fw-semibold">Section Title</label>
+                                        <input type="text" name="academics_stats_title" class="form-control" 
+                                               value="<?php echo htmlspecialchars(getAcademicsContent('academics_stats_title')); ?>"
+                                               placeholder="e.g. Our Impact in Numbers">
+                                    </div>
+                                    <div class="col-12">
+                                        <label class="form-label fw-semibold">Section Description</label>
+                                        <textarea name="academics_stats_description" class="form-control" rows="2"
+                                                  placeholder="Brief description"><?php echo htmlspecialchars(getAcademicsContent('academics_stats_description')); ?></textarea>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Placements Section -->
+                    <div class="accordion-item">
+                        <h2 class="accordion-header">
+                            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#placementsSection">
+                                <i class="fas fa-briefcase me-2 text-success"></i> Placements & Career Outcomes
+                            </button>
+                        </h2>
+                        <div id="placementsSection" class="accordion-collapse collapse" data-bs-parent="#sectionsAccordion">
+                            <div class="accordion-body">
+                                <h6 class="mb-3">Placement Statistics</h6>
+                                <div class="row g-3 mb-4">
+                                    <div class="col-md-6">
+                                        <label class="form-label fw-semibold">Graduate Employment Rate (%)</label>
+                                        <input type="number" name="academics_placement_rate" class="form-control" 
+                                               value="<?php echo htmlspecialchars(getAcademicsContent('academics_placement_rate')); ?>"
+                                               placeholder="e.g. 95" min="0" max="100">
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label class="form-label fw-semibold">Alumni Worldwide</label>
+                                        <input type="number" name="academics_alumni_worldwide" class="form-control" 
+                                               value="<?php echo htmlspecialchars(getAcademicsContent('academics_alumni_worldwide')); ?>"
+                                               placeholder="e.g. 5000">
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label class="form-label fw-semibold">Partner Hospitals</label>
+                                        <input type="number" name="academics_partner_hospitals" class="form-control" 
+                                               value="<?php echo htmlspecialchars(getAcademicsContent('academics_partner_hospitals')); ?>"
+                                               placeholder="e.g. 50">
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label class="form-label fw-semibold">Avg. Starting Package (Optional)</label>
+                                        <input type="text" name="academics_avg_salary" class="form-control" 
+                                               value="<?php echo htmlspecialchars(getAcademicsContent('academics_avg_salary')); ?>"
+                                               placeholder="e.g. Rs. 80,000/month">
+                                    </div>
+                                </div>
+                                <hr>
+                                <div class="alert alert-warning">
+                                    <i class="fas fa-exclamation-triangle me-2"></i>
+                                    <strong>Note:</strong> Career paths and alumni workplaces are currently hardcoded. 
+                                    Consider creating database tables if dynamic management is needed.
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Admission CTA Section -->
+                    <div class="accordion-item">
+                        <h2 class="accordion-header">
+                            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#admissionSection">
+                                <i class="fas fa-paper-plane me-2 text-danger"></i> Admission Call-to-Action
+                            </button>
+                        </h2>
+                        <div id="admissionSection" class="accordion-collapse collapse" data-bs-parent="#sectionsAccordion">
+                            <div class="accordion-body">
+                                <div class="row g-3">
+                                    <div class="col-12">
+                                        <label class="form-label fw-semibold">Section Title</label>
+                                        <input type="text" name="academics_admission_title" class="form-control" 
+                                               value="<?php echo htmlspecialchars(getAcademicsContent('academics_admission_title')); ?>"
+                                               placeholder="e.g. Begin Your Medical Journey">
+                                    </div>
+                                    <div class="col-12">
+                                        <label class="form-label fw-semibold">Section Description</label>
+                                        <textarea name="academics_admission_description" class="form-control" rows="2"
+                                                  placeholder="Encouraging message for prospective students"><?php echo htmlspecialchars(getAcademicsContent('academics_admission_description')); ?></textarea>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label class="form-label fw-semibold">Admissions Open?</label>
+                                        <select name="academics_admission_open" class="form-select">
+                                            <option value="yes" <?php echo getAcademicsContent('academics_admission_open') === 'yes' ? 'selected' : ''; ?>>Yes - Show "Admissions Open"</option>
+                                            <option value="no" <?php echo getAcademicsContent('academics_admission_open') === 'no' ? 'selected' : ''; ?>>No - Show "Coming Soon"</option>
+                                        </select>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label class="form-label fw-semibold">Application Deadline</label>
+                                        <input type="text" name="academics_admission_deadline" class="form-control" 
+                                               value="<?php echo htmlspecialchars(getAcademicsContent('academics_admission_deadline')); ?>"
+                                               placeholder="e.g. March 31, 2026">
+                                        <small class="text-muted">Leave empty to hide deadline</small>
+                                    </div>
+                                    <div class="col-12">
+                                        <label class="form-label fw-semibold">Top Banner Notice Text (Optional)</label>
+                                        <textarea name="academics_notice_text" class="form-control" rows="2"
+                                                  placeholder="Custom admission notice text (auto-generated if empty)"><?php echo htmlspecialchars(getAcademicsContent('academics_notice_text')); ?></textarea>
+                                        <small class="text-muted">This appears in the top banner if admissions are open</small>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                </div>
+                
+                <!-- Save Button -->
+                <div class="mt-4">
+                    <button type="submit" class="btn btn-primary btn-lg">
+                        <i class="fas fa-save me-2"></i> Save All Changes
+                    </button>
+                    <a href="../public/pages/academics.php" target="_blank" class="btn btn-outline-secondary btn-lg ms-2">
+                        <i class="fas fa-eye me-2"></i> Preview
+                    </a>
+                </div>
+            </div>
+            
+            <!-- Sidebar -->
+            <div class="col-lg-4">
+                <!-- Quick Links -->
+                <div class="card mb-4">
+                    <div class="card-header bg-primary text-white">
+                        <i class="fas fa-link me-2"></i> Quick Links
+                    </div>
+                    <div class="list-group list-group-flush">
+                        <a href="academics-data-manager.php" class="list-group-item list-group-item-action">
+                            <i class="fas fa-database me-2 text-success"></i> Data Manager (CRUD)
+                        </a>
+                        <a href="../academics/programs.php" class="list-group-item list-group-item-action">
+                            <i class="fas fa-book-medical me-2 text-primary"></i> Manage Programs
+                        </a>
+                        <a href="../academics/students.php" class="list-group-item list-group-item-action">
+                            <i class="fas fa-user-graduate me-2 text-info"></i> Manage Students
+                        </a>
+                        <a href="../admin/departments/" class="list-group-item list-group-item-action">
+                            <i class="fas fa-building me-2 text-warning"></i> Manage Departments
+                        </a>
+                        <a href="../admin/settings/" class="list-group-item list-group-item-action">
+                            <i class="fas fa-cog me-2 text-secondary"></i> System Settings
+                        </a>
+                        <a href="seo-management.php" class="list-group-item list-group-item-action">
+                            <i class="fas fa-search me-2 text-dark"></i> SEO Settings
+                        </a>
+                    </div>
+                </div>
+                
+                <!-- Theme Preview -->
+                <div class="card mb-4">
+                    <div class="card-header">
+                        <i class="fas fa-palette me-2"></i> Active Theme Colors
+                    </div>
+                    <div class="card-body">
+                        <div class="d-flex align-items-center mb-2">
+                            <div style="width: 40px; height: 40px; border-radius: 8px; background: <?php echo $primary_color; ?>;" class="me-3"></div>
+                            <div>
+                                <small class="text-muted d-block">Primary Color</small>
+                                <code><?php echo $primary_color; ?></code>
+                            </div>
+                        </div>
+                        <p class="small text-muted mb-0">
+                            <i class="fas fa-info-circle me-1"></i>
+                            Theme colors are managed in <a href="../admin/settings/">Admin Settings</a>
+                        </p>
+                    </div>
+                </div>
+                
+                <!-- Info Card -->
+                <div class="card border-info">
+                    <div class="card-body">
+                        <h6 class="card-title text-info"><i class="fas fa-lightbulb me-2"></i>Content Coverage</h6>
+                        <ul class="small mb-0">
+                            <li><strong>This Editor:</strong> Hero, Welcome, Dean's Message, Programs, Features, Stats, Placements, Admission (30 fields)</li>
+                            <li><strong>Data Manager:</strong> Testimonials, Facilities, Affiliations, FAQs, Notices, Downloads, News, Events</li>
+                            <li><strong>Auto DB:</strong> Programs list, Statistics counters</li>
+                            <li><strong>System Settings:</strong> College info, colors, contact</li>
+                        </ul>
+ !-- Media Library Modal -->
+<div class="modal fade" id="mediaLibraryModal" tabindex="-1">
+    <div class="modal-dialog modal-xl">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title"><i class="fas fa-images me-2"></i>Media Library</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <div class="row mb-3">
+                    <div class="col-md-8">
+                        <div class="d-flex align-items-center gap-2">
+                            <button type="button" class="btn btn-sm btn-outline-secondary" id="backToFolders" style="display: none;">
+                                <i class="fas fa-arrow-left"></i> Back to Folders
+                            </button>
+                            <div id="currentPath" class="text-muted small"></div>
+                        </div>
+                    </div>
+                    <div class="col-md-4 text-end">
+                        <button type="button" class="btn btn-success" id="uploadToggleBtn" onclick="$('#uploadArea').toggle()">
+                            <i class="fas fa-upload me-1"></i> Upload New
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Upload Area -->
+                <div id="uploadArea" style="display: none;" class="mb-3">
+                    <div class="card bg-light">
+                        <div class="card-body">
+                            <form id="uploadForm" enctype="multipart/form-data">
+                                <input type="hidden" name="folder" id="uploadFolder" value="">
+                                <div class="row align-items-end">
+                                    <div class="col-md-8">
+                                        <label class="form-label">Choose Image</label>
+                                        <input type="file" name="image" id="imageFile" class="form-control" accept="image/*" required>
+                                        <small class="text-muted">Max 5MB. Formats: JPG, PNG, GIF, WebP</small>
+                                    </div>
+                                    <div class="col-md-4">
+                                        <button type="submit" class="btn btn-primary w-100">
+                                            <i class="fas fa-cloud-upload-alt me-1"></i> Upload
+                                        </button>
+                                    </div>
+                                </div>
+                                <div id="uploadProgress" class="mt-2" style="display: none;">
+                                    <div class="progress">
+                                        <div class="progress-bar progress-bar-striped progress-bar-animated" style="width: 0%"></div>
+                                    </div>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Content Area: Folders or Images -->
+                <div id="contentArea" class="row g-3">
+                    <div class="col-12 text-center py-5">
+                        <div class="spinner-border text-primary" role="status">
+                            <span class="visually-hidden">Loading...</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                <button type="button" class="btn btn-primary" id="selectImageBtn" disabled>
+                    <i class="fas fa-check me-1"></i> Select Image
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+.media-item {
+    cursor: pointer;
+    transition: all 0.2s;
+    position: relative;
+    border: 3px solid transparent;
+    border-radius: 8px;
+    overflow: hidden;
+}
+.media-item:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+}
+.media-item.selected {
+    border-color: #0d6efd;
+    box-shadow: 0 0 0 3px rgba(13, 110, 253, 0.25);
+}
+.media-item img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+}
+.media-item-info {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: rgba(0,0,0,0.7);
+    color: white;
+    padding: 8px;
+    font-size: 12px;
+}
+.selected-check {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    background: #0d6efd;
+    color: white;
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    display: none;
+    align-items: center;
+    justify-content: center;
+}
+.media-item.selected .selected-check {
+    display: flex;
+}
+.folder-item {
+    cursor: pointer;
+    transition: all 0.2s;
+    border: 2px solid #e9ecef;
+    border-radius: 12px;
+    padding: 20px;
+    text-align: center;
+    background: white;
+}
+.folder-item:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    border-color: #0d6efd;
+}
+.folder-item i {
+    font-size: 48px;
+    color: #ffc107;
+    margin-bottom: 12px;
+}
+.folder-item .folder-name {
+    font-weight: 600;
+    color: #212529;
+    margin-bottom: 4px;
+}
+.folder-item .folder-count {
+    font-size: 13px;
+    color: #6c757d;
+}
+</style>
+
+<script>
+let currentFieldName = '';
+let currentFolder = '';
+let selectedImageUrl = '';
+let isInFolderView = false;
+
+function openMediaLibrary(fieldName, suggestedFolder = '') {
+    currentFieldName = fieldName;
+    currentFolder = '';
+    selectedImageUrl = '';
+    isInFolderView = false;
+    
+    const modal = new bootstrap.Modal(document.getElementById('mediaLibraryModal'));
+    modal.show();
+    
+    // Load folders list
+    loadFolders(suggestedFolder);
+}
+
+function loadFolders(suggestedFolder = '') {
+    $('#contentArea').html('<div class="col-12 text-center py-5"><div class="spinner-border text-primary"></div></div>');
+    $('#selectImageBtn').prop('disabled', true);
+    $('#backToFolders').hide();
+    $('#currentPath').text('Select a folder');
+    $('#uploadToggleBtn').hide();
+    $('#uploadArea').hide();
+    isInFolderView = false;
+    
+    fetch('ajax/media-library.php')
+        .then(r => r.json())
+        .then(data => {
+            if (data.success) {
+                renderFolders(data.folders, suggestedFolder);
+            }
+        });
+}
+
+function renderFolders(folders, suggestedFolder = '') {
+    if (folders.length === 0) {
+        $('#contentArea').html('<div class="col-12 text-center text-muted py-5"><i class="fas fa-folder-open fa-3x mb-3"></i><p>No folders found</p></div>');
+        return;
+    }
+    
+    // Sort: suggested folder first, then alphabetically
+    folders.sort((a, b) => {
+        if (a.name === suggestedFolder) return -1;
+        if (b.name === suggestedFolder) return 1;
+        return a.name.localeCompare(b.name);
+    });
+    
+    let html = '';
+    folders.forEach(folder => {
+        const highlighted = folder.name === suggestedFolder ? 'border-primary' : '';
+        html += `
+            <div class="col-md-3 col-sm-4 col-6">
+                <div class="folder-item ${highlighted}" onclick="loadImages('${folder.name}')">
+                    <i class="fas fa-folder"></i>
+                    <div class="folder-name">${folder.name}</div>
+                    <div class="folder-count">${folder.count} images</div>
+                </div>
+            </div>
+        `;
+    });
+    $('#contentArea').html(html);
+}
+
+function loadImages(folder) {
+    currentFolder = folder;
+    isInFolderView = true;
+    $('#contentArea').html('<div class="col-12 text-center py-5"><div class="spinner-border text-primary"></div></div>');
+    $('#selectImageBtn').prop('disabled', true);
+    $('#backToFolders').show();
+    $('#currentPath').html(`<i class="fas fa-folder me-1"></i><strong>${folder}</strong>`);
+    $('#uploadToggleBtn').show();
+    $('#uploadArea').hide();
+    $('#uploadFolder').val(folder);
+    
+    fetch(`ajax/media-library.php?folder=${folder}`)
+        .then(r => r.json())
+        .then(data => {
+            if (data.success) {
+                renderImages(data.images);
+            }
+        })
+        .catch(err => {
+            $('#contentArea').html('<div class="col-12 text-center text-danger">Error loading images</div>');
+        });
+}
+
+function renderImages(images) {
+    if (images.length === 0) {
+        $('#contentArea').html('<div class="col-12 text-center text-muted py-5"><i class="fas fa-images fa-3x mb-3"></i><p>No images found. Upload your first image!</p></div>');
+        return;
+    }
+    
+    let html = '';
+    images.forEach(img => {
+        const sizeKB = (img.size / 1024).toFixed(1);
+        const date = new Date(img.modified * 1000).toLocaleDateString();
+        html += `
+            <div class="col-md-3 col-sm-4 col-6">
+                <div class="media-item" data-url="${img.url}" onclick="selectImage(this)">
+                    <img src="${img.url}" alt="${img.name}">
+                    <div class="selected-check"><i class="fas fa-check"></i></div>
+                    <div class="media-item-info">
+                        <div class="text-truncate" title="${img.name}">${img.name}</div>
+                        <small>${sizeKB} KB • ${date}</small>
+                    </div>
+                </div>
+            </div>
+        `;
+    });
+    $('#contentArea').html(html);
+}
+
+function selectImage(element) {
+    $('.media-item').removeClass('selected');
+    $(element).addClass('selected');
+    selectedImageUrl = $(element).data('url');
+    $('#selectImageBtn').prop('disabled', false);
+}
+
+// Wait for jQuery to be ready before binding events
+(function waitForjQuery() {
+    if (typeof $ !== 'undefined' && typeof jQuery !== 'undefined') {
+        $(document).ready(function() {
+            // Back to folders button
+            $('#backToFolders').on('click', function() {
+                loadFolders();
+            });
+
+            // Select button
+            $('#selectImageBtn').on('click', function() {
+                if (selectedImageUrl && currentFieldName) {
+                    $(`#${currentFieldName}`).val(selectedImageUrl);
+                    // Update preview
+                    const previewContainer = $(`#${currentFieldName}`).closest('.input-group').next('.mt-2');
+                    if (previewContainer.length === 0) {
+                        $(`#${currentFieldName}`).closest('.input-group').after(`
+                            <div class="mt-2">
+                                <img src="${selectedImageUrl}" class="img-thumbnail" style="max-height: 100px;" alt="Preview">
+                            </div>
+                        `);
+                    } else {
+                        previewContainer.html(`<img src="${selectedImageUrl}" class="img-thumbnail" style="max-height: 100px;" alt="Preview">`);
+                    }
+                    bootstrap.Modal.getInstance(document.getElementById('mediaLibraryModal')).hide();
+                }
+            });
+
+            // Upload form
+            $('#uploadForm').on('submit', function(e) {
+                e.preventDefault();
+                
+                if (!currentFolder) {
+                    alert('Please select a folder first');
+                    return;
+                }
+                
+                const formData = new FormData(this);
+                
+                $('#uploadProgress').show();
+                $('.progress-bar').css('width', '0%');
+                
+                $.ajax({
+                    url: 'upload-image.php',
+                    type: 'POST',
+                    data: formData,
+                    processData: false,
+                    contentType: false,
+                    xhr: function() {
+                        const xhr = new window.XMLHttpRequest();
+                        xhr.upload.addEventListener('progress', function(e) {
+                            if (e.lengthComputable) {
+                                const percentComplete = (e.loaded / e.total) * 100;
+                                $('.progress-bar').css('width', percentComplete + '%');
+                            }
+                        });
+                        return xhr;
+                    },
+                    success: function(response) {
+                        if (response.success) {
+                            $('#uploadProgress').hide();
+                            $('#imageFile').val('');
+                            $('#uploadArea').hide();
+                            loadImages(currentFolder);
+                            
+                            const alert = $('<div class="alert alert-success alert-dismissible fade show mb-3"><i class="fas fa-check-circle me-2"></i>Image uploaded successfully!<button type="button" class="btn-close" data-bs-dismiss="alert"></button></div>');
+                            $('#uploadArea').after(alert);
+                            setTimeout(() => alert.fadeOut(), 3000);
+                        } else {
+                            alert('Upload failed: ' + response.message);
+                            $('#uploadProgress').hide();
+                        }
+                    },
+                    error: function() {
+                        alert('Upload failed. Please try again.');
+                        $('#uploadProgress').hide();
+                    }
+                });
+            });
+        });
+    } else {
+        // jQuery not loaded yet, wait and retry
+        setTimeout(waitForjQuery, 50);
+    }
+})();
+</script>
+
+<?php 
+// Include the universal media library modal (reusable across all pages)
+include __DIR__ . '/media-library-modal.php'; 
+?>

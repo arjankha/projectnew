@@ -1,0 +1,13 @@
+# Enable URL rewriting for API
+RewriteEngine On
+
+# API routes - direct all /api/v1/* requests to index.php
+RewriteRule ^api/v1/(.*)$ api/v1/index.php [QSA,L]
+
+# Static files
+RewriteCond %{REQUEST_FILENAME} -f
+RewriteRule ^ - [L]
+
+# PWA files
+RewriteRule ^manifest\.json$ manifest.json [L]
+RewriteRule ^sw\.js$ sw.js [L]

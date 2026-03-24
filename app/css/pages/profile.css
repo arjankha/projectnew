@@ -1,0 +1,1032 @@
+/**
+ * PROFILE PAGE CSS
+ * Organized sections:
+ * 1. Profile Header
+ * 2. Profile Card (overlapping header)
+ * 3. Profile Content & Info Cards
+ * 4. Menu Items
+ * 5. Family Dropdown
+ * 6. Add Family Modal
+ * 7. Photo Options Modal
+ * 8. Edit Profile Modal Fixes
+ */
+
+/* ========================================
+   1. PROFILE HEADER
+   Extended header with more bottom padding for card overlap
+   NOT sticky - allows content to overlap
+   ======================================== */
+.page-header.profile-header {
+    background: linear-gradient(135deg, var(--primary), var(--primary-dark)) !important;
+    padding: 16px 20px !important;
+    padding-top: calc(16px + env(safe-area-inset-top)) !important;
+    padding-bottom: 80px !important; /* Extra space for floating card */
+    text-align: center;
+    color: white !important;
+    /* Reset sticky positioning from navigation.css */
+    position: relative !important;
+    top: auto !important;
+    z-index: 1 !important;
+    border-radius: 0 0 24px 24px;
+    box-shadow: none !important;
+}
+
+.page-header.profile-header .header-top {
+    margin-bottom: 0;
+}
+
+.page-header.profile-header .header-back {
+    background: rgba(255, 255, 255, 0.2);
+    color: white;
+}
+
+.page-header.profile-header .header-title {
+    color: white;
+}
+
+.page-header.profile-header .header-action {
+    background: rgba(255, 255, 255, 0.2);
+    color: white;
+}
+
+/* Decorative pattern */
+.profile-header-pattern {
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 180px;
+    height: 180px;
+    background: radial-gradient(circle, rgba(255,255,255,0.08) 0%, transparent 70%);
+    border-radius: 50%;
+    transform: translate(30%, -30%);
+    pointer-events: none;
+}
+
+/* ========================================
+   2. PROFILE CARD (Floating over header)
+   Profile header is NOT fixed, so no extra top padding needed
+   ======================================== */
+.content-container.profile-content {
+    padding: 0 16px 16px;
+    padding-top: 0 !important; /* Override base.css - profile header is not fixed */
+    padding-bottom: var(--bottom-safe-area);
+    margin-top: -60px; /* Pull up to overlap header */
+    position: relative;
+    z-index: 10;
+}
+
+.profile-card {
+    background: white;
+    border-radius: 20px;
+    padding: 24px 20px;
+    text-align: center;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+    margin-bottom: 16px;
+    position: relative;
+    z-index: 5;
+}
+
+/* Profile Avatar */
+.profile-card .profile-avatar {
+    position: relative;
+    width: 90px;
+    height: 90px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--primary), #1a3a5c);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 16px;
+    color: white;
+    font-size: var(--icon-3xl, 36px);
+    overflow: visible; /* Changed from hidden to allow camera button to show */
+    border: 4px solid white;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+.profile-card .profile-avatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 50%; /* Add border-radius since parent overflow is now visible */
+    pointer-events: none; /* Don't block clicks to camera button */
+    position: absolute;
+    top: 0;
+    left: 0;
+}
+
+.profile-card .profile-avatar i {
+    font-size: var(--icon-3xl, 36px);
+    color: white;
+    pointer-events: none;
+    z-index: 1;
+}
+
+/* Camera button on avatar */
+.profile-camera-btn {
+    position: absolute;
+    bottom: -2px;
+    right: -2px;
+    width: 44px;
+    height: 44px;
+    min-width: 44px;
+    min-height: 44px;
+    background: var(--primary);
+    border: 3px solid white;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 16px;
+    cursor: pointer;
+    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.25);
+    transition: transform 0.15s, background 0.15s;
+    z-index: 100;
+    -webkit-tap-highlight-color: rgba(0,0,0,0.1);
+    touch-action: manipulation;
+    outline: none;
+    border-style: solid;
+}
+
+.profile-camera-btn:hover,
+.profile-camera-btn:active {
+    transform: scale(1.05);
+    background: var(--primary-dark);
+}
+
+.profile-camera-btn i {
+    font-size: 16px;
+    pointer-events: none;
+    color: white;
+}
+
+/* Profile Name */
+.profile-name-wrapper {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    margin-bottom: 4px;
+}
+
+.profile-card .profile-name {
+    font-size: var(--font-size-lg, 20px);
+    font-weight: 700;
+    color: var(--text-dark);
+    margin: 0;
+}
+
+.profile-card .profile-id {
+    font-size: var(--font-size-base, 13px);
+    color: var(--text-muted);
+    margin-bottom: 12px;
+}
+
+/* Switch Patient Button */
+.switch-patient-text-btn {
+    display: none;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 10px 20px;
+    min-height: 44px;
+    margin-bottom: 16px;
+    background: var(--primary-light);
+    border: 1px solid var(--primary);
+    border-radius: 22px;
+    color: var(--primary);
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+    -webkit-tap-highlight-color: rgba(0,0,0,0.1);
+    touch-action: manipulation;
+    outline: none;
+    position: relative;
+    z-index: 10;
+}
+
+.switch-patient-text-btn:hover,
+.switch-patient-text-btn:active {
+    background: var(--primary);
+    color: white;
+    transform: scale(0.98);
+}
+
+.switch-patient-text-btn.show {
+    display: inline-flex;
+}
+
+.switch-patient-text-btn i {
+    pointer-events: none;
+}
+
+.switch-patient-text-btn span {
+    pointer-events: none;
+}
+
+/* Profile Stats */
+.profile-card .profile-stats {
+    display: flex;
+    justify-content: center;
+    gap: 32px;
+    padding-top: 16px;
+    border-top: 1px solid var(--gray-100);
+}
+
+.profile-card .profile-stat {
+    text-align: center;
+}
+
+.profile-card .profile-stat-value {
+    font-size: var(--font-size-lg, 20px);
+    font-weight: 700;
+    color: var(--primary);
+}
+
+.profile-card .profile-stat-label {
+    font-size: var(--font-size-sm, 11px);
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+/* ========================================
+   3. INFO CARDS
+   ======================================== */
+.profile-info-card {
+    background: white;
+    border-radius: 16px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+    margin-bottom: 12px;
+    overflow: hidden;
+}
+
+.info-card-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 14px 16px;
+    border-bottom: 1px solid var(--gray-100);
+}
+
+.info-card-title {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-weight: 600;
+    font-size: var(--font-size-md, 14px);
+    color: var(--text-dark);
+}
+
+.info-card-title i {
+    color: var(--primary);
+    font-size: var(--icon-md, 16px);
+}
+
+.info-card-action {
+    color: var(--primary);
+    font-size: var(--font-size-base, 12px);
+    font-weight: 500;
+    cursor: pointer;
+}
+
+.info-items {
+    padding: 12px 16px;
+}
+
+.info-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--gray-50);
+}
+
+.info-item:last-child {
+    border-bottom: none;
+}
+
+.info-label {
+    font-size: var(--font-size-base, 12px);
+    color: var(--text-muted);
+    flex-shrink: 0;
+}
+
+.info-value {
+    font-size: var(--font-size-base, 13px);
+    font-weight: 500;
+    color: var(--text-dark);
+    text-align: right;
+    word-break: break-word;
+}
+
+/* ========================================
+   4. MENU ITEMS
+   ======================================== */
+.menu-section {
+    background: white;
+    border-radius: 16px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+    overflow: hidden;
+    margin-bottom: 12px;
+}
+
+.menu-item {
+    display: flex;
+    align-items: center;
+    padding: 14px 16px;
+    text-decoration: none;
+    color: var(--text-dark);
+    border-bottom: 1px solid var(--gray-50);
+    gap: 12px;
+    transition: background 0.2s;
+}
+
+.menu-item:last-child {
+    border-bottom: none;
+}
+
+.menu-item:active {
+    background: var(--gray-50);
+}
+
+.menu-icon {
+    width: 36px;
+    height: 36px;
+    background: var(--gray-100);
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: var(--icon-md, 16px);
+    color: var(--text-muted);
+    flex-shrink: 0;
+}
+
+.menu-icon.primary {
+    background: var(--primary-light);
+    color: var(--primary);
+}
+
+.menu-icon.danger {
+    background: rgba(239, 68, 68, 0.1);
+    color: #ef4444;
+}
+
+.menu-text {
+    flex: 1;
+    min-width: 0;
+}
+
+.menu-title {
+    font-size: var(--font-size-md, 14px);
+    font-weight: 500;
+    color: var(--text-dark);
+}
+
+.menu-subtitle {
+    font-size: var(--font-size-sm, 11px);
+    color: var(--text-muted);
+    margin-top: 2px;
+}
+
+.menu-arrow {
+    color: var(--gray-300);
+    font-size: var(--icon-sm, 14px);
+}
+
+/* Logout Button */
+.logout-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    width: 100%;
+    padding: 14px;
+    background: rgba(239, 68, 68, 0.1);
+    color: #ef4444;
+    border: none;
+    border-radius: 12px;
+    font-size: var(--font-size-md, 14px);
+    font-weight: 600;
+    cursor: pointer;
+    margin-top: 16px;
+    margin-bottom: calc(80px + env(safe-area-inset-bottom));
+}
+
+/* ========================================
+   5. FAMILY DROPDOWN
+   ======================================== */
+.family-dropdown-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.4);
+    z-index: var(--z-modal-backdrop, 10000);
+    display: none;
+}
+
+.family-dropdown-overlay.show {
+    display: block;
+}
+
+.family-dropdown {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: white;
+    border-radius: 16px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.25);
+    z-index: var(--z-modal, 10500);
+    display: none;
+    overflow: hidden;
+    width: calc(100% - 32px);
+    max-width: 320px;
+    max-height: 80vh;
+}
+
+.family-dropdown.show {
+    display: block;
+    animation: scaleIn 0.2s ease;
+}
+
+@keyframes scaleIn {
+    from { opacity: 0; transform: translate(-50%, -50%) scale(0.9); }
+    to { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+}
+
+.family-dropdown-header {
+    padding: 14px 16px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.family-dropdown-header h4 {
+    margin: 0;
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--text-dark);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.family-dropdown-header h4 i {
+    color: var(--primary);
+}
+
+.family-dropdown-close {
+    width: 44px;
+    height: 44px;
+    border: none;
+    background: var(--gray-100);
+    border-radius: 50%;
+    font-size: 18px;
+    color: var(--text-muted);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.family-list {
+    max-height: 280px;
+    overflow-y: auto;
+}
+
+.family-member-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 14px 16px;
+    min-height: 60px;
+    cursor: pointer;
+    transition: background 0.15s;
+    border-bottom: 1px solid var(--gray-100);
+    -webkit-tap-highlight-color: rgba(0,0,0,0.05);
+    touch-action: manipulation;
+    position: relative;
+    user-select: none;
+}
+
+.family-member-item:last-child {
+    border-bottom: none;
+}
+
+.family-member-item:hover {
+    background: var(--gray-50);
+}
+
+.family-member-item:active {
+    background: var(--gray-100);
+}
+
+.family-member-item.active {
+    background: var(--primary-light);
+}
+
+.family-member-item * {
+    pointer-events: none;
+}
+
+.member-avatar {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--primary), #1a3a5c);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-weight: 600;
+    font-size: 14px;
+    flex-shrink: 0;
+}
+
+.member-avatar.female {
+    background: linear-gradient(135deg, #ec4899, #be185d);
+}
+
+.member-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.member-name {
+    font-weight: 600;
+    color: var(--text-dark);
+    font-size: 14px;
+    margin-bottom: 2px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.head-badge {
+    background: var(--primary);
+    color: white;
+    font-size: 9px;
+    padding: 2px 6px;
+    border-radius: 4px;
+    font-weight: 500;
+}
+
+.member-relation {
+    font-size: 12px;
+    color: var(--text-muted);
+    text-transform: capitalize;
+}
+
+.member-check {
+    color: var(--primary);
+    font-size: 18px;
+}
+
+.family-dropdown-footer {
+    padding: 12px 16px;
+    border-top: 1px solid var(--border);
+    background: var(--gray-50);
+}
+
+.add-family-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    width: 100%;
+    padding: 12px;
+    background: white;
+    border: 2px dashed var(--border);
+    border-radius: 10px;
+    color: var(--primary);
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.add-family-btn:hover {
+    border-color: var(--primary);
+    background: var(--primary-light);
+}
+
+/* ========================================
+   6. ADD FAMILY MODAL
+   ======================================== */
+.family-modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.5);
+    z-index: var(--z-modal-backdrop, 10000);
+    display: none;
+    align-items: flex-end;
+    justify-content: center;
+}
+
+.family-modal-overlay.show {
+    display: flex;
+}
+
+.family-modal-content {
+    background: white;
+    width: 100%;
+    max-width: 480px;
+    max-height: calc(100dvh - 20px);
+    border-radius: 20px 20px 0 0;
+    overflow: hidden;
+    animation: slideUp 0.3s ease;
+    display: flex;
+    flex-direction: column;
+    z-index: var(--z-modal, 10500);
+}
+
+@keyframes slideUp {
+    from { transform: translateY(100%); }
+    to { transform: translateY(0); }
+}
+
+.family-modal-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 16px 20px;
+    border-bottom: 1px solid var(--border);
+    flex-shrink: 0;
+}
+
+.family-modal-header h3 {
+    font-size: 17px;
+    font-weight: 700;
+    margin: 0;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.family-modal-header h3 i {
+    color: var(--primary);
+}
+
+.family-modal-close {
+    width: 44px;
+    height: 44px;
+    border: none;
+    background: var(--gray-100);
+    border-radius: 50%;
+    font-size: 18px;
+    color: var(--text-muted);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.family-modal-body {
+    padding: 20px;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+    flex: 1 1 auto;
+    min-height: 0;
+}
+
+.family-modal-footer {
+    padding: 16px 20px;
+    border-top: 1px solid var(--border);
+    flex-shrink: 0;
+    background: white;
+    display: flex;
+    gap: 12px;
+}
+
+/* Modal Tabs */
+.family-modal-tabs {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+.family-modal-tab {
+    flex: 1;
+    padding: 12px;
+    border: 2px solid var(--border);
+    background: white;
+    border-radius: 12px;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text-muted);
+    cursor: pointer;
+    text-align: center;
+    transition: all 0.2s;
+}
+
+.family-modal-tab.active {
+    border-color: var(--primary);
+    background: var(--primary-light);
+    color: var(--primary);
+}
+
+.family-modal-tab i {
+    display: block;
+    font-size: 20px;
+    margin-bottom: 6px;
+}
+
+.family-tab-content {
+    display: none;
+}
+
+.family-tab-content.active {
+    display: block;
+}
+
+/* Form Elements */
+.family-form-group {
+    margin-bottom: 16px;
+}
+
+.family-form-label {
+    display: block;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text-dark);
+    margin-bottom: 6px;
+}
+
+.family-form-label .required {
+    color: #ef4444;
+}
+
+.family-form-input {
+    width: 100%;
+    padding: 12px 14px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    font-size: 14px;
+    font-family: inherit;
+    background: white;
+}
+
+.family-form-input:focus {
+    outline: none;
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(15, 71, 124, 0.1);
+}
+
+.family-form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+}
+
+/* Relationship Grid */
+.relationship-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+}
+
+.relationship-option {
+    padding: 10px 6px;
+    border: 2px solid var(--border);
+    border-radius: 10px;
+    text-align: center;
+    cursor: pointer;
+    font-size: 11px;
+    transition: all 0.2s;
+}
+
+.relationship-option:hover {
+    border-color: var(--primary-light);
+}
+
+.relationship-option.selected {
+    border-color: var(--primary);
+    background: var(--primary-light);
+}
+
+.relationship-option i {
+    display: block;
+    font-size: 16px;
+    margin-bottom: 4px;
+    color: var(--primary);
+}
+
+/* Modal Buttons */
+.family-btn-cancel {
+    flex: 1;
+    padding: 14px;
+    border: 1px solid var(--border);
+    background: white;
+    border-radius: 12px;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text-muted);
+    cursor: pointer;
+}
+
+.family-btn-submit {
+    flex: 2;
+    padding: 14px;
+    border: none;
+    background: var(--primary);
+    border-radius: 12px;
+    font-size: 14px;
+    font-weight: 600;
+    color: white;
+    cursor: pointer;
+}
+
+.family-btn-submit:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+/* ========================================
+   7. PHOTO OPTIONS MODAL
+   ======================================== */
+#photoFileInput {
+    display: none;
+}
+
+.photo-options-modal {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: white;
+    border-radius: 20px 20px 0 0;
+    padding: 20px;
+    padding-bottom: calc(20px + env(safe-area-inset-bottom));
+    transform: translateY(100%);
+    transition: transform 0.3s ease;
+    z-index: 10600; /* Higher than overlay */
+    box-shadow: 0 -4px 20px rgba(0, 0, 0, 0.15);
+}
+
+/* Upload Progress Overlay */
+.upload-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.7);
+    z-index: 10700;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.3s ease;
+}
+
+.upload-overlay.show {
+    opacity: 1;
+    visibility: visible;
+}
+
+.upload-spinner {
+    width: 50px;
+    height: 50px;
+    border: 4px solid rgba(255, 255, 255, 0.2);
+    border-top-color: white;
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+
+.upload-text {
+    color: white;
+    font-size: 16px;
+    font-weight: 600;
+}
+
+.photo-options-modal.show {
+    transform: translateY(0);
+}
+
+.photo-options-header {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.photo-options-header h4 {
+    margin: 0;
+    font-size: 17px;
+    font-weight: 600;
+    color: var(--text-dark);
+}
+
+.photo-option-btn {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 14px;
+    background: var(--gray-50);
+    border: none;
+    border-radius: 12px;
+    width: 100%;
+    margin-bottom: 10px;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.photo-option-btn:hover {
+    background: var(--gray-100);
+}
+
+.photo-option-icon {
+    width: 44px;
+    height: 44px;
+    background: var(--primary-light);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--primary);
+    font-size: 20px;
+}
+
+.photo-option-text {
+    flex: 1;
+    text-align: left;
+}
+
+.photo-option-title {
+    font-weight: 600;
+    color: var(--text-dark);
+    font-size: 14px;
+    margin-bottom: 2px;
+}
+
+.photo-option-subtitle {
+    font-size: 12px;
+    color: var(--text-muted);
+}
+
+.photo-cancel-btn {
+    width: 100%;
+    padding: 14px;
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    font-weight: 600;
+    font-size: 14px;
+    color: var(--text-dark);
+    cursor: pointer;
+    margin-top: 8px;
+}
+
+/* ========================================
+   8. EDIT PROFILE MODAL FIXES
+   Override app-modal styles for profile modals
+   ======================================== */
+#editProfileModal .app-modal-footer,
+#changePasswordModal .app-modal-footer {
+    display: flex !important;
+    flex-direction: row !important;
+    gap: 12px !important;
+    padding: 16px 20px !important;
+}
+
+#editProfileModal .btn-cancel,
+#changePasswordModal .btn-cancel {
+    position: static !important;
+    flex: 1 !important;
+    padding: 12px 16px !important;
+    background: white !important;
+    border: 1px solid var(--gray-200) !important;
+    border-radius: 12px !important;
+    color: var(--text-muted) !important;
+    font-size: 14px !important;
+    font-weight: 600 !important;
+    cursor: pointer !important;
+    width: auto !important;
+}
+
+#editProfileModal .btn-submit,
+#changePasswordModal .btn-submit {
+    position: static !important;
+    flex: 1 !important;
+    padding: 12px 16px !important;
+    background: linear-gradient(135deg, var(--primary), var(--primary-dark)) !important;
+    border: none !important;
+    border-radius: 12px !important;
+    color: white !important;
+    font-size: 14px !important;
+    font-weight: 600 !important;
+    cursor: pointer !important;
+    width: auto !important;
+}

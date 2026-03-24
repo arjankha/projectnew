@@ -1,0 +1,16 @@
+# Ignore system files
+.DS_Store
+__MACOSX/
+
+# Ignore IDE settings
+.idea/
+.vscode/
+
+# Ignore dependencies and build artifacts
+node_modules/
+app/.gradle/
+*.log
+*.sql
+
+# Ignore uploads
+uploads/

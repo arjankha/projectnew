@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <meta http-equiv="Content-Security-Policy" content="default-src * 'unsafe-inline' 'unsafe-eval' data: blob:;">
+    <title>BMCTH</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html, body { 
+            height: 100%; 
+            width: 100%; 
+            overflow: hidden;
+            background: #1b3062;
+            /* Safe area for notched phones */
+            padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+        }
+        #app-frame {
+            width: 100vw;
+            height: 100vh;
+            height: 100dvh; /* Dynamic viewport height for mobile */
+            border: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            z-index: 1;
+        }
+        .loading {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            height: 100dvh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            background: #1b3062;
+            color: white;
+            z-index: 1000;
+        }
+        .spinner {
+            width: 40px;
+            height: 40px;
+            border: 3px solid rgba(255,255,255,0.3);
+            border-top: 3px solid white;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+        @keyframes spin { to { transform: rotate(360deg); } }
+        .loading-text { margin-top: 15px; font-family: Arial; font-size: 14px; }
+        .hidden { display: none !important; }
+    </style>
+</head>
+<body>
+    <div class="loading" id="loading">
+        <div class="spinner"></div>
+        <div class="loading-text">Loading...</div>
+    </div>
+    <iframe id="app-frame" 
+            src="" 
+            allow="geolocation; camera; microphone; fullscreen"
+            allowfullscreen="true"
+            scrolling="yes"></iframe>
+    
+    <script>
+        var frame = document.getElementById('app-frame');
+        var loading = document.getElementById('loading');
+        var loadingText = document.querySelector('.loading-text');
+        var serverUrl = 'http://139.5.73.123:777/mymediqtess/app/';
+        
+        // Check connection first
+        function checkConnection() {
+            if (!navigator.onLine) {
+                loadingText.innerHTML = 'No internet connection.<br><button onclick="location.reload()" style="margin-top:15px;padding:10px 20px;font-size:16px;border:none;border-radius:5px;background:white;color:#1b3062;">Retry</button>';
+                return;
+            }
+            
+            // Try to load
+            frame.src = serverUrl;
+        }
+        
+        frame.onload = function() {
+            loading.classList.add('hidden');
+        };
+        
+        frame.onerror = function() {
+            loadingText.innerHTML = 'Server unavailable.<br><button onclick="location.reload()" style="margin-top:15px;padding:10px 20px;font-size:16px;border:none;border-radius:5px;background:white;color:#1b3062;">Retry</button>';
+        };
+        
+        // Hide loading after timeout
+        setTimeout(function() {
+            loading.classList.add('hidden');
+        }, 8000);
+        
+        // Handle orientation change
+        window.addEventListener('resize', function() {
+            frame.style.height = window.innerHeight + 'px';
+        });
+        
+        // Start
+        checkConnection();
+    </script>
+</body>
+</html>

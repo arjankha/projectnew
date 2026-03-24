@@ -1,0 +1,432 @@
+/**
+ * SOS PAGE CSS
+ * Emergency SOS page styles - Uses base components from components.css
+ */
+
+/* SOS Page Container */
+.sos-page {
+    background: linear-gradient(180deg, #1a1a2e 0%, #16213e 100%);
+    min-height: 100vh;
+    padding-bottom: 40px;
+}
+
+/* SOS Header */
+.sos-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 16px 20px;
+    padding-top: calc(16px + env(safe-area-inset-top));
+    background: transparent;
+    color: white;
+}
+
+.sos-header h1 {
+    font-size: 1.2rem;
+    font-weight: 600;
+    margin: 0;
+}
+
+.sos-header .back-btn {
+    width: 44px;
+    height: 44px;
+    border-radius: var(--radius-md);
+    background: rgba(255,255,255,0.1);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    text-decoration: none;
+    font-size: 1.3rem;
+}
+
+/* Main SOS Section */
+.sos-content {
+    padding: 20px;
+}
+
+.sos-main-section {
+    text-align: center;
+    padding: 40px 0;
+}
+
+.sos-button-container {
+    margin-bottom: 30px;
+}
+
+/* Main SOS Button - Extends .btn-sos-lg from components.css */
+.sos-button {
+    width: 180px;
+    height: 180px;
+    border-radius: 50%;
+    background: linear-gradient(145deg, #ef4444, #dc2626);
+    border: none;
+    position: relative;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto;
+    box-shadow: 0 10px 40px rgba(239, 68, 68, 0.4);
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.sos-button:active {
+    transform: scale(0.95);
+}
+
+/* SOS Pulse Animation - Uses keyframes from components.css */
+.sos-button .sos-pulse {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    background: rgba(239, 68, 68, 0.3);
+    animation: sos-ring-pulse 2s infinite;
+}
+
+.sos-button .sos-pulse.delay {
+    animation-delay: 1s;
+}
+
+.sos-icon {
+    font-size: 3rem;
+    color: white;
+    z-index: 1;
+}
+
+.sos-text {
+    font-size: 1.5rem;
+    font-weight: 800;
+    color: white;
+    z-index: 1;
+    margin-top: 8px;
+}
+
+.sos-instruction {
+    color: rgba(255,255,255,0.7);
+    margin-top: 20px;
+    font-size: var(--font-size-base);
+}
+
+/* Location Status */
+.location-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(255,255,255,0.1);
+    padding: 12px 20px;
+    border-radius: var(--radius-full);
+    color: rgba(255,255,255,0.8);
+    font-size: var(--font-size-sm);
+    cursor: pointer;
+}
+
+.location-status.active {
+    background: rgba(34, 197, 94, 0.2);
+    color: #22c55e;
+}
+
+/* Quick Actions Grid */
+.sos-content .quick-actions {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+    margin-bottom: 30px;
+}
+
+.quick-action-btn {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    padding: 16px 8px;
+    border-radius: var(--radius-lg);
+    text-decoration: none;
+    color: white;
+    font-size: var(--font-size-xs);
+    font-weight: 500;
+    transition: transform 0.2s;
+}
+
+.quick-action-btn:active {
+    transform: scale(0.95);
+}
+
+.quick-action-btn i {
+    font-size: 1.5rem;
+}
+
+.quick-action-btn.hospital { background: linear-gradient(145deg, #3b82f6, #2563eb); }
+.quick-action-btn.police { background: linear-gradient(145deg, #6366f1, #4f46e5); }
+.quick-action-btn.fire { background: linear-gradient(145deg, #f97316, #ea580c); }
+.quick-action-btn.ambulance { background: linear-gradient(145deg, #ef4444, #dc2626); }
+
+/* Emergency Contacts Section */
+.emergency-contacts-section,
+.recent-sos-section {
+    margin-top: 30px;
+}
+
+.emergency-contacts-section h3,
+.recent-sos-section h3 {
+    color: white;
+    font-size: var(--font-size-md);
+    font-weight: 600;
+    margin-bottom: 16px;
+}
+
+.contacts-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.contact-item {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    background: rgba(255,255,255,0.05);
+    padding: 16px;
+    border-radius: var(--radius-lg);
+    text-decoration: none;
+    color: white;
+    transition: background 0.2s;
+}
+
+.contact-item:active {
+    background: rgba(255,255,255,0.1);
+}
+
+.contact-icon {
+    width: 48px;
+    height: 48px;
+    border-radius: var(--radius-md);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.3rem;
+}
+
+.contact-icon.ambulance { background: linear-gradient(145deg, #ef4444, #dc2626); }
+.contact-icon.police { background: linear-gradient(145deg, #6366f1, #4f46e5); }
+.contact-icon.fire { background: linear-gradient(145deg, #f97316, #ea580c); }
+.contact-icon.hospital { background: linear-gradient(145deg, #3b82f6, #2563eb); }
+.contact-icon.helpline { background: linear-gradient(145deg, #22c55e, #16a34a); }
+.contact-icon.other { background: linear-gradient(145deg, #6b7280, #4b5563); }
+
+.contact-info {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.contact-name {
+    font-weight: 600;
+    font-size: var(--font-size-base);
+}
+
+.contact-phone {
+    color: rgba(255,255,255,0.6);
+    font-size: var(--font-size-sm);
+}
+
+.contact-desc {
+    color: rgba(255,255,255,0.4);
+    font-size: var(--font-size-xs);
+}
+
+.call-icon {
+    color: #22c55e;
+    font-size: 1.2rem;
+}
+
+/* SOS Modal */
+.sos-modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0,0,0,0.9);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: var(--z-modal);
+    padding: 20px;
+}
+
+.sos-modal.active {
+    display: flex;
+}
+
+.sos-modal-content {
+    background: #1a1a2e;
+    border-radius: var(--radius-xl);
+    padding: 30px;
+    text-align: center;
+    width: 100%;
+    max-width: 360px;
+}
+
+.sos-modal-icon {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 20px;
+    font-size: 2rem;
+}
+
+.sos-modal-icon.sending {
+    background: linear-gradient(145deg, #3b82f6, #2563eb);
+    color: white;
+    animation: spin 1s linear infinite;
+}
+
+.sos-modal-icon.success {
+    background: linear-gradient(145deg, #22c55e, #16a34a);
+    color: white;
+}
+
+@keyframes spin {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+
+.sos-modal h2 {
+    color: white;
+    font-size: var(--font-size-lg);
+    margin-bottom: 10px;
+}
+
+.sos-modal p {
+    color: rgba(255,255,255,0.7);
+    font-size: var(--font-size-sm);
+    margin-bottom: 20px;
+}
+
+/* SOS Form in Modal */
+.sos-form {
+    text-align: left;
+}
+
+.sos-form .form-group {
+    margin-bottom: 16px;
+}
+
+.sos-form .form-group label {
+    display: block;
+    color: rgba(255,255,255,0.7);
+    font-size: var(--font-size-sm);
+    margin-bottom: 6px;
+}
+
+.sos-form .form-group input,
+.sos-form .form-group textarea {
+    width: 100%;
+    padding: 12px 16px;
+    border-radius: var(--radius-md);
+    border: 1px solid rgba(255,255,255,0.1);
+    background: rgba(255,255,255,0.05);
+    color: white;
+    font-size: var(--font-size-base);
+    font-family: inherit;
+}
+
+.sos-form .form-group input::placeholder,
+.sos-form .form-group textarea::placeholder {
+    color: rgba(255,255,255,0.4);
+}
+
+.confirm-sos-btn {
+    width: 100%;
+    padding: 16px;
+    border-radius: var(--radius-md);
+    border: none;
+    background: linear-gradient(145deg, #ef4444, #dc2626);
+    color: white;
+    font-size: var(--font-size-base);
+    font-weight: 600;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    margin-top: 20px;
+}
+
+.cancel-sos-btn,
+.close-modal-btn {
+    width: 100%;
+    padding: 14px;
+    border-radius: var(--radius-md);
+    border: 1px solid rgba(255,255,255,0.2);
+    background: transparent;
+    color: rgba(255,255,255,0.7);
+    font-size: var(--font-size-base);
+    cursor: pointer;
+    margin-top: 12px;
+}
+
+.close-modal-btn {
+    background: rgba(255,255,255,0.1);
+    border: none;
+    color: white;
+}
+
+/* Success State */
+.sos-success .success-msg {
+    color: #22c55e;
+    font-size: var(--font-size-md);
+    font-weight: 600;
+}
+
+.sos-success .sos-id {
+    color: rgba(255,255,255,0.6);
+    font-size: var(--font-size-sm);
+}
+
+/* Recent SOS List */
+.recent-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.recent-item {
+    background: rgba(255,255,255,0.05);
+    padding: 16px;
+    border-radius: var(--radius-md);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.recent-item .status {
+    padding: 4px 12px;
+    border-radius: var(--radius-full);
+    font-size: var(--font-size-xs);
+    font-weight: 600;
+}
+
+.recent-item .status.pending { background: #ef4444; color: white; }
+.recent-item .status.dispatched { background: #f59e0b; color: white; }
+.recent-item .status.completed { background: #22c55e; color: white; }
+
+/* Powered By Footer (light variant for dark background) */
+.sos-page .powered-by,
+.sos-page .powered-by.light {
+    text-align: center;
+    font-size: 10px;
+    color: rgba(255, 255, 255, 0.5);
+}
+
+.sos-page .powered-by strong,
+.sos-page .powered-by.light strong {
+    color: rgba(255, 255, 255, 0.7);
+}

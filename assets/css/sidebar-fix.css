@@ -1,0 +1,110 @@
+/* Sidebar collapse fixes */
+.sidebar .nav-secondary .nav-item > a[data-bs-toggle="collapse"] {
+    position: relative;
+}
+
+.sidebar .nav-secondary .nav-item > a[data-bs-toggle="collapse"] .caret {
+    position: absolute;
+    right: 15px;
+    top: 50%;
+    transform: translateY(-50%);
+    transition: transform 0.3s ease;
+}
+
+.sidebar .nav-secondary .nav-item > a[data-bs-toggle="collapse"]:not(.collapsed) .caret {
+    transform: translateY(-50%) rotate(180deg);
+}
+
+.sidebar .nav-secondary .nav-item > a[data-bs-toggle="collapse"].collapsed .caret {
+    transform: translateY(-50%) rotate(0deg);
+}
+
+/* Smooth collapse animation */
+.sidebar .collapse {
+    transition: height 0.3s ease;
+}
+
+.sidebar .collapsing {
+    transition: height 0.3s ease;
+}
+
+/* Active menu styling */
+.sidebar .nav-secondary .nav-item.active > a {
+    background: rgba(255, 255, 255, 0.1);
+    color: #fff;
+}
+
+.sidebar .nav-secondary .nav-item.submenu > a {
+    background: rgba(255, 255, 255, 0.05);
+}
+
+/* Sub-item active styling */
+.sidebar .nav-secondary .nav-collapse .nav-item.active a {
+    color: #1f8ef1;
+    font-weight: 600;
+}
+
+.sidebar .nav-secondary .nav-collapse .nav-item.active a:before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 3px;
+    background: #1f8ef1;
+}
+
+/* Sidebar toggle responsive */
+@media (max-width: 991px) {
+    .sidebar-toggled {
+        transform: translateX(-100%);
+    }
+    
+    .main-panel-toggled {
+        margin-left: 0;
+    }
+}
+
+/* Fix caret icons */
+.caret {
+    display: inline-block;
+    width: 0;
+    height: 0;
+    vertical-align: middle;
+    border-top: 4px solid;
+    border-right: 4px solid transparent;
+    border-left: 4px solid transparent;
+}
+
+/* Logo visibility based on sidebar state */
+/* Default state (expanded) - show white logo */
+.sidebar .logo-header .logo .sidebar-logo-expanded {
+    display: block !important;
+    transition: opacity 0.3s ease;
+}
+
+/* Collapsed state - hide white logo completely */
+.sidebar_minimize .sidebar .logo-header .logo .sidebar-logo-expanded {
+    display: none !important;
+}
+
+/* Override the default logo hiding behavior for collapsed state */
+.sidebar_minimize .logo-header .logo {
+    opacity: 1 !important;
+    transform: none !important;
+    position: relative !important;
+}
+
+/* Ensure all img elements are hidden in collapsed state */
+.sidebar_minimize .logo-header .logo img {
+    display: none !important;
+}
+
+/* Additional specificity to override any conflicting styles */
+.wrapper:not(.sidebar_minimize) .sidebar .logo-header .logo .sidebar-logo-expanded {
+    display: block !important;
+}
+
+.wrapper.sidebar_minimize .sidebar .logo-header .logo .sidebar-logo-expanded {
+    display: none !important;
+}

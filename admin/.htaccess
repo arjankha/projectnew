@@ -1,0 +1,13 @@
+# Admin Directory - Handle both .php and clean URLs
+RewriteEngine On
+
+# Allow direct access to .php files (no redirect)
+RewriteCond %{REQUEST_FILENAME} -f
+RewriteCond %{REQUEST_URI} \.php$
+RewriteRule .* - [L]
+
+# Map clean URLs to .php files if the .php file exists
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteCond %{REQUEST_FILENAME}.php -f
+RewriteRule ^(.*)$ $1.php [L,QSA]

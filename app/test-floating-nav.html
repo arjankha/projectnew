@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Floating Navigation - AssistiveTouch Style</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+            color: white;
+        }
+
+        .demo-content {
+            max-width: 600px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .demo-content h1 {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+        }
+
+        .demo-content p {
+            font-size: 1.1rem;
+            line-height: 1.6;
+            margin-bottom: 1rem;
+            opacity: 0.9;
+        }
+
+        /* Floating Navigation Container */
+        .floating-nav-container {
+            position: fixed;
+            z-index: 9999;
+            transition: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+
+        /* Main floating button */
+        .floating-nav-button {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            box-shadow: 0 8px 32px rgba(102, 126, 234, 0.5);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            z-index: 10;
+        }
+
+        .floating-nav-button i {
+            font-size: 24px;
+            color: white;
+            transition: transform 0.3s ease;
+        }
+
+        .floating-nav-button:active {
+            transform: scale(0.95);
+        }
+
+        .floating-nav-container.expanded .floating-nav-button i {
+            transform: rotate(45deg);
+        }
+
+        /* Radial menu items */
+        .radial-menu {
+            position: absolute;
+            bottom: 0;
+            right: 0;
+            pointer-events: none;
+        }
+
+        .floating-nav-container.expanded .radial-menu {
+            pointer-events: auto;
+        }
+
+        .radial-item {
+            position: absolute;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: white;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+            opacity: 0;
+            transform: scale(0);
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+            text-decoration: none;
+        }
+
+        .radial-item i {
+            color: #667eea;
+            font-size: 20px;
+        }
+
+        .radial-item span {
+            font-size: 8px;
+            color: #667eea;
+            font-weight: 600;
+            margin-top: 2px;
+        }
+
+        .radial-item:hover {
+            transform: scale(1.15) !important;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+
+        .radial-item:hover i,
+        .radial-item:hover span {
+            color: white;
+        }
+
+        /* Expanded state - items fan out */
+        .floating-nav-container.expanded .radial-item {
+            opacity: 1;
+            transform: scale(1);
+        }
+
+        /* Position each item in a semi-circle (pointing up and left from button) */
+        .floating-nav-container.expanded .radial-item:nth-child(1) { 
+            bottom: 75px; 
+            right: 5px; 
+            transition-delay: 0s; 
+        }
+        .floating-nav-container.expanded .radial-item:nth-child(2) { 
+            bottom: 65px; 
+            right: 60px; 
+            transition-delay: 0.05s; 
+        }
+        .floating-nav-container.expanded .radial-item:nth-child(3) { 
+            bottom: 20px; 
+            right: 90px; 
+            transition-delay: 0.1s; 
+        }
+        .floating-nav-container.expanded .radial-item:nth-child(4) { 
+            bottom: -35px; 
+            right: 85px; 
+            transition-delay: 0.15s; 
+        }
+        .floating-nav-container.expanded .radial-item:nth-child(5) { 
+            bottom: -70px; 
+            right: 50px; 
+            transition-delay: 0.2s; 
+        }
+        .floating-nav-container.expanded .radial-item:nth-child(6) { 
+            bottom: -75px; 
+            right: 0px; 
+            transition-delay: 0.25s; 
+        }
+
+        /* Position indicator (shows during drag) */
+        .position-indicator {
+            position: fixed;
+            top: 10px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: rgba(0, 0, 0, 0.7);
+            color: white;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 12px;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.2s;
+            z-index: 10000;
+        }
+
+        .position-indicator.show {
+            opacity: 1;
+        }
+
+        /* Snap zones (visual feedback) */
+        .snap-zone {
+            position: fixed;
+            width: 80px;
+            height: 80px;
+            border: 3px dashed rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            pointer-events: none;
+            opacity: 0;
+            transition: opacity 0.2s;
+            z-index: 9998;
+        }
+
+        .snap-zone.active {
+            opacity: 1;
+            background: rgba(255, 255, 255, 0.1);
+        }
+    </style>
+</head>
+<body>
+    <div class="demo-content">
+        <h1>🎯 Floating Navigation Demo</h1>
+        <p>This is a demonstration of an iOS AssistiveTouch-style floating navigation button.</p>
+        
+        <h2 style="margin-top: 2rem; margin-bottom: 1rem;">Features:</h2>
+        <ul style="font-size: 1rem; line-height: 2; opacity: 0.9;">
+            <li>✨ <strong>Draggable:</strong> Touch and drag the button anywhere on screen</li>
+            <li>🎪 <strong>Expandable:</strong> Tap to open navigation menu</li>
+            <li>📍 <strong>Free Positioning:</strong> Stays exactly where you drop it</li>
+            <li>🎨 <strong>Smooth Animations:</strong> Beautiful transitions</li>
+            <li>📱 <strong>Touch Optimized:</strong> Works perfectly on mobile</li>
+        </ul>
+
+        <h2 style="margin-top: 2rem; margin-bottom: 1rem;">Try it:</h2>
+        <ul style="font-size: 1rem; line-height: 2; opacity: 0.9;">
+            <li>Tap the floating button to expand the menu</li>
+            <li>Drag it anywhere on the screen</li>
+            <li>It stays exactly where you drop it - no snapping!</li>
+            <li>Tap again or click "Close" to collapse</li>
+        </ul>
+
+        <div style="margin-top: 2rem; padding: 20px; background: rgba(255,255,255,0.1); border-radius: 12px;">
+            <strong>Note:</strong> This is a prototype. Scroll down to see more content and test how the button stays floating above everything.
+        </div>
+
+        <div style="height: 800px; margin-top: 2rem; padding: 20px; background: rgba(255,255,255,0.05); border-radius: 12px;">
+            <h3>More Content Below</h3>
+            <p>Scroll to test the floating behavior...</p>
+        </div>
+    </div>
+
+    <!-- Position indicator -->
+    <div class="position-indicator" id="positionIndicator">
+        Dragging...
+    </div>
+
+    <!-- Snap zones (corners) -->
+    <div class="snap-zone" id="snapTopLeft" style="top: 20px; left: 20px;"></div>
+    <div class="snap-zone" id="snapTopRight" style="top: 20px; right: 20px;"></div>
+    <div class="snap-zone" id="snapBottomLeft" style="bottom: 20px; left: 20px;"></div>
+    <div class="snap-zone" id="snapBottomRight" style="bottom: 20px; right: 20px;"></div>
+
+    <!-- Floating Navigation -->
+    <div class="floating-nav-container" id="floatingNav">
+        <!-- Radial menu items -->
+        <div class="radial-menu" id="floatingMenu">
+            <a href="#" class="radial-item" onclick="handleNavClick('Dashboard'); return false;">
+                <i class="bi bi-house-fill"></i>
+                <span>Home</span>
+            </a>
+            <a href="#" class="radial-item" onclick="handleNavClick('Appointments'); return false;">
+                <i class="bi bi-calendar-check-fill"></i>
+                <span>Appts</span>
+            </a>
+            <a href="#" class="radial-item" onclick="handleNavClick('Doctors'); return false;">
+                <i class="bi bi-person-badge-fill"></i>
+                <span>Doctors</span>
+            </a>
+            <a href="#" class="radial-item" onclick="handleNavClick('Records'); return false;">
+                <i class="bi bi-folder-fill"></i>
+                <span>Records</span>
+            </a>
+            <a href="#" class="radial-item" onclick="handleNavClick('Profile'); return false;">
+                <i class="bi bi-person-fill"></i>
+                <span>Profile</span>
+            </a>
+            <a href="#" class="radial-item" onclick="handleNavClick('More'); return false;">
+                <i class="bi bi-three-dots"></i>
+                <span>More</span>
+            </a>
+        </div>
+
+        <!-- Main button -->
+        <div class="floating-nav-button" id="floatingButton">
+            <i class="bi bi-grid-3x3-gap-fill"></i>
+        </div>
+    </div>
+
+    <script>
+        const floatingNav = document.getElementById('floatingNav');
+        const floatingButton = document.getElementById('floatingButton');
+        const floatingMenu = document.getElementById('floatingMenu');
+        const positionIndicator = document.getElementById('positionIndicator');
+        
+        let isDragging = false;
+        let isExpanded = false;
+        let startX, startY, initialX, initialY;
+        let dragThreshold = 10; // Minimum movement to consider it a drag
+        let hasMoved = false;
+        let wasDragging = false; // Flag to prevent click after drag
+
+        // Initialize position (bottom right by default)
+        function initPosition() {
+            const defaultRight = 20;
+            const defaultBottom = 100;
+            floatingNav.style.right = defaultRight + 'px';
+            floatingNav.style.bottom = defaultBottom + 'px';
+        }
+
+        // Touch start
+        floatingButton.addEventListener('touchstart', (e) => {
+            console.log('Touch start - isExpanded:', isExpanded);
+            
+            const touch = e.touches[0];
+            startX = touch.clientX;
+            startY = touch.clientY;
+            
+            const rect = floatingNav.getBoundingClientRect();
+            initialX = rect.left;
+            initialY = rect.top;
+            
+            isDragging = false;
+            hasMoved = false;
+            
+            if (!isExpanded) {
+                floatingNav.style.transition = 'none';
+            }
+            console.log('Touch start complete - startX:', startX, 'startY:', startY);
+        }, { passive: true });
+
+        // Touch move
+        floatingButton.addEventListener('touchmove', (e) => {
+            if (isExpanded) return;
+            
+            const touch = e.touches[0];
+            const deltaX = Math.abs(touch.clientX - startX);
+            const deltaY = Math.abs(touch.clientY - startY);
+            
+            // Check if movement exceeds threshold
+            if (!isDragging && (deltaX > dragThreshold || deltaY > dragThreshold)) {
+                isDragging = true;
+                positionIndicator.classList.add('show');
+            }
+            
+            if (isDragging) {
+                hasMoved = true;
+                const moveX = touch.clientX - startX;
+                const moveY = touch.clientY - startY;
+                
+                const newX = initialX + moveX;
+                const newY = initialY + moveY;
+                
+                // Clear any previous positioning
+                floatingNav.style.right = 'auto';
+                floatingNav.style.bottom = 'auto';
+                floatingNav.style.left = newX + 'px';
+                floatingNav.style.top = newY + 'px';
+                
+                e.preventDefault();
+            }
+        }, { passive: false });
+
+        // Touch end
+        floatingButton.addEventListener('touchend', (e) => {
+            console.log('Touch end - isDragging:', isDragging, 'hasMoved:', hasMoved);
+            positionIndicator.classList.remove('show');
+            
+            if (isDragging && hasMoved) {
+                // Stay where dropped - no snapping!
+                console.log('Handling as drag');
+                ensureWithinBounds();
+                wasDragging = true; // Prevent upcoming click from toggling
+            }
+            
+            // Reset drag state
+            isDragging = false;
+            hasMoved = false;
+            startX = null;
+            startY = null;
+            
+            floatingNav.style.transition = 'all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94)';
+        });
+
+        // Mouse events (for desktop testing)
+        floatingButton.addEventListener('mousedown', (e) => {
+            startX = e.clientX;
+            startY = e.clientY;
+            
+            const rect = floatingNav.getBoundingClientRect();
+            initialX = rect.left;
+            initialY = rect.top;
+            
+            isDragging = false;
+            hasMoved = false;
+            
+            if (!isExpanded) {
+                floatingNav.style.transition = 'none';
+            }
+        });
+
+        document.addEventListener('mousemove', (e) => {
+            if (isExpanded) return;
+            
+            const deltaX = Math.abs(e.clientX - startX);
+            const deltaY = Math.abs(e.clientY - startY);
+            
+            if (startX && (deltaX > dragThreshold || deltaY > dragThreshold)) {
+                isDragging = true;
+                positionIndicator.classList.add('show');
+            }
+            
+            if (isDragging) {
+                hasMoved = true;
+                const moveX = e.clientX - startX;
+                const moveY = e.clientY - startY;
+                
+                const newX = initialX + moveX;
+                const newY = initialY + moveY;
+                
+                floatingNav.style.right = 'auto';
+                floatingNav.style.bottom = 'auto';
+                floatingNav.style.left = newX + 'px';
+                floatingNav.style.top = newY + 'px';
+            }
+        });
+
+        document.addEventListener('mouseup', (e) => {
+            positionIndicator.classList.remove('show');
+            
+            if (isDragging && hasMoved) {
+                // Stay where dropped - no snapping!
+                ensureWithinBounds();
+                wasDragging = true; // Prevent upcoming click from toggling
+            }
+            isDragging = false;
+            hasMoved = false;
+            startX = null;
+            
+            floatingNav.style.transition = 'all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94)';
+        });
+
+        // Ensure button stays within screen bounds (but can be anywhere)
+        function ensureWithinBounds() {
+            const rect = floatingNav.getBoundingClientRect();
+            const windowWidth = window.innerWidth;
+            const windowHeight = window.innerHeight;
+            const margin = 10;
+            
+            let newLeft = rect.left;
+            let newTop = rect.top;
+            
+            // Keep within horizontal bounds
+            if (rect.left < margin) {
+                newLeft = margin;
+            } else if (rect.right > windowWidth - margin) {
+                newLeft = windowWidth - rect.width - margin;
+            }
+            
+            // Keep within vertical bounds
+            if (rect.top < margin) {
+                newTop = margin;
+            } else if (rect.bottom > windowHeight - margin) {
+                newTop = windowHeight - rect.height - margin;
+            }
+            
+            // Update position (stays exactly where dropped)
+            floatingNav.style.left = newLeft + 'px';
+            floatingNav.style.top = newTop + 'px';
+            floatingNav.style.right = 'auto';
+            floatingNav.style.bottom = 'auto';
+        }
+
+        // Toggle menu
+        function toggleMenu() {
+            console.log('toggleMenu called - current isExpanded:', isExpanded);
+            isExpanded = !isExpanded;
+            floatingNav.classList.toggle('expanded', isExpanded);
+            console.log('toggleMenu - new isExpanded:', isExpanded);
+        }
+
+        // Close menu
+        function closeMenu() {
+            isExpanded = false;
+            floatingNav.classList.remove('expanded');
+        }
+
+        // Handle navigation click
+        function handleNavClick(page) {
+            alert(`Navigating to: ${page}`);
+            closeMenu();
+        }
+
+        // Simple click handler for toggle
+        floatingButton.addEventListener('click', (e) => {
+            console.log('Click - wasDragging:', wasDragging);
+            // Only toggle if it wasn't a drag
+            if (wasDragging) {
+                wasDragging = false; // Reset for next interaction
+                console.log('Ignoring click after drag');
+            } else {
+                console.log('Toggling menu');
+                toggleMenu();
+            }
+            e.stopPropagation();
+        });
+
+        // Close on outside click
+        document.addEventListener('click', (e) => {
+            if (isExpanded && !floatingNav.contains(e.target)) {
+                closeMenu();
+            }
+        });
+
+        // Initialize
+        initPosition();
+    </script>
+</body>
+</html>
